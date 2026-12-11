@@ -16,7 +16,7 @@ import traceback
 from pathlib import Path
 
 from faelles import llm
-from faelles.logning import logning
+from faelles.logning import log_indlaesning, logning
 
 MAPPE = Path(__file__).resolve().parent
 SAGER = MAPPE / "sager"  # CSV-filerne (semikolon-separeret, kolonner som nedenfor)
@@ -204,6 +204,8 @@ def main(kun_udtraek=False):
     finally:
         con.close()
     logning(f"Help desk-indlæsning færdig: {len(beholdte)} sager indsat på {time.time() - start_tid:.0f} sekunder.")
+    log_indlaesning(TABEL, len(beholdte), llm.EMBED_MODEL, round((time.time() - start_tid) * 1000),
+                    frasorteret=len(frasorterede))
 
 
 if __name__ == "__main__":
@@ -211,4 +213,5 @@ if __name__ == "__main__":
         main(kun_udtraek="--proeve" in sys.argv)
     except Exception as fejl:
         logning(f"FEJL: {fejl!r}\n{traceback.format_exc()}")
+        log_indlaesning(TABEL, None, llm.EMBED_MODEL, None, fejl=f"{fejl!r}\n{traceback.format_exc()}")
         sys.exit(1)

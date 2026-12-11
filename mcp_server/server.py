@@ -17,7 +17,8 @@ from mcp.server.transport_security import TransportSecuritySettings
 
 from faelles.konfiguration import hemmeligheder, kraev
 from faelles.llm import EMBED_MODEL
-from faelles.logning import log_haendelse, logning
+from faelles import logning as logdb
+from faelles.logning import logning
 from mcp_server import soeg_help_desk, soeg_iso
 
 PORT = 7862
@@ -42,23 +43,22 @@ server = MCPServer(
 
 
 def log_soegning(vaerktoej, spoergsmaal, antal, raekker, maalinger, start_tid, kilde, overskrift):
-    """Skriver søgningen i log\\mcp\\ med alle træf og deres afstand. kilde/overskrift henter felterne fra en række."""
-    log_haendelse(
-        "mcp", "soegning",
-        id=SPOR_ID.get(), vaerktoej=vaerktoej, spoergsmaal=spoergsmaal, antal=antal,
-        **maalinger, ms_ialt=round((time.time() - start_tid) * 1000),
+    """Skriver søgningen og alle træf med afstand i databasen. kilde/overskrift henter felterne fra en række."""
+    logdb.log_soegning(
+        SPOR_ID.get(), vaerktoej, spoergsmaal, antal, EMBED_MODEL,
+        ms_ialt=round((time.time() - start_tid) * 1000), maalinger=maalinger,
         traef=[
             {"rang": i, "kilde": kilde(r), "overskrift": overskrift(r),
-             "afstand": round(float(r[-1]), 4), "uddrag": str(r[-2])[:200]}
+             "afstand": round(float(r[-1]), 4), "uddrag": str(r[-2])[:500]}
             for i, r in enumerate(raekker, start=1)
         ],
     )
 
 
-def log_fejl(vaerktoej, spoergsmaal, fejl):
+def log_fejl(vaerktoej, spoergsmaal, antal, start_tid, fejl):
     logning(f"MCP FEJL ved {vaerktoej} {spoergsmaal!r}: {fejl!r}\n{traceback.format_exc()}")
-    log_haendelse("mcp", "fejl", id=SPOR_ID.get(), vaerktoej=vaerktoej, spoergsmaal=spoergsmaal,
-                  fejl=repr(fejl), traceback=traceback.format_exc())
+    logdb.log_soegning(SPOR_ID.get(), vaerktoej, spoergsmaal, antal, EMBED_MODEL,
+                       ms_ialt=round((time.time() - start_tid) * 1000), fejl=f"{fejl!r}\n{traceback.format_exc()}")
 
 
 @server.tool()
@@ -75,7 +75,7 @@ def soeg_iso_procedurer(spoergsmaal: str, antal: int = 5) -> str:
     try:
         chunks, maalinger = soeg_iso.retrieve_chunks(spoergsmaal, antal)
     except Exception as fejl:
-        log_fejl("soeg_iso_procedurer", spoergsmaal, fejl)
+        log_fejl("soeg_iso_procedurer", spoergsmaal, antal, start_tid, fejl)
         return "Søgningen i ISO 42001-dokumenterne fejlede. Prøv igen om lidt, eller kontakt servicedesk."
     filer = ", ".join(sorted({c[0] for c in chunks}))
     logning(f"MCP-søgning [{SPOR_ID.get()}]: {spoergsmaal!r} | kilder: {filer} | {time.time() - start_tid:.1f} sek.")
@@ -102,7 +102,7 @@ def soeg_helpdesk_sager(spoergsmaal: str, antal: int = 5) -> str:
     try:
         sager, maalinger = soeg_help_desk.retrieve_sager(spoergsmaal, antal)
     except Exception as fejl:
-        log_fejl("soeg_helpdesk_sager", spoergsmaal, fejl)
+        log_fejl("soeg_helpdesk_sager", spoergsmaal, antal, start_tid, fejl)
         return "Søgningen i help desk-sagerne fejlede. Prøv igen om lidt, eller kontakt servicedesk."
     logning(
         f"MCP-help desk-søgning [{SPOR_ID.get()}]: {spoergsmaal!r} | sager: {', '.join(s[0] for s in sager)} "
@@ -155,6 +155,4 @@ if __name__ == "__main__":
         f"MCP-server startet på port {PORT} (/mcp). Embedding: {EMBED_MODEL}, "
         f"tabeller: {soeg_iso.TABEL}, {soeg_help_desk.TABEL}"
     )
-    log_haendelse("mcp", "opstart", port=PORT, embedding=EMBED_MODEL,
-                  tabeller=[soeg_iso.TABEL, soeg_help_desk.TABEL])
     uvicorn.run(app, host="0.0.0.0", port=PORT, log_level="warning")

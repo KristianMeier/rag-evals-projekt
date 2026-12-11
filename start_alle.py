@@ -1,7 +1,7 @@
-"""Starter MCP-serveren, chatbot-backenden og chatbot-frontenden i ét vindue.
+"""Starter MCP-serveren og chatbot-backenden i samme container. Siden (Angular) kører i containeren web.
 
 Start fra projektmappen:  docker compose up --build   (kører start_alle.py i containeren)
-Stop alle tre med Ctrl+C.
+Stop begge med Ctrl+C.
 """
 
 import subprocess
@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 PROJEKTMAPPE = Path(__file__).resolve().parent
-SERVERE = ["mcp_server.server", "chatbot_backend.server", "chatbot_frontend.server"]
+SERVERE = ["mcp_server.server", "chatbot_backend.server"]
 
 
 def stop(processer):
@@ -30,7 +30,7 @@ if __name__ == "__main__":
         processer[modul] = subprocess.Popen([sys.executable, "-m", modul], cwd=PROJEKTMAPPE)
         time.sleep(2)  # MCP-serveren skal være klar, før backenden får spørgsmål
 
-    print("Alle tre servere kører. Åbn http://localhost:7864  -  stop med Ctrl+C")
+    print("MCP-server og backend kører. Åbn http://localhost:7864  -  stop med Ctrl+C")
     try:
         while True:
             for modul, p in processer.items():

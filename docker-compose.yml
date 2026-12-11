@@ -1,6 +1,10 @@
 # Start:   docker compose up --build        og åbn http://localhost:7864
 # Stop:    Ctrl+C  (eller docker compose down)
 # Hemmeligheder står i .env (OPENROUTER_API_KEY, MCP_TOKEN, PG_BRUGER, PG_KODE)
+#
+#   web  (7864)  Angular-siden (nginx). Sender /api/... videre til app
+#   app  (7865)  chatbot-backend + MCP-server (7862)
+#   db   (5432)  Postgres med pgvector: data, log og eval-resultater
 
 services:
   db:
@@ -29,10 +33,14 @@ services:
         condition: service_healthy
     ports:
       - "7862:7862"  # MCP-server
-      - "7864:7864"  # chatbot-frontend (siden)
       - "7865:7865"  # chatbot-backend (API)
-    volumes:
-      - ./log:/app/log  # logfilerne havner i log\ i projektmappen som før
+
+  web:
+    build: ./frontend
+    depends_on:
+      - app
+    ports:
+      - "7864:80"    # Angular-siden
 
 volumes:
   pgdata:

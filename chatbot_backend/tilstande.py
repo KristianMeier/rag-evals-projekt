@@ -10,10 +10,12 @@ KILDER = (
 
 TILSTANDE = {
     "normal": {
+        "navn": "Normal model",
         "prompt": "Du er en hjælpsom assistent for Danmarks Statistik. Svar altid på dansk.",
         "vaerktoejer": [],
     },
     "iso": {
+        "navn": "ISO 42001 (AI)",
         "prompt": (
             "Du er en hjælpsom assistent for Danmarks Statistik. Svar altid på dansk. "
             "Når spørgsmålet handler om regler, procedurer eller ansvar for udvikling og brug af AI "
@@ -24,6 +26,7 @@ TILSTANDE = {
         "vaerktoejer": ["soeg_iso_procedurer"],
     },
     "help_desk": {
+        "navn": "Help desk",
         "prompt": (
             "Du er førstelinje-support (help desk). Svar altid på dansk, kort og i konkrete trin. "
             "Brug først værktøjet soeg_helpdesk_sager til at finde lignende, løste sager, og foreslå trin, "

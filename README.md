@@ -8,7 +8,7 @@ Løsningen besvarer spørgsmål ud fra dokumenterne til AI-ledelsessystemet (AIM
 
 > **Testdata:** ISO 42001-dokumenterne er syntetiske (40 Word-filer på engelsk, skrevet som om de var fra Statistics Netherlands/CBS). Help desk-sagerne er også syntetiske. Prompten til dokumenterne ligger i `docs\syntetisk-iso-42001-data-prompt.md`.
 
-- **Kørsel:** Docker (`docker-compose.yml`): containeren `app` kører de tre servere via `start_alle.py`, og `db` er Postgres med pgvector
+- **Kørsel:** Docker (`docker-compose.yml`): `web` er Angular-siden (nginx), `app` kører backend og MCP-server via `start_alle.py`, og `db` er Postgres med pgvector (data, log og eval-resultater)
 - **Hemmeligheder:** `.env` i projektmappen (`OPENROUTER_API_KEY`, `MCP_TOKEN`, `PG_BRUGER`, `PG_KODE`). Må aldrig i git
 - **Database:** databasen `rag` i containeren `db`, tabellerne `iso_procedure` og `helpdesk_sager` (oprettes af `db/init.sql`)
 - **Sprogmodeller (OpenRouter):** embeddings `baai/bge-m3`, svar `qwen/qwen4-35b-a3b`
@@ -27,7 +27,7 @@ docker compose run --rm app python -m indlaesning.help_desk.indlaes
 
 | Hvad | Kommando |
 |---|---|
-| Start chat og MCP-server (alle tre servere) | `docker compose up --build` → åbn http://localhost:7864 |
+| Start det hele (web, app og db) | `docker compose up --build` → åbn http://localhost:7864 |
 | Stop | Ctrl+C, eller `docker compose down` |
 | Konvertér nye Word-filer til markdown | `docker compose run --rm app python -m indlaesning.iso.konverter_docx` |
 | Indlæs ISO 42001-dokumenterne igen | `docker compose run --rm app python -m indlaesning.iso.indlaes` |
@@ -36,7 +36,11 @@ docker compose run --rm app python -m indlaesning.help_desk.indlaes
 | Test modellen hos OpenRouter | `docker compose run --rm app python test-openrouter.py` |
 | Slet databasen og start forfra | `docker compose down -v` |
 
-Koden kopieres ind i imaget, så kør med `--build` efter ændringer. Logfilerne ligger stadig i `log\` i projektmappen.
+Koden kopieres ind i imaget, så kør med `--build` efter ændringer. Loggen ligger i databasen og vises på siden under **Log** (se "Logning").
+
+**Indlæs ikke, mens der stilles spørgsmål.** Indlæsningen tømmer tabellen i én transaktion og låser den, så søgninger venter, til den er færdig (set 11-12-2026: en søgning ventede 125 sek.).
+
+**Siden (Angular)** ligger i `frontend\` og kører i containeren `web` (nginx), som sender `/api/...` videre til backenden. Under udvikling af siden: kør `npm start` i `frontend\` og åbn http://localhost:4200. Den bruger den kørende backend via `proxy.conf.json`.
 
 ## Hurtig start på DST (gammel opsætning)
 
@@ -394,54 +398,25 @@ limit 5;
 
 ## Logning
 
-Der er to slags log, begge i `log\` og begge skrevet via `faelles\logning.py`:
+Al logning ligger i Postgres og vises i frontenden under **Log** og **Søgninger** (http://localhost:7864). Der er ingen logfiler. Konsollen (`docker compose logs -f app`) viser kun korte linjer. Tabellerne står i `db/init.sql` og skrives af `faelles/logning.py`:
 
-| Log | Til | Indhold |
+| Tabel | Hvad | Skrives af |
 |---|---|---|
-| `log\iso_procedure_log.txt` | Mennesker: et hurtigt overblik | Én linje pr. hændelse (`logning()`) |
-| `log\backend\ÅÅÅÅ-MM-DD.jsonl` og `log\mcp\ÅÅÅÅ-MM-DD.jsonl` | Fejlsøgning: hele forløbet for et spørgsmål | Én JSON-linje pr. hændelse (`log_haendelse()`) |
+| `traces` | Ét spørgsmål hele vejen gennem systemet: spørgsmål, svar, kilder, status, systemprompt og prompt-hash, model, tid, tokens og pris. `kilde` er `chat` eller `eval` | Backenden, når spørgsmålet starter (status `koerer`) og når det slutter (`ok` eller `fejl`) |
+| `trace_trin` | Hvert trin i et trace: modelkald (tekst, tænkning, ønskede værktøjer, tokens, pris) og værktøjskald (argumenter og præcis den tekst, modellen fik tilbage) | Backenden, mens spørgsmålet kører |
+| `soegninger` + `soege_traef` | Hver søgning i MCP-serveren: søgeteksten, tider for embedding og database, og hvert træf med rang, kilde, afstand og uddrag. `trace_id` kobler til tracet (tom for andre MCP-klienter) | MCP-serveren |
+| `indlaesninger` | Hver indlæsning af data: tabel, antal rækker, frasorterede, embedding-model og varighed | Indlæsningerne |
+| `eval_koersler` + `eval_resultater` | Hver eval-kørsel og hver score (0–1) med begrundelse og trace-id | Eval-runneren (kommer i trin 3–4) |
 
-### Oversigtsloggen (`iso_procedure_log.txt`)
+Id'et under hvert svar i chatten er trace-id'et. Klik på linket for at se hele forløbet.
 
-Den fungerer som PowerShell-funktionen `Logning`: tidspunkt plus besked, tilføjet nederst i filen i UTF-8. Beskederne vises også i konsollen.
-
-- **Indlæsning:** start, antal chunks per fil (ISO) eller antal beholdte og frasorterede sager (help desk), totaler, varighed, og fejl med fuld traceback.
-- **MCP-server:** opstart og hver søgning (`MCP-søgning [id]: ...` og `MCP-help desk-søgning [id]: ...`) med kilder og tid. Fejl logges med traceback.
-- **Backend:** opstart og hvert spørgsmål (`Web-MCP-spørgsmål [id] (tilstand): ...`) med de værktøjskald, modellen lavede, og tiden. Fejl logges med traceback (`WEB-MCP FEJL [id]`).
-- **Frontend:** kun opstart.
-- **Fejl under indlæsning:** Alt rulles tilbage, også `truncate`, så tabellen beholder de gamle data.
-- **Ingen markdown-filer:** Tabellen røres ikke, og der logges en advarsel.
-- **Slå filen fra** med `logning(..., skriv_log=False)`. Så vises beskeden kun i konsollen, ligesom `$WriteLog = $false` i PowerShell.
-
-### Hændelsesloggen (`log\backend\` og `log\mcp\`)
-
-Hvert spørgsmål får et **id på 6 tegn** (f.eks. `a3f9c2`), som vises med grå skrift under svaret på siden. Backenden sender id'et med til MCP-serveren i headeren `X-Trace-Id`, så begge logs bruger samme id. Der kommer én fil pr. dag pr. komponent. Hver proces skriver kun i sin egen fil, så linjerne ikke blandes.
-
-| Komponent | `type` | Felter |
-|---|---|---|
-| backend | `opstart` | model, temperatur, maks. runder og alle tilstande med deres prompt og værktøjer |
-| backend | `spoergsmaal` | tilstand, spørgsmål, model, temperatur, hele systemprompten og de tilladte værktøjer |
-| backend | `model_svar` | runde (1, 2, 3 eller `afsluttende`), modellens tekst, de værktøjskald den beder om, `finish_reason`, tokens ind/ud, ms |
-| backend | `vaerktoej` | runde, navn, argumenter, `tilladt`, `dublet` og **hele resultatteksten**, som modellen fik (med kildenumrene), ms |
-| backend | `svar` | det endelige svar, kildelisten til siden, alle kilder, antal værktøjskald, samlet tid |
-| backend | `fejl` | fejl og traceback |
-| mcp | `opstart` | port, embedding-model, tabeller |
-| mcp | `soegning` | id, værktøj, søgetekst, antal, `ms_embed`, `ms_db`, og for hvert træf: rang, kilde, overskrift, **afstand** og de første 200 tegn |
-| mcp | `fejl` | værktøj, søgetekst, fejl og traceback |
-
-- **Afstand** er cosinus-afstanden mellem søgeteksten og træffet (0 = ens). Er alle træf langt væk, har søgningen ikke fundet noget relevant, og modellen har fået de mindst dårlige. Afstanden vises kun i loggen, ikke for modellen.
-- **Dubletter:** Beder modellen om nøjagtig samme søgning igen, køres den ikke. Modellen får i stedet at vide, at resultatet står ovenfor (`"dublet": true` i loggen). Det forhindrer dobbelte kilder.
-- **Søgninger fra OpenWebUI** har `"id": null`, fordi OpenWebUI ikke sender `X-Trace-Id`.
-- **Llama har ingen skjult tankegang.** Det, der kan ses, er dens tekst og valg i hver runde (`model_svar`).
-- Fejler skrivningen af hændelsesloggen, vises det kun i konsollen. Svaret til brugeren påvirkes ikke.
-
-**Find et forløb ud fra id'et** (PowerShell, fra projektmappen):
+SQL direkte i databasen, fx med DBeaver på `localhost:5432` (bruger og kode står i `.env`) eller:
 
 ```powershell
-Get-Content log\backend\*.jsonl, log\mcp\*.jsonl -Encoding UTF8 | ConvertFrom-Json | Where-Object id -eq 'a3f9c2' | Sort-Object tid | Format-List
+docker compose exec db psql -U rag -d rag -c "select id, status, ms_ialt, pris_usd, spoergsmaal from traces order by tid desc limit 10"
 ```
 
-**Oprydning:** Hændelseslogs slettes ikke automatisk. De indeholder spørgsmål, svar og uddrag af help desk-sager i klartekst. Slet gamle filer i `log\backend\` og `log\mcp\` manuelt, f.eks. dem, der er ældre end 30 dage.
+Hænger et spørgsmål, når backenden genstarter, markeres det som `fejl` ved næste opstart. Loggen slettes aldrig automatisk. `docker compose down -v` sletter hele databasen, også data og log.
 
 ## Fejlfinding
 

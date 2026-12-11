@@ -1,0 +1,52 @@
+// Små hjælpere til at vise tal og tider ens på alle sider.
+
+import { Pipe, PipeTransform } from '@angular/core';
+import { marked } from 'marked';
+
+export function tid(iso: string | null | undefined): string {
+  if (!iso) return '';
+  return new Date(iso).toLocaleString('da-DK', { dateStyle: 'short', timeStyle: 'medium' });
+}
+
+export function sek(ms: number | null | undefined): string {
+  if (ms == null) return '';
+  return ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
+}
+
+export function dollar(usd: number | null | undefined): string {
+  if (usd == null) return '';
+  if (usd === 0) return '$0';
+  return usd < 0.01 ? `$${usd.toFixed(6)}` : `$${usd.toFixed(4)}`;
+}
+
+export function tal(n: number | null | undefined): string {
+  return n == null ? '' : n.toLocaleString('da-DK');
+}
+
+export function score(s: number | null | undefined): string {
+  return s == null ? '–' : s.toFixed(2).replace('.', ',');
+}
+
+/** Farve til en score fra 0 (rød) til 1 (grøn). */
+export function scoreFarve(s: number | null | undefined): string {
+  if (s == null) return 'transparent';
+  return `hsl(${Math.round(s * 120)} 60% 85%)`;
+}
+
+/** Markdown fra modellen -> HTML. Bruges med [innerHTML], som Angular renser, så scripts o.l. aldrig køres. */
+@Pipe({ name: 'markdown' })
+export class MarkdownPipe implements PipeTransform {
+
+  transform(tekst: string | null | undefined): string {
+    return tekst ? (marked.parse(tekst, { async: false }) as string) : '';
+  }
+}
+
+/** Gør et objekt til pæn JSON-tekst. */
+@Pipe({ name: 'json2' })
+export class Json2Pipe implements PipeTransform {
+  transform(v: unknown): string {
+    return JSON.stringify(v, null, 2);
+  }
+}
+

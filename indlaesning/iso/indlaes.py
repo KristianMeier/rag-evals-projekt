@@ -10,7 +10,7 @@ import traceback
 from pathlib import Path
 
 from faelles import llm
-from faelles.logning import logning
+from faelles.logning import log_indlaesning, logning
 
 MAPPE = Path(__file__).resolve().parent / "iso_files"  # markdown-filerne ligger ved siden af dette script
 MAX_TEGN = 1500  # bge-m3 kan læse 8192 tokens, så chunks må gerne være større
@@ -118,6 +118,7 @@ def main():
     finally:
         con.close()
     logning(f"Indlæsning færdig: {len(rækker)} chunks indsat på {time.time() - start_tid:.0f} sekunder.")
+    log_indlaesning(TABEL, len(rækker), llm.EMBED_MODEL, round((time.time() - start_tid) * 1000))
 
 
 if __name__ == "__main__":
@@ -125,4 +126,5 @@ if __name__ == "__main__":
         main()
     except Exception as fejl:
         logning(f"FEJL: {fejl!r}\n{traceback.format_exc()}")
+        log_indlaesning(TABEL, None, llm.EMBED_MODEL, None, fejl=f"{fejl!r}\n{traceback.format_exc()}")
         sys.exit(1)
