@@ -206,6 +206,11 @@ def main(kun_udtraek=False):
     logning(f"Help desk-indlæsning færdig: {len(beholdte)} sager indsat på {time.time() - start_tid:.0f} sekunder.")
     log_indlaesning(TABEL, len(beholdte), llm.EMBED_MODEL, round((time.time() - start_tid) * 1000),
                     frasorteret=len(frasorterede))
+    try:  # filen til Claude Cowork skal altid passe til tabellen
+        from evals.claude_filer import skriv_sager
+        skriv_sager()
+    except Exception as fejl:
+        logning(f"ADVARSEL: Kunne ikke skrive sagerne til evals/claude: {fejl!r}")
 
 
 if __name__ == "__main__":

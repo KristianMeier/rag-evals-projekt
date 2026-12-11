@@ -43,7 +43,9 @@ from psycopg2.extras import RealDictCursor
 from pydantic import BaseModel
 
 from chatbot_backend.tilstande import STANDARD, TILSTANDE
+from evals.statistik import bootstrap_ki, parret
 from faelles import logning as logdb
+from faelles import soegning
 from faelles.db import forbind
 from faelles.konfiguration import hemmeligheder, kraev
 from faelles.llm import EMBED_MODEL
@@ -77,6 +79,8 @@ class Spoergsmaal(BaseModel):
     kilde: str = "chat"  # "eval", når spørgsmålet kommer fra en testkørsel
     eval_koersel_id: int | None = None
     testcase_id: str | None = None
+    soegemetode: str = soegning.STANDARD_METODE  # vektor | hybrid
+    reranker: str | None = None                   # None = ingen; ellers en nøgle i soegning.RERANKERE
 
 
 class Spor:
@@ -162,7 +166,7 @@ async def spoerg_model(spor, runde, beskeder, vaerktoejer=None):
     return besked
 
 
-async def besvar(spoergsmaal, tilstand, spor):
+async def besvar(spoergsmaal, tilstand, spor, soegemetode, reranker):
     """Selve værktøjsløkken. Returnerer (svar, kilder {nr: navn})."""
     beskeder = [
         {"role": "system", "content": tilstand["prompt"]},
@@ -176,7 +180,9 @@ async def besvar(spoergsmaal, tilstand, spor):
         return besked.content, {}
 
     # X-Trace-Id gør, at MCP-serveren logger søgningerne med samme id som dette trace
-    headers = {"Authorization": f"Bearer {hemmeligheder.MCP_TOKEN}", "X-Trace-Id": spor.id}
+    # X-Soegemetode og X-Reranker bestemmer, hvordan MCP-værktøjerne søger
+    headers = {"Authorization": f"Bearer {hemmeligheder.MCP_TOKEN}", "X-Trace-Id": spor.id,
+               "X-Soegemetode": soegemetode, "X-Reranker": reranker or ""}
     async with httpx.AsyncClient(headers=headers, timeout=300) as http:
         async with streamable_http_client(MCP_URL, http_client=http) as (laes, skriv, *_):
             async with ClientSession(laes, skriv) as mcp:
@@ -243,6 +249,13 @@ async def spoerg(data: Spoergsmaal):
         return JSONResponse({"svar": "Skriv et spørgsmål."}, status_code=400)
     navn = data.tilstand if data.tilstand in TILSTANDE else STANDARD
     tilstand = TILSTANDE[navn]
+    if data.soegemetode not in soegning.METODER:
+        return JSONResponse({"svar": f"Ukendt søgemetode {data.soegemetode!r}."}, status_code=400)
+    if data.reranker and data.reranker not in soegning.RERANKERE:
+        return JSONResponse({"svar": f"Ukendt reranker {data.reranker!r}."}, status_code=400)
+    # Uden værktøjer søges der ikke, så søgevalgene gemmes ikke (de ville være misvisende)
+    soegemetode = data.soegemetode if tilstand["vaerktoejer"] else None
+    reranker = (data.reranker or None) if tilstand["vaerktoejer"] else None
     spor = Spor(uuid.uuid4().hex[:10])
     start_tid = time.time()
 
@@ -251,6 +264,7 @@ async def spoerg(data: Spoergsmaal):
         prompt_hash=hashlib.sha256(tilstand["prompt"].encode()).hexdigest()[:12],
         embed_model=EMBED_MODEL if tilstand["vaerktoejer"] else None,
         eval_koersel_id=data.eval_koersel_id, testcase_id=data.testcase_id,
+        soegemetode=soegemetode, reranker=reranker,
     )
 
     def afslut(status, **felter):
@@ -261,7 +275,7 @@ async def spoerg(data: Spoergsmaal):
         )
 
     try:
-        svar, kilder = await besvar(spoergsmaal, tilstand, spor)
+        svar, kilder = await besvar(spoergsmaal, tilstand, spor, soegemetode, reranker)
     except Exception as fejl:
         logning(f"FEJL [{spor.id}] ({navn}) ved spørgsmål {spoergsmaal!r}: {fejl!r}\n{traceback.format_exc()}")
         afslut("fejl", fejl=f"{fejl!r}\n{traceback.format_exc()}")
@@ -307,6 +321,16 @@ def tilstande():
     return [{"id": noegle, "navn": t["navn"], "vaerktoejer": t["vaerktoejer"]} for noegle, t in TILSTANDE.items()]
 
 
+@app.get("/api/soegevalg")
+def soegevalg():
+    """Valgene til chat-siden og eval-kørslerne."""
+    return {
+        "metoder": list(soegning.METODER), "standard_metode": soegning.STANDARD_METODE,
+        "rerankere": [{"id": noegle, "model": model} for noegle, model in soegning.RERANKERE.items()],
+        "hent": soegning.HENT,
+    }
+
+
 @app.get("/api/oversigt")
 def oversigt():
     return {
@@ -332,7 +356,8 @@ def oversigt():
 def traces(limit: int = 200, kilde: str | None = None, tilstand: str | None = None):
     return hent(
         "select id, tid, kilde, tilstand, spoergsmaal, status, ms_ialt, antal_modelkald, antal_vaerktoejskald, "
-        "tokens_ind, tokens_ud, pris_usd, chat_model, prompt_hash, eval_koersel_id, testcase_id "
+        "tokens_ind, tokens_ud, pris_usd, chat_model, prompt_hash, eval_koersel_id, testcase_id, "
+        "soegemetode, reranker "
         "from traces where (%s::text is null or kilde = %s) and (%s::text is null or tilstand = %s) "
         "order by tid desc limit %s",
         (kilde, kilde, tilstand, tilstand, min(limit, 1000)),
@@ -362,15 +387,43 @@ def indlaesninger():
     return hent("select * from indlaesninger order by tid desc limit 200")
 
 
+def scores_pr_koersel(koersel_ids):
+    """{kørsel-id: {scorer: {testcase-id: score}}}. Fejlede søgninger (score null) er ikke med."""
+    ud = {}
+    for r in hent("select koersel_id, scorer, testcase_id, score from eval_resultater "
+                  "where koersel_id = any(%s) and score is not null", (koersel_ids,)):
+        ud.setdefault(r["koersel_id"], {}).setdefault(r["scorer"], {})[r["testcase_id"]] = r["score"]
+    return ud
+
+
+@app.get("/api/eval/sammenlign")
+def eval_sammenlign(a: int, b: int):
+    """Parret sammenligning af to kørsler på de cases, de har til fælles. Forskellen er B - A."""
+    scores = scores_pr_koersel([a, b])
+    fra, til = scores.get(a, {}), scores.get(b, {})
+    ud = []
+    for scorer in sorted(fra.keys() & til.keys()):
+        ids = sorted(fra[scorer].keys() & til[scorer].keys())
+        if ids:
+            ud.append({"scorer": scorer, **parret([fra[scorer][i] for i in ids], [til[scorer][i] for i in ids])})
+    return ud
+
+
 @app.get("/api/eval/koersler")
 def eval_koersler():
-    return hent(
+    koersler = hent(
         "select k.*, (select count(distinct testcase_id) from eval_resultater r where r.koersel_id = k.id) "
         "as antal_testcases, (select json_object_agg(scorer, json_build_object('gennemsnit', gns, 'antal', n)) "
-        "from (select scorer, avg(score) as gns, count(*) as n from eval_resultater r "
+        "from (select scorer, avg(score) as gns, count(score) as n from eval_resultater r "
         "where r.koersel_id = k.id group by scorer) x) as scores "
         "from eval_koersler k order by k.tid desc"
     )
+    pr_koersel = scores_pr_koersel([k["id"] for k in koersler])
+    for k in koersler:
+        for scorer, cases in pr_koersel.get(k["id"], {}).items():
+            _, nedre, oevre = bootstrap_ki(list(cases.values()))
+            k["scores"][scorer].update(nedre=nedre, oevre=oevre)
+    return koersler
 
 
 @app.get("/api/eval/koersler/{koersel_id}")
@@ -381,11 +434,142 @@ def eval_koersel(koersel_id: int):
     return {
         **raekker[0],
         "resultater": hent(
-            "select r.*, t.spoergsmaal, t.svar from eval_resultater r left join traces t on t.id = r.trace_id "
+            # En kørsel af søgningen alene har intet trace; så står spørgsmålet i søgeloggen
+            "select r.*, coalesce(t.spoergsmaal, (select s.soegetekst from soegninger s "
+            "where s.eval_koersel_id = r.koersel_id and s.testcase_id = r.testcase_id limit 1)) as spoergsmaal, t.svar "
+            "from eval_resultater r left join traces t on t.id = r.trace_id "
             "where r.koersel_id = %s order by r.testcase_id, r.scorer",
             (koersel_id,),
         ),
     }
+
+
+# -------------------------------------------------------------------------------------------------
+# Gennemgang af kandidater til golden dataset (trin 3). Kandidaterne laves af evals/kandidater.py
+# -------------------------------------------------------------------------------------------------
+
+
+def skriv(sql, parametre=()):
+    """Kører en insert/update og returnerer antal berørte rækker."""
+    con = forbind()
+    try:
+        with con, con.cursor() as cur:
+            cur.execute(sql, parametre)
+            return cur.rowcount
+    finally:
+        con.close()
+
+
+class Vurdering(BaseModel):
+    vurdering: str | None = None  # bestaaet | ikke_bestaaet
+    note: str | None = None
+
+
+class Relevans(BaseModel):
+    relevant: bool | None = None  # null = fortryd mærkningen
+
+
+class NySag(BaseModel):
+    sagsid: str
+
+
+@app.get("/api/gennemgang")
+def gennemgang():
+    return hent(
+        "select k.id, k.kategori, k.emne, k.spoergsmaal, k.vurdering, k.note, k.gennemgaaet, k.trace_id, "
+        "k.claude_behavior, k.claude_note, t.status as trace_status, p.* "
+        "from kandidater k left join traces t on t.id = k.trace_id "
+        "left join lateral (select "
+        "  count(*) as pool, "
+        "  count(*) filter (where relevant is not null) as maerket, "
+        "  count(*) filter (where relevant) as relevante, "
+        "  count(*) filter (where claude_relevant) as claude_relevante, "
+        # Enighed tælles kun, hvor både du og Claude har en mening
+        "  count(*) filter (where relevant is not null and claude_relevant is not null) as sammenlignet, "
+        "  count(*) filter (where relevant and claude_relevant) as begge_ja, "
+        "  count(*) filter (where relevant = false and claude_relevant = false) as begge_nej, "
+        "  count(*) filter (where relevant = false and claude_relevant) as claude_ja_du_nej, "
+        "  count(*) filter (where relevant and claude_relevant = false) as claude_nej_du_ja "
+        "  from kandidat_pool where kandidat_id = k.id) p on true "
+        "order by k.id"
+    )
+
+
+@app.get("/api/gennemgang/{kandidat_id}")
+def gennemgang_kandidat(kandidat_id: str):
+    raekker = hent("select * from kandidater where id = %s", (kandidat_id,))
+    if not raekker:
+        raise HTTPException(404, f"Ingen kandidat med id {kandidat_id}")
+    k = raekker[0]
+    ids = [r["id"] for r in hent("select id from kandidater order by id")]
+    i = ids.index(kandidat_id)
+    trace = hent("select id, status, svar, kilder, ms_ialt, fejl from traces where id = %s", (k["trace_id"],))
+    return {
+        **k,
+        "forrige": ids[i - 1] if i > 0 else None,
+        "naeste": ids[i + 1] if i + 1 < len(ids) else None,
+        "trace": trace[0] if trace else None,
+        "modellens_soegninger": hent(
+            "select soegetekst, vaerktoej from soegninger where trace_id = %s order by id", (k["trace_id"],)
+        ),
+        # Bedste plads på tværs af metoderne først
+        "pool": hent(
+            "select p.*, s.kategori, s.emne, s.content from kandidat_pool p "
+            "left join helpdesk_sager s on s.sagsid = p.sagsid where p.kandidat_id = %s "
+            # Claudes relevante først i Claudes rækkefølge, så resten efter bedste søgeplads
+            "order by p.claude_relevant desc nulls last, p.claude_rang, "
+            "least(coalesce(p.vektor_rang, 99), coalesce(p.ord_rang, 99), coalesce(p.model_rang, 99)), "
+            "p.sagsid",
+            (kandidat_id,),
+        ),
+    }
+
+
+@app.put("/api/gennemgang/{kandidat_id}")
+def gem_vurdering(kandidat_id: str, data: Vurdering):
+    if data.vurdering not in (None, "bestaaet", "ikke_bestaaet"):
+        raise HTTPException(400, "vurdering skal være bestaaet, ikke_bestaaet eller tom")
+    skriv(
+        "update kandidater set vurdering = %s, note = %s, "
+        "gennemgaaet = case when %s::text is null and %s::text is null then null else now() end where id = %s",
+        (data.vurdering, data.note, data.vurdering, data.note, kandidat_id),
+    )
+    return {"ok": True}
+
+
+@app.put("/api/gennemgang/{kandidat_id}/pool/{sagsid}")
+def gem_relevans(kandidat_id: str, sagsid: str, data: Relevans):
+    skriv(
+        "update kandidat_pool set relevant = %s, maerket = case when %s::boolean is null then null else now() end "
+        "where kandidat_id = %s and sagsid = %s",
+        (data.relevant, data.relevant, kandidat_id, sagsid),
+    )
+    return {"ok": True}
+
+
+@app.post("/api/gennemgang/{kandidat_id}/bekraeft")
+def bekraeft_resten(kandidat_id: str):
+    """Bekræfter Claudes forslag for alle sager til kandidaten, som du ikke har taget stilling til endnu."""
+    antal = skriv(
+        "update kandidat_pool set relevant = claude_relevant, maerket = now() "
+        "where kandidat_id = %s and relevant is null and claude_relevant is not null",
+        (kandidat_id,),
+    )
+    return {"ok": True, "antal": antal}
+
+
+@app.post("/api/gennemgang/{kandidat_id}/pool")
+def tilfoej_til_pool(kandidat_id: str, data: NySag):
+    """En relevant sag, som ingen søgemetode fandt. Den kommer i poolen uden plads og mærkes relevant."""
+    sagsid = data.sagsid.strip().upper()
+    if not hent("select 1 from helpdesk_sager where sagsid = %s", (sagsid,)):
+        raise HTTPException(404, f"{sagsid} findes ikke blandt de indekserede sager")
+    skriv(
+        "insert into kandidat_pool (kandidat_id, sagsid, relevant, maerket) values (%s, %s, true, now()) "
+        "on conflict (kandidat_id, sagsid) do update set relevant = true, maerket = now()",
+        (kandidat_id, sagsid),
+    )
+    return {"ok": True}
 
 
 if __name__ == "__main__":

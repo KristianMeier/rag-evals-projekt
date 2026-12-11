@@ -50,13 +50,14 @@ def _json(vaerdi):
 # ---------------------------------------------------------------------------------------------
 
 def start_trace(trace_id, kilde, tilstand, spoergsmaal, chat_model, temperatur, systemprompt, prompt_hash,
-                embed_model, eval_koersel_id=None, testcase_id=None):
+                embed_model, eval_koersel_id=None, testcase_id=None, soegemetode=None, reranker=None):
     """Opretter tracet, før modellen spørges, så også et spørgsmål, der fejler eller hænger, kan ses."""
     _skriv(
         "insert into traces (id, kilde, eval_koersel_id, testcase_id, tilstand, spoergsmaal, chat_model, "
-        "temperatur, systemprompt, prompt_hash, embed_model) values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+        "temperatur, systemprompt, prompt_hash, embed_model, soegemetode, reranker) "
+        "values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
         (trace_id, kilde, eval_koersel_id, testcase_id, tilstand, spoergsmaal, chat_model, temperatur,
-         systemprompt, prompt_hash, embed_model),
+         systemprompt, prompt_hash, embed_model, soegemetode, reranker),
     )
 
 
@@ -94,8 +95,9 @@ def afslut_trace(trace_id, status, ms_ialt, svar=None, kilder=None, fejl=None, a
 # ---------------------------------------------------------------------------------------------
 
 def log_soegning(trace_id, vaerktoej, soegetekst, antal, embed_model, ms_ialt, maalinger=None, traef=None,
-                 fejl=None):
-    """traef: liste af dicts med rang, kilde, overskrift, afstand og uddrag."""
+                 fejl=None, soegemetode=None, reranker=None, eval_koersel_id=None, testcase_id=None):
+    """traef: liste af dicts med rang, kilde, overskrift, afstand og uddrag, og evt. vektor_rang, ord_rang,
+    rrf_score, foer_rang og rerank_score. Kun træf med rang <= antal gik til modellen."""
     maalinger = maalinger or {}
     try:
         con = forbind()
@@ -103,16 +105,22 @@ def log_soegning(trace_id, vaerktoej, soegetekst, antal, embed_model, ms_ialt, m
             with con, con.cursor() as cur:  # søgning og træf i samme transaktion
                 cur.execute(
                     "insert into soegninger (trace_id, vaerktoej, soegetekst, antal, embed_model, ms_embed, ms_db, "
-                    "ms_ialt, fejl) values (%s, %s, %s, %s, %s, %s, %s, %s, %s) returning id",
+                    "ms_ialt, fejl, soegemetode, reranker, hentet, ms_rerank, rerank_pris_usd, eval_koersel_id, testcase_id) "
+                    "values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) returning id",
                     (trace_id, vaerktoej, soegetekst, antal, embed_model, maalinger.get("ms_embed"),
-                     maalinger.get("ms_db"), ms_ialt, fejl),
+                     maalinger.get("ms_db"), ms_ialt, fejl, soegemetode, reranker, maalinger.get("hentet"),
+                     maalinger.get("ms_rerank"), maalinger.get("rerank_pris_usd"),
+                     eval_koersel_id, testcase_id),
                 )
                 soegning_id = cur.fetchone()[0]
                 for t in traef or []:
                     cur.execute(
-                        "insert into soege_traef (soegning_id, rang, kilde, overskrift, afstand, uddrag) "
-                        "values (%s, %s, %s, %s, %s, %s)",
-                        (soegning_id, t["rang"], t["kilde"], t["overskrift"], t["afstand"], t["uddrag"]),
+                        "insert into soege_traef (soegning_id, rang, kilde, overskrift, afstand, uddrag, "
+                        "vektor_rang, ord_rang, rrf_score, foer_rang, rerank_score) "
+                        "values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                        (soegning_id, t["rang"], t["kilde"], t["overskrift"], t["afstand"], t["uddrag"],
+                         t.get("vektor_rang"), t.get("ord_rang"), t.get("rrf_score"), t.get("foer_rang"),
+                         t.get("rerank_score")),
                     )
         finally:
             con.close()

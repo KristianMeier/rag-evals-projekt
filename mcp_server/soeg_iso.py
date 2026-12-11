@@ -1,17 +1,20 @@
-"""Søgning i ISO 42001-dokumenterne (bge-m3 + pgvector). Bruges af MCP-serveren, som er eneste vej til data."""
+"""Søgning i ISO 42001-dokumenterne. Bruges af MCP-serveren, som er eneste vej til data.
 
-from faelles.llm import soeg
+Søgemetode (vektor/hybrid) og reranker vælges pr. spørgsmål; se faelles/soegning.py.
+"""
+
+from faelles import soegning
 
 TABEL = "iso_procedure"
 TOP_K = 5
 
 
-def retrieve_chunks(query, top_k=TOP_K):
-    """Henter de top_k mest relevante chunks.
+def retrieve_chunks(query, top_k=TOP_K, metode=soegning.STANDARD_METODE, reranker=None):
+    """Returnerer (kandidater, målinger). De første top_k kandidater er dem, modellen får.
 
-    Returnerer (chunks, målinger): chunks er en liste af (filnavn, overskrift, content, afstand).
+    Hver kandidats "raekke" er (filnavn, overskrift, content, afstand).
     """
-    return soeg(TABEL, "filnavn, overskrift, content", query, top_k)
+    return soegning.soeg(TABEL, query, top_k, metode=metode, reranker=reranker)
 
 
 def formater_kontekst(chunks):

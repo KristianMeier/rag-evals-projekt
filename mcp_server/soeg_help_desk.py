@@ -1,17 +1,20 @@
-"""Søgning i help desk-sagerne (bge-m3 + pgvector). Bruges af MCP-serveren, som er eneste vej til data."""
+"""Søgning i help desk-sagerne. Bruges af MCP-serveren, som er eneste vej til data.
 
-from faelles.llm import soeg
+Søgemetode (vektor/hybrid) og reranker vælges pr. spørgsmål; se faelles/soegning.py.
+"""
+
+from faelles import soegning
 
 TABEL = "helpdesk_sager"
 TOP_K = 5
 
 
-def retrieve_sager(query, top_k=TOP_K):
-    """Henter de top_k mest lignende sager.
+def retrieve_sager(query, top_k=TOP_K, metode=soegning.STANDARD_METODE, reranker=None):
+    """Returnerer (kandidater, målinger). De første top_k kandidater er dem, modellen får.
 
-    Returnerer (sager, målinger): sager er en liste af (sagsid, kategori, emne, content, afstand).
+    Hver kandidats "raekke" er (sagsid, kategori, emne, content, afstand).
     """
-    return soeg(TABEL, "sagsid, kategori, emne, content", query, top_k)
+    return soegning.soeg(TABEL, query, top_k, metode=metode, reranker=reranker)
 
 
 def formater_sager(sager):

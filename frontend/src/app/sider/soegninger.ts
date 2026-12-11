@@ -41,9 +41,10 @@ import { SoegeTraef } from './soege-traef';
         } @else {
           <details>
             <summary class="lille">
+              {{ s.soegemetode ?? 'vektor' }}{{ s.reranker ? ' + ' + s.reranker : '' }} ·
               {{ s.traef.length }} træf · bedste: {{ s.traef[0]?.kilde }} (afstand {{ s.traef[0]?.afstand?.toFixed(3) }})
             </summary>
-            <app-soege-traef [traef]="s.traef" />
+            <app-soege-traef [traef]="s.traef" [antal]="s.antal" />
           </details>
         }
       </div>

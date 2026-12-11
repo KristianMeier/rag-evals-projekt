@@ -39,6 +39,7 @@ import { SoegeTraef } from './soege-traef';
           Tilstand <strong>{{ t.tilstand }}</strong> · chatmodel <span class="mono">{{ t.chat_model }}</span> ·
           temperatur {{ t.temperatur }} · prompt <span class="mono">{{ t.prompt_hash }}</span>
           @if (t.embed_model) { · embedding <span class="mono">{{ t.embed_model }}</span> }
+          @if (t.soegemetode) { · søgning <strong>{{ t.soegemetode }}</strong> · reranker <strong>{{ t.reranker ?? 'ingen' }}</strong> }
         </p>
         <p class="daempet lille">
           Prompt-hashen er et fingeraftryk af systemprompten. Ændres prompten, ændres hashen, og så kan to svar ikke sammenlignes direkte.
@@ -106,9 +107,12 @@ import { SoegeTraef } from './soege-traef';
               <div class="mono">{{ trin.argumenter | json2 }}</div>
               @if (soegningTil(trin); as s) {
                 <p class="lille">
-                  Søgte på <strong>"{{ s.soegetekst }}"</strong> · embedding {{ sek(s.ms_embed) }} · database {{ sek(s.ms_db) }}
+                  Søgte på <strong>"{{ s.soegetekst }}"</strong> · {{ s.soegemetode ?? 'vektor' }}
+                  @if (s.reranker) { + {{ s.reranker }} }
+                  · embedding {{ sek(s.ms_embed) }} · database {{ sek(s.ms_db) }}
+                  @if (s.ms_rerank !== null) { · reranker {{ sek(s.ms_rerank) }} }
                 </p>
-                <app-soege-traef [traef]="s.traef" />
+                <app-soege-traef [traef]="s.traef" [antal]="s.antal" />
               }
               <details>
                 <summary class="lille">Det, modellen fik tilbage (præcis tekst)</summary>

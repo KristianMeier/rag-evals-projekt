@@ -48,6 +48,7 @@ import { dollar, sek, tal, tid } from '../format';
           <option value="">Alle</option>
           <option value="chat">Chat</option>
           <option value="eval">Eval</option>
+          <option value="gennemgang">Gennemgang</option>
         </select>
       </label>
       <label>Tilstand

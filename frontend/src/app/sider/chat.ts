@@ -3,12 +3,14 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { Api, SvarFraChat, Tilstand } from '../api';
+import { Api, Soegevalg, SvarFraChat, Tilstand } from '../api';
 import { MarkdownPipe } from '../format';
 
 interface Samtale {
   spoergsmaal: string;
   tilstand: string;
+  soegemetode: string | null;
+  reranker: string | null;
   svar?: SvarFraChat;
   fejl?: string;
   traceId?: string;
@@ -30,6 +32,14 @@ interface Samtale {
         Hvert spørgsmål bliver til et <strong>trace</strong> i loggen med alle trin: modelkald, søgninger, træf, tokens, tid og pris.
         Klik på linket under svaret for at se det.
       </p>
+      <p>
+        <strong>Søgning:</strong> <em>Vektor</em> finder tekster med samme betydning (bge-m3).
+        <em>Hybrid</em> kører også en ordsøgning (Postgres fuldtekst) og smelter de to lister sammen med RRF,
+        så eksakte ord som printernavne og fejlkoder også bliver fundet.
+        <strong>Reranker:</strong> Søgningen henter {{ valg.value()?.hent ?? 20 }} kandidater, og rerankeren læser spørgsmålet
+        og hver kandidat sammen og sorterer dem igen. Modellen får de 5 bedste.
+        I tracet kan du se, hvor hver kandidat lå før og efter.
+      </p>
     </details>
 
     <form class="kort raekke" (ngSubmit)="spoerg()">
@@ -38,6 +48,19 @@ interface Samtale {
           <option [value]="t.id">{{ t.navn }}</option>
         }
       </select>
+      @if (soeger()) {
+        <select name="soegemetode" [(ngModel)]="soegemetode" title="Søgemetode">
+          @for (m of valg.value()?.metoder ?? []; track m) {
+            <option [value]="m">{{ m === 'hybrid' ? 'Hybrid (vektor + ord)' : 'Vektor' }}</option>
+          }
+        </select>
+        <select name="reranker" [(ngModel)]="reranker" title="Reranker">
+          <option [ngValue]="null">Ingen reranker</option>
+          @for (r of valg.value()?.rerankere ?? []; track r.id) {
+            <option [ngValue]="r.id">{{ r.id }}</option>
+          }
+        </select>
+      }
       <input name="spoergsmaal" [(ngModel)]="spoergsmaal" style="flex: 1; min-width: 260px"
              placeholder="Fx: Word siger at produktet ikke er aktiveret" required />
       <button [disabled]="venter() || !spoergsmaal.trim()">Spørg</button>
@@ -51,7 +74,11 @@ interface Samtale {
       <div class="kort">
         <div class="raekke" style="justify-content: space-between">
           <h3>{{ s.spoergsmaal }}</h3>
-          <span class="maerke">{{ navnPaa(s.tilstand) }}</span>
+          <span class="raekke">
+            <span class="maerke">{{ navnPaa(s.tilstand) }}</span>
+            @if (s.soegemetode) { <span class="maerke">{{ s.soegemetode }}</span> }
+            @if (s.reranker) { <span class="maerke">{{ s.reranker }}</span> }
+          </span>
         </div>
         @if (s.fejl) {
           <div class="fejlboks">{{ s.fejl }}</div>
@@ -76,24 +103,38 @@ export class ChatSide {
   private api = inject(Api);
 
   tilstande = httpResource<Tilstand[]>(() => '/api/tilstande');
+  valg = httpResource<Soegevalg>(() => '/api/soegevalg');
   tilstand = 'help_desk';
+  soegemetode = 'vektor';
+  reranker: string | null = null;
   spoergsmaal = '';
   samtaler = signal<Samtale[]>([]); // nyeste øverst; forsvinder, når siden genindlæses (loggen gemmer dem)
   venter = signal(false);
   sekunder = signal(0);
+
+  /** Søgevalgene giver kun mening, når tilstanden har værktøjer (Normal model søger ikke). */
+  soeger() {
+    return !!this.tilstande.value()?.find((t) => t.id === this.tilstand)?.vaerktoejer.length;
+  }
 
   navnPaa(id: string) {
     return this.tilstande.value()?.find((t) => t.id === id)?.navn ?? id;
   }
 
   async spoerg() {
-    const samtale: Samtale = { spoergsmaal: this.spoergsmaal.trim(), tilstand: this.tilstand };
+    const soeger = this.soeger();
+    const samtale: Samtale = {
+      spoergsmaal: this.spoergsmaal.trim(),
+      tilstand: this.tilstand,
+      soegemetode: soeger ? this.soegemetode : null,
+      reranker: soeger ? this.reranker : null,
+    };
     if (!samtale.spoergsmaal) return;
     this.venter.set(true);
     this.sekunder.set(0);
     const ur = setInterval(() => this.sekunder.update((s) => s + 1), 1000);
     try {
-      samtale.svar = await firstValueFrom(this.api.spoerg(samtale.spoergsmaal, samtale.tilstand));
+      samtale.svar = await firstValueFrom(this.api.spoerg(samtale.spoergsmaal, samtale.tilstand, this.soegemetode, this.reranker));
       samtale.traceId = samtale.svar.id;
       this.spoergsmaal = '';
     } catch (e: any) {

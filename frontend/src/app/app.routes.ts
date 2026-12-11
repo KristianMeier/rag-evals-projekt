@@ -2,6 +2,8 @@ import { Routes } from '@angular/router';
 import { ChatSide } from './sider/chat';
 import { EvalDetaljeSide } from './sider/eval-detalje';
 import { EvalsSide } from './sider/evals';
+import { GennemgangSide } from './sider/gennemgang';
+import { KandidatSide } from './sider/kandidat';
 import { LogSide } from './sider/log';
 import { SoegningerSide } from './sider/soegninger';
 import { TraceSide } from './sider/trace';
@@ -14,5 +16,7 @@ export const routes: Routes = [
   { path: 'soegninger', component: SoegningerSide, title: 'Søgninger' },
   { path: 'evals', component: EvalsSide, title: 'Evals' },
   { path: 'evals/:id', component: EvalDetaljeSide, title: 'Eval-kørsel' },
+  { path: 'gennemgang', component: GennemgangSide, title: 'Gennemgang' },
+  { path: 'gennemgang/:id', component: KandidatSide, title: 'Kandidat' },
   { path: '**', redirectTo: 'chat' },
 ];

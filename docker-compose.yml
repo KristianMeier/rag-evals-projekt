@@ -28,6 +28,10 @@ services:
     env_file: .env
     environment:
       PG_HOST: db
+    volumes:
+      # evals-mappen deles med Windows: scripts kan rettes uden ny build, og filer, som
+      # containeren skriver (fx evals/claude/*.csv), havner direkte i projektmappen
+      - ./evals:/app/evals
     depends_on:
       db:
         condition: service_healthy

@@ -63,7 +63,8 @@ def kort(filnavn, overskrift):
 
 for spoergsmaal in args.spoergsmaal or STANDARD_SPOERGSMAAL:
     # 2. Den normale søgning, bare med flere afsnit end de 5, modellen får i dag
-    chunks, maalinger = soeg_iso.retrieve_chunks(spoergsmaal, args.hent)
+    kandidater, maalinger = soeg_iso.retrieve_chunks(spoergsmaal, args.hent)
+    chunks = [k["raekke"] for k in kandidater]
     dokumenter = [f"{filnavn} – {overskrift}\n{content}" for filnavn, overskrift, content, _ in chunks]
 
     # 3. Rerankeren giver hvert afsnit en score for, hvor godt det svarer på spørgsmålet

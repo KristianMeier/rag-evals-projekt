@@ -1,0 +1,2 @@
+# Datasættets sha256 gemmes på hver eval-kørsel, så Git må ikke ændre linjeskiftene
+evals/datasaet/*.jsonl text eol=lf

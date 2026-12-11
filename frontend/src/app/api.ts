@@ -19,7 +19,7 @@ export interface SvarFraChat {
 export interface TraceKort {
   id: string;
   tid: string;
-  kilde: 'chat' | 'eval';
+  kilde: 'chat' | 'eval' | 'gennemgang';
   tilstand: string;
   spoergsmaal: string;
   status: 'koerer' | 'ok' | 'fejl';
@@ -33,6 +33,15 @@ export interface TraceKort {
   prompt_hash: string;
   eval_koersel_id: number | null;
   testcase_id: string | null;
+  soegemetode: string | null;
+  reranker: string | null;
+}
+
+export interface Soegevalg {
+  metoder: string[];
+  standard_metode: string;
+  rerankere: { id: string; model: string }[];
+  hent: number;
 }
 
 export interface Trin {
@@ -65,6 +74,11 @@ export interface Traef {
   overskrift: string;
   afstand: number;
   uddrag: string;
+  vektor_rang?: number | null;
+  ord_rang?: number | null;
+  rrf_score?: number | null;
+  foer_rang?: number | null;
+  rerank_score?: number | null;
 }
 
 export interface Soegning {
@@ -79,6 +93,11 @@ export interface Soegning {
   ms_db: number | null;
   ms_ialt: number | null;
   fejl: string | null;
+  soegemetode: string | null;
+  reranker: string | null;
+  hentet: number | null;
+  ms_rerank: number | null;
+  rerank_pris_usd: number | null;
   traef: Traef[];
 }
 
@@ -123,7 +142,19 @@ export interface EvalKoersel {
   konfiguration: Record<string, unknown> | null;
   status: 'koerer' | 'faerdig' | 'fejl';
   antal_testcases: number;
-  scores: Record<string, { gennemsnit: number; antal: number }> | null;
+  scores: Record<string, { gennemsnit: number; antal: number; nedre?: number; oevre?: number }> | null;
+}
+
+/** Forskellen B - A på de cases, begge kørsler har. */
+export interface Sammenligning {
+  scorer: string;
+  forskel: number;
+  nedre: number;
+  oevre: number;
+  p: number;
+  antal: number;
+  bedre: number;
+  vaerre: number;
 }
 
 export interface EvalResultat {
@@ -145,7 +176,86 @@ export interface EvalKoerselDetalje extends EvalKoersel {
 export class Api {
   private http = inject(HttpClient);
 
-  spoerg(spoergsmaal: string, tilstand: string) {
-    return this.http.post<SvarFraChat>('/api/spoerg', { spoergsmaal, tilstand });
+  gemVurdering(id: string, vurdering: VurderingTekst, note: string | null) {
+    return this.http.put('/api/gennemgang/' + id, { vurdering, note });
   }
+
+  gemRelevans(id: string, sagsid: string, relevant: boolean | null) {
+    return this.http.put(`/api/gennemgang/${id}/pool/${sagsid}`, { relevant });
+  }
+
+  bekraeftResten(id: string) {
+    return this.http.post<{ antal: number }>(`/api/gennemgang/${id}/bekraeft`, {});
+  }
+
+  tilfoejSag(id: string, sagsid: string) {
+    return this.http.post(`/api/gennemgang/${id}/pool`, { sagsid });
+  }
+
+  spoerg(spoergsmaal: string, tilstand: string, soegemetode: string, reranker: string | null) {
+    return this.http.post<SvarFraChat>('/api/spoerg', { spoergsmaal, tilstand, soegemetode, reranker });
+  }
+}
+
+// ---- Gennemgang af kandidater til golden dataset (trin 3) ----
+
+export type VurderingTekst = 'bestaaet' | 'ikke_bestaaet' | null;
+
+export interface KandidatKort {
+  id: string;
+  kategori: string;
+  emne: string;
+  spoergsmaal: string;
+  vurdering: VurderingTekst;
+  note: string | null;
+  gennemgaaet: string | null;
+  trace_id: string | null;
+  trace_status: string | null;
+  claude_behavior: 'answer' | 'refuse' | null;
+  claude_note: string | null;
+  pool: number;
+  maerket: number;
+  relevante: number;
+  claude_relevante: number;
+  sammenlignet: number;
+  begge_ja: number;
+  begge_nej: number;
+  claude_ja_du_nej: number;
+  claude_nej_du_ja: number;
+}
+
+export interface PoolSag {
+  sagsid: string;
+  vektor_rang: number | null;
+  ord_rang: number | null;
+  model_rang: number | null;
+  relevant: boolean | null;
+  claude_relevant: boolean | null;
+  claude_rang: number | null;
+  claude_begrundelse: string | null;
+  kategori: string | null;
+  emne: string | null;
+  content: string | null;
+}
+
+export interface Kandidat {
+  id: string;
+  kilde_sagsid: string;
+  kategori: string;
+  emne: string;
+  frasorteret_aarsag: string;
+  spoergsmaal: string;
+  original_loesning: string | null;
+  trace_id: string | null;
+  vurdering: VurderingTekst;
+  note: string | null;
+  gennemgaaet: string | null;
+  claude_behavior: 'answer' | 'refuse' | null;
+  claude_note: string | null;
+  claude_importeret: string | null;
+  forrige: string | null;
+  naeste: string | null;
+  trace: { id: string; status: string; svar: string | null; kilder: string[] | null; ms_ialt: number | null; fejl: string | null } | null;
+  modellens_soegninger: { soegetekst: string; vaerktoej: string }[];
+  pool: PoolSag[];
 }

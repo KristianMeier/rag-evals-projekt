@@ -16,6 +16,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 
 from faelles.konfiguration import hemmeligheder, kraev
+from faelles import soegning
 from faelles.llm import EMBED_MODEL
 from faelles import logning as logdb
 from faelles.logning import logning
@@ -25,6 +26,9 @@ PORT = 7862
 
 # Spørgsmålets id fra headeren X-Trace-Id (sat af chatbot-backenden). OpenWebUI sender ingen, så er den None
 SPOR_ID = contextvars.ContextVar("spor_id", default=None)
+# Søgemetode og reranker fra headerne X-Soegemetode og X-Reranker (sat af chatbot-backenden). Ellers standarden
+SOEGEMETODE = contextvars.ContextVar("soegemetode", default=soegning.STANDARD_METODE)
+RERANKER = contextvars.ContextVar("reranker", default=None)
 
 kraev("MCP_TOKEN")
 
@@ -42,15 +46,18 @@ server = MCPServer(
 )
 
 
-def log_soegning(vaerktoej, spoergsmaal, antal, raekker, maalinger, start_tid, kilde, overskrift):
-    """Skriver søgningen og alle træf med afstand i databasen. kilde/overskrift henter felterne fra en række."""
+def log_soegning(vaerktoej, spoergsmaal, antal, kandidater, maalinger, start_tid, kilde, overskrift):
+    """Skriver søgningen og ALLE kandidater i databasen. De første 'antal' gik til modellen.
+    kilde/overskrift henter felterne fra en række."""
     logdb.log_soegning(
         SPOR_ID.get(), vaerktoej, spoergsmaal, antal, EMBED_MODEL,
         ms_ialt=round((time.time() - start_tid) * 1000), maalinger=maalinger,
+        soegemetode=SOEGEMETODE.get(), reranker=RERANKER.get(),
         traef=[
-            {"rang": i, "kilde": kilde(r), "overskrift": overskrift(r),
-             "afstand": round(float(r[-1]), 4), "uddrag": str(r[-2])[:500]}
-            for i, r in enumerate(raekker, start=1)
+            {"rang": i, "kilde": kilde(k["raekke"]), "overskrift": overskrift(k["raekke"]),
+             "afstand": round(k["afstand"], 4), "uddrag": str(k["raekke"][-2])[:500],
+             **{f: k[f] for f in ("vektor_rang", "ord_rang", "rrf_score", "foer_rang", "rerank_score")}}
+            for i, k in enumerate(kandidater, start=1)
         ],
     )
 
@@ -58,7 +65,8 @@ def log_soegning(vaerktoej, spoergsmaal, antal, raekker, maalinger, start_tid, k
 def log_fejl(vaerktoej, spoergsmaal, antal, start_tid, fejl):
     logning(f"MCP FEJL ved {vaerktoej} {spoergsmaal!r}: {fejl!r}\n{traceback.format_exc()}")
     logdb.log_soegning(SPOR_ID.get(), vaerktoej, spoergsmaal, antal, EMBED_MODEL,
-                       ms_ialt=round((time.time() - start_tid) * 1000), fejl=f"{fejl!r}\n{traceback.format_exc()}")
+                       ms_ialt=round((time.time() - start_tid) * 1000), fejl=f"{fejl!r}\n{traceback.format_exc()}",
+                       soegemetode=SOEGEMETODE.get(), reranker=RERANKER.get())
 
 
 @server.tool()
@@ -73,13 +81,14 @@ def soeg_iso_procedurer(spoergsmaal: str, antal: int = 5) -> str:
     start_tid = time.time()
     antal = max(1, min(int(antal), 10))
     try:
-        chunks, maalinger = soeg_iso.retrieve_chunks(spoergsmaal, antal)
+        kandidater, maalinger = soeg_iso.retrieve_chunks(spoergsmaal, antal, SOEGEMETODE.get(), RERANKER.get())
+        chunks = [k["raekke"] for k in kandidater[:antal]]
     except Exception as fejl:
         log_fejl("soeg_iso_procedurer", spoergsmaal, antal, start_tid, fejl)
         return "Søgningen i ISO 42001-dokumenterne fejlede. Prøv igen om lidt, eller kontakt servicedesk."
     filer = ", ".join(sorted({c[0] for c in chunks}))
     logning(f"MCP-søgning [{SPOR_ID.get()}]: {spoergsmaal!r} | kilder: {filer} | {time.time() - start_tid:.1f} sek.")
-    log_soegning("soeg_iso_procedurer", spoergsmaal, antal, chunks, maalinger, start_tid,
+    log_soegning("soeg_iso_procedurer", spoergsmaal, antal, kandidater, maalinger, start_tid,
                  kilde=lambda r: r[0], overskrift=lambda r: r[1])
     if not chunks:
         return "Der blev ikke fundet noget i ISO 42001-dokumenterne."
@@ -100,7 +109,8 @@ def soeg_helpdesk_sager(spoergsmaal: str, antal: int = 5) -> str:
     start_tid = time.time()
     antal = max(1, min(int(antal), 10))
     try:
-        sager, maalinger = soeg_help_desk.retrieve_sager(spoergsmaal, antal)
+        kandidater, maalinger = soeg_help_desk.retrieve_sager(spoergsmaal, antal, SOEGEMETODE.get(), RERANKER.get())
+        sager = [k["raekke"] for k in kandidater[:antal]]
     except Exception as fejl:
         log_fejl("soeg_helpdesk_sager", spoergsmaal, antal, start_tid, fejl)
         return "Søgningen i help desk-sagerne fejlede. Prøv igen om lidt, eller kontakt servicedesk."
@@ -108,7 +118,7 @@ def soeg_helpdesk_sager(spoergsmaal: str, antal: int = 5) -> str:
         f"MCP-help desk-søgning [{SPOR_ID.get()}]: {spoergsmaal!r} | sager: {', '.join(s[0] for s in sager)} "
         f"| {time.time() - start_tid:.1f} sek."
     )
-    log_soegning("soeg_helpdesk_sager", spoergsmaal, antal, sager, maalinger, start_tid,
+    log_soegning("soeg_helpdesk_sager", spoergsmaal, antal, kandidater, maalinger, start_tid,
                  kilde=lambda r: r[0], overskrift=lambda r: f"{r[1]} > {r[2]}")
     if not sager:
         return "Der blev ikke fundet nogen lignende help desk-sager."
@@ -137,6 +147,10 @@ class KraevToken:
             # Værktøjerne kører i en opgave, der arver denne kontekst, så de kan læse id'et
             spor_id = headers.get(b"x-trace-id", b"").decode("ascii", "replace")[:32] or None
             SPOR_ID.set(spor_id)
+            metode = headers.get(b"x-soegemetode", b"").decode("ascii", "replace")
+            SOEGEMETODE.set(metode if metode in soegning.METODER else soegning.STANDARD_METODE)
+            reranker = headers.get(b"x-reranker", b"").decode("ascii", "replace")
+            RERANKER.set(reranker if reranker in soegning.RERANKERE else None)
         await self.app(scope, receive, send)
 
 

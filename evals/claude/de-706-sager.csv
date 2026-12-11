@@ -1,0 +1,1555 @@
+﻿sagsid,kategori,emne,content
+INC240025,Software,Office aktivering,"Problem: der står 'produktet er ikke aktiveret' øverst i word og jeg kan ikke redigere
+Svar til brugeren: Din Office-licens manglede. Den er tildelt nu – luk alle Office-programmer, åbn Word igen og log ind med din arbejdsmail, hvis du bliver bedt om det."
+INC240093,E-mail & Outlook,Signatur,"Problem: har ikke nogen signatur på mobilen
+Svar til brugeren: Signaturen styres centralt og henter din titel fra HR-systemet. Den tilføjes automatisk på serveren, når mailen sendes – også fra mobilen. Vi har opdateret din titel, så den nye signatur kommer på inden for et døgn."
+INC240115,Fagsystemer,Fejlbesked i Zendesk,"Problem: får fejlbesked 'der opstod en fejl under bogføring' i zendesk vedhæfter screenshot
+Løsning (IT): Fejl i bogføringsopsætning. Sendt til leverandør, rettet i patch."
+INC240288,Password & Login,Nulstil adgangskode,"Problem: kan ikke logge ind, har glemt min kode
+Svar til brugeren: Din konto er låst op, og du har fået en midlertidig adgangskode via SMS. Du bliver bedt om at vælge en ny, når du logger på."
+INC240378,Teams & Møder,Ekstern adgang til Teams,"Problem: Vi skal dele filer med en kunde. Kan de få adgang til vores Team?
+Svar til brugeren: Som ejer af teamet kan du klikke på de tre prikker ved teamnavnet > Tilføj medlem og skrive den eksterne mailadresse. Vedkommende får en invitation. Husk at fjerne dem igen, når projektet slutter."
+INC240454,Telefoni & Mobil,Omstilling virker ikke,"Problem: Kunderne kan ikke komme igennem på hovednummeret
+Løsning (IT): Fejl i kø-regel efter ændring af åbningstider. Rettet.
+Svar til brugeren: Fejlen skyldtes en forkert indstilling i telefonkøen efter ændring af åbningstider. Det er rettet nu."
+INC240521,Fratrædelse,Fratrådt med øjeblikkelig virkning,"Problem: morten jørgensen er fratrådt med øjeblikkelig virkning luk adgang i dag
+Løsning (IT): Konto spærret straks, sessioner tilbagekaldt, mobil fjernslettet."
+INC240583,Sikkerhed,Ændring af bankoplysninger,"Problem: fået mail fra en leverandør med nyt kontonummer er det ok?
+Løsning (IT): Ændring af kontonummer bekræftet falsk ved opringning til leverandør. Sendt videre til Økonomi.
+Svar til brugeren: Ændringer af kontonumre skal altid bekræftes ved at ringe til leverandøren på et nummer, du allerede kender – ikke det i mailen. Vi har ringet, og mailen var falsk. Økonomi er orienteret."
+INC240706,Password & Login,Låst ude igen,"Problem: Min konto bliver låst flere gange om dagen. Jeg har ikke tastet forkert.
+Svar til brugeren: Din konto blev låst, fordi din telefon blev ved med at prøve med den gamle kode. Den er låst op nu – husk at opdatere koden i mail-appen på din telefon, ellers sker det igen."
+INC240908,Bestilling,Ny skærm,"Problem: jeg vil gerne bestille en større skærm (27"") louise kristensen har godkendt
+Løsning (IT): Bestilt hos leverandør, forventet levering 3 dage. Opsættes ved arbejdsplads."
+INC240936,Sikkerhed,Har klikket på et link,"Problem: Jeg kom til at klikke på et link i en mail og tastede min kode ind. Hvad gør jeg??
+Svar til brugeren: Vi har skiftet din adgangskode og logget dig ud alle steder. Vi har ikke set tegn på misbrug. Du får en ny midlertidig kode via SMS. Tak fordi du sagde det med det samme – det gør en stor forskel."
+INC241241,Adgang & Rettigheder,Kan ikke se info@ postkassen,"Problem: info@ er væk fra min outlook efter i gik den reparerede
+Løsning (IT): Postkassen var fjernet ved Outlook-genopsætning. Tilføjet manuelt igen under Kontoindstillinger."
+INC241381,Fagsystemer,Rapport i Salesforce tom,"Problem: Rapporten 'Debitorliste' i Salesforce viser ingen data
+Løsning (IT): Filter i rapport var gemt forkert. Nulstillet brugerindstillinger.
+Svar til brugeren: Rapporten havde gemt et gammelt filter. Vi har nulstillet dine indstillinger, så rapporten virker igen."
+INC241444,Sikkerhed,Tastet kode på falsk side,"Problem: Jeg kom til at klikke på et link i en mail og tastede min kode ind. Hvad gør jeg??
+Løsning (IT): Bruger har indtastet kode på phishingside. Password nulstillet, sessioner tilbagekaldt, MFA tjekket, ingen mistænkelige logins fundet.
+Svar til brugeren: Vi har skiftet din adgangskode og logget dig ud alle steder. Vi har ikke set tegn på misbrug. Du får en ny midlertidig kode via SMS. Tak fordi du sagde det med det samme – det gør en stor forskel."
+INC241482,Sikkerhed,Underlig mail fra chefen,"Problem: Mail fra direktøren der beder mig købe gavekort. Virker underlig.
+Løsning (IT): CEO-fraud. Mail fjernet fra 14 postkasser. Advarsel sendt til alle."
+INC241582,Password & Login,Låst ude igen,"Problem: Jeg bliver låst ude hver morgen, også selvom jeg ikke har prøvet at logge på.
+Løsning (IT): Konto var låst pga. gammel kode gemt på mobil (mail-app). Låst op og bedt bruger opdatere kode på telefonen.
+Svar til brugeren: Din konto blev låst, fordi din telefon blev ved med at prøve med den gamle kode. Den er låst op nu – husk at opdatere koden i mail-appen på din telefon, ellers sker det igen."
+INC241684,Hardware,Blæser larmer,"Problem: Min bærbare bliver brandvarm og larmer
+Løsning (IT): Rengjort blæser for støv, opdateret BIOS. Temperatur normal igen."
+INC241795,Software,Opdateringer fejler,"Problem: windows update har stået på 'arbejder på opdateringer 35%' i 2 timer
+Svar til brugeren: Opdateringen er gennemført nu. Husk at genstarte din pc mindst en gang om ugen – det hjælper meget."
+INC241900,E-mail & Outlook,Ændre titel i signatur,"Problem: Har ikke nogen signatur på mobilen
+Svar til brugeren: Signaturen styres centralt og henter din titel fra HR-systemet. Den tilføjes automatisk på serveren, når mailen sendes – også fra mobilen. Vi har opdateret din titel, så den nye signatur kommer på inden for et døgn."
+INC242025,Adgang & Rettigheder,Adgang til Dynamics 365,"Problem: Kan I oprette mig i Dynamics 365? Jeg er startet i Økonomi i mandags.
+Løsning (IT): Sendt videre til systemejer for Dynamics 365, som har oprettet brugeren."
+INC242194,Netværk & VPN,Kode til gæste wifi,"Problem: Gæster kan ikke komme på gæstenettet
+Svar til brugeren: Gæstenettet har fået ny kode. Den hænger i receptionen og i alle mødelokaler."
+INC242360,Sikkerhed,Gavekort fra direktøren?,"Problem: Mail fra direktøren der beder mig købe gavekort. Virker underlig.
+Løsning (IT): CEO-fraud. Mail fjernet fra 14 postkasser. Advarsel sendt til alle.
+Svar til brugeren: Det er svindel. Direktøren beder aldrig om gavekort via mail. Svar ikke på mailen – vi har fjernet den fra alle indbakker."
+INC242378,Teams & Møder,Gæster i Teams,"Problem: Vi skal dele filer med en kunde. Kan de få adgang til vores Team?
+Svar til brugeren: Som ejer af teamet kan du klikke på de tre prikker ved teamnavnet > Tilføj medlem og skrive den eksterne mailadresse. Vedkommende får en invitation. Husk at fjerne dem igen, når projektet slutter."
+INC242543,Password & Login,Telefon mistet MFA,"Problem: Har mistet min telefon i weekenden. Kan ikke logge på noget der kræver MFA. Hvad gør jeg?
+Løsning (IT): Telefon meldt mistet: sessioner tilbagekaldt, MFA nulstillet, midlertidig adgangskode (TAP) udstedt i 8 timer.
+Svar til brugeren: Vi har logget din konto ud på alle enheder og givet dig en midlertidig adgangskode, som virker i 8 timer. Brug den til at logge på. Når du har fået en ny telefon, så ring til os, så sætter vi Authenticator op sammen."
+INC242693,Software,Installation af software,"Problem: Jeg har brug for Visio. Kan jeg selv installere det?
+Løsning (IT): Installeret Visio via Intune Company Portal."
+INC242785,Hardware,Blæser larmer,"Problem: min bærbare bliver brandvarm og larmer
+Svar til brugeren: Blæseren var fyldt med støv. Vi har renset den, og din pc burde være kølig og stille nu."
+INC242868,Software,Office aktivering,"Problem: der står 'produktet er ikke aktiveret' øverst i word og jeg kan ikke redigere
+Løsning (IT): Licens manglede efter afdelingsskift. Tildelt M365 E3. Logget ud og ind af Office."
+INC242962,Netværk & VPN,VPN afbryder,"Problem: Mister VPN-forbindelsen flere gange i timen hjemmefra
+Løsning (IT): Brugerens router blokerede UDP. Skiftet til SSL-tilstand."
+INC243017,Printer,Printer PR-LAGER-01,"Problem: Printeren PR-LAGER-01 printer ikke. Mine udskrifter forsvinder bare.
+Svar til brugeren: Printeren virker igen. Der var en fejl på printserveren, som vi har genstartet."
+INC243098,Teams & Møder,Opret Team,"Problem: Kan I oprette et Team til projekt Ny hjemmeside? Medlemmer: mig, Louise Jørgensen og Susanne Christensen.
+Løsning (IT): Team oprettet og medlemmer tilføjet."
+INC243304,Sikkerhed,Tastet kode på falsk side,"Problem: Jeg kom til at klikke på et link i en mail og tastede min kode ind. Hvad gør jeg??
+Svar til brugeren: Vi har skiftet din adgangskode og logget dig ud alle steder. Vi har ikke set tegn på misbrug. Du får en ny midlertidig kode via SMS. Tak fordi du sagde det med det samme – det gør en stor forskel."
+INC243379,Netværk & VPN,Wifi virker ikke,"Problem: min pc kan ikke finde firmaets wifi men mobilen kan godt
+Løsning (IT): Wifi-profil manglede på pc. Synkroniseret Intune-politik."
+INC243407,Ny medarbejder,Ny elev,"Problem: Vi har en ny elev der starter 4. januar. Navn: Hanne Petersen. Skal bare have pc og mail.
+Løsning (IT): Bruger oprettet. Pc klargjort. Ingen mobil."
+INC243570,Adgang & Rettigheder,Mistet adgang til mappe,"Problem: Efter jeg er skiftet til Økonomi kan jeg ikke længere komme ind i P:\Projekter\2026
+Svar til brugeren: Du blev fjernet fra gruppen, da du skiftede afdeling. Vi skal bruge en godkendelse fra ejeren af mappen, før vi kan give adgang igen. Kan du bede din leder svare på denne mail?"
+INC243633,Printer,Print kommer ikke ud,"Problem: Printeren PR-3-OKO printer ikke. Mine udskrifter forsvinder bare.
+Løsning (IT): Printkø hang på printserver. Spooler genstartet."
+INC243841,Bestilling,Ekstra oplader,"Problem: Kan jeg få en ekstra oplader til hjemmekontoret?
+Løsning (IT): Udleveret fra lager."
+INC243907,E-mail & Outlook,Outlook offline,"Problem: Outlook står på 'Forsøger at oprette forbindelse' hele tiden.
+Svar til brugeren: Vi har lavet en ny Outlook-profil til dig. Det kan tage lidt tid, før alle mails er hentet ned igen."
+INC243934,Telefoni & Mobil,Viderestil til mobil,"Problem: Kan I viderestille mit nummer til min mobil mens jeg er på messe?
+Svar til brugeren: Du kan selv sætte viderestilling op i Teams: Indstillinger > Opkald > Viderestil mine opkald > vælg 'Nyt nummer eller kontakt' og skriv dit mobilnummer."
+INC244023,Fagsystemer,e-conomic langsomt,"Problem: e-conomic er meget langsomt i dag. Det tager 1 min at åbne en ordre.
+Løsning (IT): Database-indekser genopbygget. Performance normal."
+INC244055,Teams & Møder,Skærmdeling grå,"Problem: Kan ikke dele min skærm i Teams. Knappen er grå.
+Løsning (IT): Skærmdeling blokeret af mødepolitik. Ændret til standardpolitik."
+INC244206,Hardware,Trådløst tastatur,"Problem: Mit trådløse tastatur reagerer ikke. Har skiftet batterier.
+Løsning (IT): USB-modtager til tastatur parret igen med Logitech Unifying."
+INC244238,Sikkerhed,Ændring af bankoplysninger,"Problem: Fået mail fra en leverandør med nyt kontonummer. Er det ok?
+Svar til brugeren: Ændringer af kontonumre skal altid bekræftes ved at ringe til leverandøren på et nummer, du allerede kender – ikke det i mailen. Vi har ringet, og mailen var falsk. Økonomi er orienteret."
+INC244273,Teams & Møder,Teams starter ikke,"Problem: Teams starter ikke. Hvid skærm.
+Løsning (IT): Ryddet Teams-cache og geninstalleret."
+INC244372,Telefoni & Mobil,Mail på mobil,"Problem: jeg skal have arbejdsmail på min nye iphone hvordan gør jeg?
+Svar til brugeren: Installer Outlook-appen fra App Store og log ind med din arbejdsmail. Du bliver bedt om at installere 'Company Portal' – følg trinene på skærmen. Det tager ca. 10 minutter."
+INC244451,Netværk & VPN,Kan ikke se S-drev hjemme,"Problem: Kan ikke se S-drevet hjemmefra. Internet virker fint.
+Svar til brugeren: Drevet kræver, at du er forbundet til VPN. Klik på GlobalProtect-ikonet nede ved uret og vælg 'Connect'. Derefter kan du se S-drevet som normalt."
+INC244927,Printer,Scan kommer ikke,"Problem: Scanneren sender ikke længere til min mail
+Svar til brugeren: Fejlen lå på printeren og er rettet nu. Du kan scanne til mail igen."
+INC244968,Fagsystemer,Licens i e-conomic,"Problem: Kan ikke logge på e-conomic - 'Licens ikke tilgængelig'
+Løsning (IT): Alle licenser i brug. Frigjort licenser fra fratrådte brugere."
+INC245081,Bestilling,Bestil adapter,"Problem: Har brug for en USB-C til HDMI adapter til at præsentere hos kunder.
+Løsning (IT): Udleveret fra lager."
+INC245147,Software,Windows opdatering hænger,"Problem: min pc siger den skal genstarte for at installere opdateringer men det sker hver dag
+Løsning (IT): Fejlende KB-opdatering fjernet og geninstalleret manuelt. Compliance OK i Intune."
+INC245316,Hardware,Ødelagt headset,"Problem: Mit headset er gået i stykker
+Løsning (IT): Udleveret Jabra Evolve2 headset."
+INC245409,Teams & Møder,Nyt Teams-team til projekt,"Problem: Kan I oprette et Team til projekt ISO 27001? Medlemmer: mig, Søren Pedersen og Lene Rasmussen.
+Løsning (IT): Team oprettet og medlemmer tilføjet."
+INC245564,Teams & Møder,Skærmdeling grå,"Problem: Kan ikke dele min skærm i Teams. Knappen er grå.
+Svar til brugeren: Du havde fået en forkert mødeindstilling. Den er rettet, så du kan dele skærm igen."
+INC245624,Password & Login,Password reset,"Problem: Min konto er låst efter jeg tastede forkert for mange gange.
+Løsning (IT): Nulstillet password i AD, midlertidig kode sendt på SMS efter verifikation."
+INC245705,Netværk & VPN,Pc finder ikke wifi,"Problem: Min pc kan ikke finde firmaets wifi, men mobilen kan godt.
+Svar til brugeren: Din pc manglede wifi-indstillingerne. De er hentet nu, så du burde kunne forbinde."
+INC245758,Netværk & VPN,Ingen kan komme på VPN,"Problem: Hele salgsteamet kan ikke komme på VPN i morges
+Løsning (IT): Driftsforstyrrelse på VPN-gateway 08-09.30. Løst af netværksteam.
+Svar til brugeren: Der var en fejl på vores VPN-server i morges, som er løst nu. Prøv at forbinde igen."
+INC245834,E-mail & Outlook,Signatur,"Problem: Min titel er ændret. Hvordan opdaterer jeg min mailsignatur?
+Svar til brugeren: Signaturen styres centralt og henter din titel fra HR-systemet. Den tilføjes automatisk på serveren, når mailen sendes – også fra mobilen. Vi har opdateret din titel, så den nye signatur kommer på inden for et døgn."
+INC245940,Netværk & VPN,VPN virker ikke,"Problem: Jeg arbejder hjemme og kan ikke komme på VPN. Får fejl 'Connection attempt has failed'.
+Løsning (IT): Forældet VPN-klient. Opdateret til nyeste version via fjernsupport.
+Svar til brugeren: Din VPN-klient var forældet. Vi har opdateret den via fjernsupport, så den virker igen."
+INC245960,Bestilling,Bestilling af headsets,"Problem: Vi skal bruge 3 nye headsets til nye folk i Ledelsen
+Løsning (IT): Bestilt hos leverandør, levering 2-3 dage."
+INC246078,Netværk & VPN,Wifi i mødelokale,"Problem: der er intet wifi i mødelokale kantinen
+Løsning (IT): Access point i Kantinen genstartet via controller."
+INC246107,Bestilling,Bestil adapter,"Problem: Har brug for en USB-C til HDMI adapter til at præsentere hos kunder.
+Løsning (IT): Udleveret fra lager.
+Svar til brugeren: Du kan hente adapteren i IT – vi har den på lager."
+INC246465,Sikkerhed,Er denne mail ægte?,"Problem: Har fået en mail om en pakke fra PostNord med et link. Er det spam?
+Svar til brugeren: Godt fanget! Det er phishing. Slet mailen og klik ikke på noget. Vi har fjernet den fra alle andres indbakker. Brug gerne knappen 'Rapportér' i Outlook næste gang."
+INC246594,Fratrædelse,Fratrådt med øjeblikkelig virkning,"Problem: Michael Pedersen er fratrådt med øjeblikkelig virkning. Luk adgang i dag.
+Løsning (IT): Konto spærret straks, sessioner tilbagekaldt, mobil fjernslettet."
+INC246813,Password & Login,Telefon mistet MFA,"Problem: har mistet min telefon i weekenden kan ikke logge på noget der kræver mfa hvad gør jeg?
+Løsning (IT): Telefon meldt mistet: sessioner tilbagekaldt, MFA nulstillet, midlertidig adgangskode (TAP) udstedt i 8 timer."
+INC246941,Password & Login,Password udløbet,"Problem: den siger jeg skal skifte adgangskode men den nye bliver afvist hver gang
+Løsning (IT): Bruger forsøgte at genbruge gammel kode. Forklaret historikkrav.
+Svar til brugeren: Din adgangskode skal være mindst 14 tegn og må ikke ligne de sidste 5, du har brugt. Et godt trick er at bruge en sætning, fx 'Kaffen-er-varm-kl-8'."
+INC247113,Adgang & Rettigheder,Kan ikke se data i e-conomic,"Problem: Jeg kan logge på e-conomic men kan ikke se kundekartoteket. Mangler vist en rolle.
+Løsning (IT): Tildelt manglende rolle i e-conomic efter godkendelse fra Lars Petersen."
+INC247273,Fagsystemer,Licens i Planday,"Problem: kan ikke logge på planday - 'licens ikke tilgængelig'
+Løsning (IT): Alle licenser i brug. Frigjort licenser fra fratrådte brugere."
+INC247298,Password & Login,MFA virker ikke,"Problem: Har skiftet telefon i weekenden og kan ikke logge på Outlook. Den beder om godkendelse på den gamle telefon.
+Løsning (IT): Krævet genregistrering af MFA. Gammel enhed fjernet fra kontoen."
+INC247332,Adgang & Rettigheder,Fællespostkasse væk,"Problem: info@ er væk fra min outlook efter i gik den reparerede
+Svar til brugeren: Postkassen er tilføjet igen. Genstart Outlook, så burde den være der."
+INC247384,Sikkerhed,Nyt kontonummer fra leverandør,"Problem: fået mail fra en leverandør med nyt kontonummer er det ok?
+Løsning (IT): Ændring af kontonummer bekræftet falsk ved opringning til leverandør. Sendt videre til Økonomi.
+Svar til brugeren: Ændringer af kontonumre skal altid bekræftes ved at ringe til leverandøren på et nummer, du allerede kender – ikke det i mailen. Vi har ringet, og mailen var falsk. Økonomi er orienteret."
+INC247427,Fagsystemer,Licens i Dynamics 365,"Problem: Kan ikke logge på Dynamics 365 - 'Licens ikke tilgængelig'
+Svar til brugeren: Der var for få licenser til Dynamics 365. Vi har frigjort nogle, så du kan logge på igen."
+INC247474,E-mail & Outlook,Kan man trække en mail tilbage?,"Problem: Jeg har sendt en mail til den forkerte Hanne Sørensen. Kan den trækkes tilbage?
+Svar til brugeren: Mails til eksterne kan desværre ikke trækkes tilbage. Da mailen indeholdt personoplysninger, skal det meldes som et muligt brud på persondatasikkerheden. Vi har orienteret vores DPO, som kontakter dig i dag."
+INC247589,Software,Installer Visio,"Problem: Hej support, Kan jeg få lov til at installere Visio?
+Løsning (IT): Installeret Visio via Intune Company Portal."
+INC247622,Password & Login,MFA,"Problem: Har skiftet telefon i weekenden og kan ikke logge på Outlook. Den beder om godkendelse på den gamle telefon. Er det noget I kan kigge på i dag?
+Løsning (IT): MFA-metoder nulstillet i Entra ID. Bruger har registreret Authenticator på ny telefon sammen med supporter.
+Svar til brugeren: Vi har nulstillet din MFA. Næste gang du logger på, bliver du guidet igennem opsætning af Microsoft Authenticator på din nye telefon. Husk at nulstille den gamle telefon, før du afleverer den."
+INC247754,Adgang & Rettigheder,Adgang til SharePoint,"Problem: Kan I give mig adgang til SharePoint-siden for Ny hjemmeside?
+Løsning (IT): Tilføjet som medlem af M365-gruppen bag sitet efter godkendelse fra ejer."
+INC247820,Sikkerhed,Defender advarsel,"Problem: Min pc siger der er virus Det har virket fint indtil i morges.
+Løsning (IT): Trussel sat i karantæne automatisk (PUA fra browserudvidelse). Fuld scanning ren. Udvidelse fjernet."
+INC247874,Adgang & Rettigheder,kan ikke komme ind ad døren,"Problem: Kortet virker ikke til 3. sal mere
+Løsning (IT): Sendt videre til Facility, som håndterer adgangskontrol."
+INC247936,Printer,Dårlig printkvalitet,"Problem: printeren pr-lager-01 printer kun halve sider og striber
+Løsning (IT): Tonerkassette tom, udskiftet.
+Svar til brugeren: Der er bestilt en tekniker fra leverandøren. Brug indtil videre PR-1-KANTINE."
+INC248278,Password & Login,Nyt efternavn,"Problem: jeg er blevet gift og har skiftet efternavn til andersen kan i ændre min mail og mit brugernavn? det startede i går
+Svar til brugeren: Dit navn og din mailadresse er opdateret. Din gamle adresse virker stadig, så du mister ikke mails. Næste gang du logger på, skal du bruge din nye mailadresse. Tillykke!"
+INC248384,Adgang & Rettigheder,adgang S:\Lager\Optælling,"Problem: hej jeg skal kunne se s:\lager\optælling ligesom resten af teamet godkendt af trine andersen
+Svar til brugeren: Du har nu adgang til S:\Lager\Optælling. Log af og på din pc, så rettighederne træder i kraft."
+INC248404,Telefoni & Mobil,Dårligt batteri,"Problem: min mobil er meget gammel og batteriet holder kun en halv dag
+Løsning (IT): Ny iPhone bestilt efter godkendelse fra leder."
+INC248494,Hardware,Tastatur virker ikke,"Problem: Mit trådløse tastatur reagerer ikke. Har skiftet batterier.
+Svar til brugeren: Tastaturet havde mistet forbindelsen til modtageren. Vi har parret det igen."
+INC248530,Sikkerhed,SV: Mistænkelig mail,"Problem: Jeg har fået en mail fra 'Microsoft' om at min konto bliver lukket. Er den ægte?
+Svar til brugeren: Godt fanget! Det er phishing. Slet mailen og klik ikke på noget. Vi har fjernet den fra alle andres indbakker. Brug gerne knappen 'Rapportér' i Outlook næste gang."
+INC248621,E-mail & Outlook,Del kalender,"Problem: Thomas Hansen skal kunne se min kalender. Hvordan gør jeg?
+Svar til brugeren: Åbn din kalender i Outlook, højreklik på 'Kalender' i venstre side > Deling og tilladelser > Tilføj personen og vælg 'Kan redigere' eller 'Kan se alle detaljer'."
+INC248750,Ny medarbejder,bruger til konsulent,"Problem: Kan vi oprette en bruger til en ekstern konsulent? Han har sin egen pc.
+Løsning (IT): Oprettet gæstekonto med adgang til Zendesk, udløb om 90 dage. Ingen M365-licens."
+INC248880,Sikkerhed,Underlig mail fra chefen,"Problem: Hej support, Mail fra direktøren der beder mig købe gavekort. Virker underlig.
+Løsning (IT): CEO-fraud. Mail fjernet fra 14 postkasser. Advarsel sendt til alle.
+Svar til brugeren: Det er svindel. Direktøren beder aldrig om gavekort via mail. Svar ikke på mailen – vi har fjernet den fra alle indbakker."
+INC248930,Teams & Møder,Mødelokale Mødelokale 1.04,"Problem: Mødelokale Mødelokale 1.04: skærmen og kamera virker ikke til Teams møder
+Løsning (IT): Teams Room i Mødelokale 1.04 genstartet og opdateret."
+INC249058,Printer,Farveprint virker ikke,"Problem: mine print kommer ud i sort/hvid selvom jeg vælger farve
+Løsning (IT): Farveprint begrænset til Marketing. Tilføjet til farvegruppe efter godkendelse."
+INC249108,Telefoni & Mobil,Dårligt batteri,"Problem: Min mobil er meget gammel og batteriet holder kun en halv dag.
+Løsning (IT): Ny iPhone bestilt efter godkendelse fra leder.
+Svar til brugeren: Vi har bestilt en ny telefon til dig. Vi giver besked, når den er klar."
+INC249376,Teams & Møder,Haster - Nyt Teams-team til projekt,"Problem: Godmorgen Kan I oprette et Team til projekt Nyt lager Aarhus? Medlemmer: mig, Line Rasmussen og Kasper Andersen. Det startede i går.
+Løsning (IT): Team oprettet og medlemmer tilføjet."
+INC249482,Adgang & Rettigheder,Kan ikke se info@ postkassen,"Problem: info@ er væk fra min outlook efter i gik den reparerede Gerne hurtigst muligt.
+Løsning (IT): Postkassen var fjernet ved Outlook-genopsætning. Tilføjet manuelt igen under Kontoindstillinger."
+INC249669,Password & Login,Hvordan skifter jeg min kode?,"Problem: Kan man selv nulstille sin kode uden at ringe til jer?
+Svar til brugeren: Du kan selv skifte din kode ved at trykke Ctrl+Alt+Delete og vælge 'Skift adgangskode'. Har du glemt den, kan du nulstille den på passwordreset.microsoftonline.com med din telefon – det kræver, at du har sat MFA op."
+INC249925,Hardware,Pc'en bliver meget varm,"Problem: Blæseren larmer og alt går i stå i flere sekunder ad gangen
+Svar til brugeren: Blæseren var fyldt med støv. Vi har renset den, og din pc burde være kølig og stille nu."
+INC250147,Ny medarbejder,Praktikant,"Problem: Vi har en praktikant fra 1. april i 8 uger: Lene Jørgensen. Skal have pc og mail.
+Løsning (IT): Bruger oprettet med udløbsdato. Lånepc klargjort.
+Svar til brugeren: Lene Jørgensen er oprettet, og kontoen lukker automatisk på slutdatoen. Pc'en kan hentes i IT på første dag."
+INC250204,Software,OneDrive fejl,"Problem: onedrive siger 'synkronisering sat på pause' og jeg kan ikke starte den
+Løsning (IT): OneDrive nulstillet (onedrive.exe /reset)."
+INC250292,Adgang & Rettigheder,Medarbejder skiftet afdeling - fjern rettigheder,"Problem: Jens Rasmussen er flyttet fra Ledelsen til Salg. Fjern venligst hans adgang til S:\Lager\Optælling. På forhånd tak.
+Løsning (IT): Fjernet fra relevante sikkerhedsgrupper."
+INC250338,Telefoni & Mobil,Mobiltelefon ødelagt,"Problem: Skærmen på min firmatelefon er revnet. Kan den repareres? Vedhæfter screenshot.
+Løsning (IT): Bestilt skærmreparation via leverandør. Lånetelefon udleveret."
+INC250898,Sikkerhed,Fundet USB-stik,"Problem: Der ligger et USB-stik i kantinen som ingen kender. Skal jeg se hvad der er på?
+Svar til brugeren: Godt du spurgte – sæt det aldrig i en computer. Ukendte USB-stik kan indeholde skadelig software. Aflever det i IT, så tager vi os af det."
+INC251032,Software,Makroer blokeret,"Problem: Når jeg åbner en Excel-fil fra en leverandør står der 'Microsoft har blokeret makroer'. Hvordan får jeg dem til at virke?
+Svar til brugeren: Makroer fra filer hentet fra internettet er blokeret af sikkerhedshensyn. Hvis du stoler på filen og afsenderen, så send den til os, så tjekker vi den og frigiver den."
+INC251101,Hardware,Blæser larmer,"Problem: Min bærbare bliver brandvarm og larmer Haster lidt, har kundemøde kl. 10.
+Løsning (IT): Rengjort blæser for støv, opdateret BIOS. Temperatur normal igen."
+INC251339,Ny medarbejder,ekstern konsulent,"Problem: Vi har en konsulent fra Columbus der skal have adgang til Zendesk og vores Team i 3 måneder. Det haster ikke.
+Svar til brugeren: Konsulenten er oprettet med adgang i 3 måneder. Han får en invitation på sin egen mail. Husk at give os besked, hvis samarbejdet stopper før."
+INC251477,Fagsystemer,login til navision virker ikke,"Problem: min bruger i navision er låst
+Løsning (IT): Bruger låst op i Navision."
+INC251514,Software,Gendan gammel version,"Problem: har overskrevet en excel-fil med en gammel version kan i få den fra i går tilbage?
+Løsning (IT): Gendannet fra backup (Veeam) pr. i går kl. 22."
+INC251560,Telefoni & Mobil,Mit nummer vises ikke,"Problem: Hej igen Kunderne ser hovednummeret i stedet for mit direkte nummer
+Løsning (IT): Opkalds-ID-politik ændret i Teams admin."
+INC251638,Hardware,skærmen flimrer,"Problem: Skærmen blinker hele tiden og går sort i et par sekunder
+Løsning (IT): Skærm defekt (strømforsyning). Ombyttet med lagerskærm, gammel sendt til garanti."
+INC251660,Hardware,skærm 2 virker ik,"Problem: Min ene skærm er helt sort efter jeg kom tilbage fra frokost. Jeg sidder hjemme i dag.
+Løsning (IT): Defekt DisplayPort-kabel, udskiftet."
+INC251905,Password & Login,Nyt efternavn,"Problem: Jeg er blevet gift og har skiftet efternavn til Jørgensen. Kan I ændre min mail og mit brugernavn?
+Svar til brugeren: Dit navn og din mailadresse er opdateret. Din gamle adresse virker stadig, så du mister ikke mails. Næste gang du logger på, skal du bruge din nye mailadresse. Tillykke!"
+INC251923,Sikkerhed,Ændring af bankoplysninger,"Problem: hej it-support fået mail fra en leverandør med nyt kontonummer er det ok?
+Svar til brugeren: Ændringer af kontonumre skal altid bekræftes ved at ringe til leverandøren på et nummer, du allerede kender – ikke det i mailen. Vi har ringet, og mailen var falsk. Økonomi er orienteret."
+INC252014,E-mail & Outlook,Hvordan laver jeg autosvar?,"Problem: Hej Kan ikke finde hvor man laver autosvar i det nye Outlook
+Svar til brugeren: I det nye Outlook: Klik på tandhjulet øverst til højre > Konti > Automatiske svar. Slå 'Automatiske svar' til, skriv din besked og vælg evt. start- og slutdato. Husk at udfylde både til personer i og uden for organisationen."
+INC252075,Adgang & Rettigheder,Adgang til Salesforce,"Problem: jeg mangler login til salesforce
+Løsning (IT): Sendt videre til systemejer for Salesforce, som har oprettet brugeren."
+INC252191,Netværk & VPN,VPN virker ikke,"Problem: Hej med jer Jeg arbejder hjemme og kan ikke komme på VPN. Får fejl 'Connection attempt has failed'. Det er anden gang denne uge.
+Svar til brugeren: Din VPN-klient var forældet. Vi har opdateret den via fjernsupport, så den virker igen."
+INC252330,Password & Login,Skifte password selv,"Problem: hvordan skifter jeg selv min adgangskode?
+Svar til brugeren: Du kan selv skifte din kode ved at trykke Ctrl+Alt+Delete og vælge 'Skift adgangskode'. Har du glemt den, kan du nulstille den på passwordreset.microsoftonline.com med din telefon – det kræver, at du har sat MFA op."
+INC252528,Sikkerhed,Nyt kontonummer fra leverandør,"Problem: Fået mail fra en leverandør med nyt kontonummer. Er det ok?
+Svar til brugeren: Ændringer af kontonumre skal altid bekræftes ved at ringe til leverandøren på et nummer, du allerede kender – ikke det i mailen. Vi har ringet, og mailen var falsk. Økonomi er orienteret."
+INC252733,E-mail & Outlook,Modtager ikke mails,"Problem: Jeg modtager ikke mails fra ordre@nordtrans.dk
+Svar til brugeren: Mails fra den afsender blev fanget af spamfilteret. Vi har frigivet dem, og fremover burde de komme direkte i din indbakke."
+INC252773,Software,Fil væk fra Teams,"Problem: Jeg har ved en fejl slettet en mappe i vores Teams-kanal. Kan den gendannes?
+Svar til brugeren: Vi har gendannet mappen. Til næste gang: Du kan selv gendanne slettede filer fra SharePoint i 93 dage. Gå til kanalen i Teams > Filer > Åbn i SharePoint > Papirkurv (i venstre menu). Markér filen og tryk 'Gendan'."
+INC252877,Fratrædelse,Fratrædelse Hanne Christensen,"Problem: Til info: Hanne Christensen har sidste dag 2. januar. Hvad skal vi gøre med hans mail og computer?
+Løsning (IT): Deaktivering planlagt til 2. januar kl. 16. Postkasse konverteres til delt med adgang til leder, videresendelse opsat."
+INC252969,Hardware,Tastatur virker ikke,"Problem: mit trådløse tastatur reagerer ikke har skiftet batterier
+Løsning (IT): USB-modtager til tastatur parret igen med Logitech Unifying."
+INC253037,Ny medarbejder,Onboarding Maria Sørensen,"Problem: Ny medarbejder: Maria Sørensen Afdeling: Løn Startdato: 15. januar Leder: Lars Jørgensen Udstyr: standard bærbar + 2 skærme Systemer: Salesforce
+Løsning (IT): Bruger oprettet i AD/M365, pc og mobil klargjort, adgang til Salesforce oprettet. Udleveres på startdato.
+Svar til brugeren: Alt er klar til Maria Sørensen. Pc og telefon kan hentes i IT på første arbejdsdag kl. 9, hvor vi også gennemgår login og MFA."
+INC253184,Teams & Møder,kan ikke høres i møder,"Problem: Folk kan ikke høre mig i Teams møder
+Løsning (IT): Valgt korrekt mikrofon i Teams enhedsindstillinger."
+INC253238,Adgang & Rettigheder,adgang til drev,"Problem: Hej, jeg skal kunne se S:\Fælles\Salg\Tilbud ligesom resten af teamet. Godkendt af Pia Rasmussen.
+Svar til brugeren: Du har nu adgang til S:\Fælles\Salg\Tilbud. Log af og på din pc, så rettighederne træder i kraft."
+INC253549,Hardware,Ingen lyd,"Problem: Hej med jer Ingen lyd i højtalerne når pc'en sidder i docken Har genstartet, men det hjælper ikke.
+Svar til brugeren: Lyden blev sendt til din skærm, som ikke har højttalere. Klik på højttalerikonet nede ved uret og vælg den rigtige lydenhed."
+INC253589,Password & Login,Nyt efternavn,"Problem: Jeg er blevet gift og har skiftet efternavn til Kristensen. Kan I ændre min mail og mit brugernavn?
+Løsning (IT): Opdateret navn, UPN og primær SMTP. Gammel adresse beholdt som alias."
+INC253621,Teams & Møder,Optagelse af møde,"Problem: Vi optog et møde i går, men jeg kan ikke finde optagelsen
+Svar til brugeren: Optagelser gemmes i OneDrive hos den, der startede optagelsen, og der kommer et link i mødechatten. Du starter en optagelse i mødet under 'Flere' (…) > Optag og transskriber."
+INC253674,Software,Excel lukker ned,"Problem: Excel crasher hele tiden, har mistet mit arbejde 2 gange i dag!! Jeg sidder hjemme i dag.
+Svar til brugeren: Vi har deaktiveret et gammelt tilføjelsesprogram, som fik Excel til at gå ned. Prøv igen og sig til, hvis det sker igen."
+INC253706,E-mail & Outlook,Fraværsbesked,"Problem: hvordan sætter jeg fraværsbesked på? skal på ferie i morgen
+Svar til brugeren: I det nye Outlook: Klik på tandhjulet øverst til højre > Konti > Automatiske svar. Slå 'Automatiske svar' til, skriv din besked og vælg evt. start- og slutdato. Husk at udfylde både til personer i og uden for organisationen."
+INC253771,Adgang & Rettigheder,mangler rolle i navision,"Problem: I Navision er menuen 'Rapporter' grå for mig, men mine kolleger kan godt bruge den.
+Svar til brugeren: Du har nu fået den manglende rolle i Navision. Luk programmet helt og åbn det igen, så burde det virke."
+INC253998,Sikkerhed,Mistænkelig mail,"Problem: Har fået en faktura fra et firma vi ikke handler med. Vedhæftet en .zip fil. Skal jeg åbne den?
+Svar til brugeren: Godt fanget! Det er phishing. Slet mailen og klik ikke på noget. Vi har fjernet den fra alle andres indbakker. Brug gerne knappen 'Rapportér' i Outlook næste gang."
+INC254234,Bestilling,Bestil adapter,"Problem: har brug for en usb-c til hdmi adapter til at præsentere hos kunder det haster ikke
+Løsning (IT): Udleveret fra lager."
+INC254257,Ny medarbejder,Elev starter,"Problem: Vi har en ny elev der starter 1. februar. Navn: Mads Nielsen. Skal bare have pc og mail.
+Løsning (IT): Bruger oprettet. Pc klargjort. Ingen mobil."
+INC254308,Password & Login,Låst ude igen,"Problem: Bliver ved med at blive låst ude. Tredje gang i dag.
+Løsning (IT): Konto var låst pga. gammel kode gemt på mobil (mail-app). Låst op og bedt bruger opdatere kode på telefonen.
+Svar til brugeren: Din konto blev låst, fordi din telefon blev ved med at prøve med den gamle kode. Den er låst op nu – husk at opdatere koden i mail-appen på din telefon, ellers sker det igen."
+INC254423,Software,Pc'en vil genstarte hele tiden,"Problem: Min pc siger den skal genstarte for at installere opdateringer, men det sker hver dag. Flere kolleger har samme problem.
+Løsning (IT): Nulstillet Windows Update-komponenter (SoftwareDistribution). Opdateret."
+INC254875,Hardware,Bærbar tænder ikke,"Problem: Computeren går ud af sig selv når den ikke er i strøm Vedhæfter screenshot.
+Løsning (IT): Batteri defekt. Nyt batteri monteret.
+Svar til brugeren: Batteriet var defekt, og vi har skiftet det. Din computer virker igen."
+INC255108,Hardware,ekstern skærm sort,"Problem: Ingen af mine skærme virker når jeg er i docken. Laptopskærmen virker fint.
+Løsning (IT): Opdateret firmware på dock (Dell WD19) og grafikdriver. Begge skærme virker."
+INC255219,E-mail & Outlook,Autosvar for sygemeldt,"Problem: Signe Kristensen er sygemeldt længe. Kan I sætte autosvar på hendes mail? Jeg er hendes leder.
+Svar til brugeren: Vi har sat autosvar på postkassen med den tekst, du sendte. Mails bliver også videresendt til dig i perioden."
+INC255285,Hardware,Skærm blinker,"Problem: Min venstre skærm flimrer og har en grøn streg Har prøvet at logge af og på.
+Løsning (IT): Skærm defekt (strømforsyning). Ombyttet med lagerskærm, gammel sendt til garanti."
+INC255509,Software,Fil kan ikke åbnes,"Problem: Godmorgen Vores budgetfil kan ikke åbnes længere. Siger filen er beskadiget
+Svar til brugeren: Filen var blevet beskadiget. Vi har gendannet versionen fra i går kl. 15.42. Du kan selv gendanne ældre versioner ved at højreklikke på filen i Teams/SharePoint og vælge 'Versionshistorik'."
+INC255541,Password & Login,Konto låser hele tiden,"Problem: Bliver ved med at blive låst ude. Tredje gang i dag.
+Svar til brugeren: Din konto blev låst, fordi din telefon blev ved med at prøve med den gamle kode. Den er låst op nu – husk at opdatere koden i mail-appen på din telefon, ellers sker det igen."
+INC255707,Netværk & VPN,Hjemmearbejde - ingen adgang til drev,"Problem: Kan ikke se S-drevet hjemmefra. Internet virker fint.
+Løsning (IT): Bruger var ikke forbundet til VPN. Vejledning givet.
+Svar til brugeren: Drevet kræver, at du er forbundet til VPN. Klik på GlobalProtect-ikonet nede ved uret og vælg 'Connect'. Derefter kan du se S-drevet som normalt."
+INC255738,Hardware,PC død,"Problem: min bærbar vil ikke tænde lampen blinker orange flere kolleger har samme problem
+Svar til brugeren: Batteriet var defekt, og vi har skiftet det. Din computer virker igen."
+INC255773,Bestilling,SV: Ny skærm,"Problem: Jeg vil gerne bestille en større skærm (27""). Camilla Jensen har godkendt.
+Løsning (IT): Bestilt hos leverandør, forventet levering 3 dage. Opsættes ved arbejdsplads."
+INC255843,E-mail & Outlook,Signatur på mobil,"Problem: Har ikke nogen signatur på mobilen
+Svar til brugeren: Signaturen tilføjes automatisk på serveren, når mailen sendes – også fra mobilen. Du ser den bare ikke selv, mens du skriver. Modtageren får den med."
+INC255931,Ny medarbejder,Praktikant,"Problem: Vikar i Produktion fra 1. marts til udgangen af måneden. Navn: Lars Rasmussen På forhånd tak.
+Svar til brugeren: Lars Rasmussen er oprettet, og kontoen lukker automatisk på slutdatoen. Pc'en kan hentes i IT på første dag."
+INC255974,Adgang & Rettigheder,Admin på pc,"Problem: Hej IT-support Kan jeg få lokal admin på min pc? Det er træls at skulle skrive til jer hver gang.
+Svar til brugeren: Vi giver ikke administratorrettigheder af sikkerhedshensyn. Vi har installeret driveren for dig via fjernsupport, så det burde virke nu."
+INC256009,Hardware,Gammel pc,"Problem: Hej igen Computeren hænger hele tiden når jeg har excel åbent. den er vist ret gammel
+Løsning (IT): Pc 5+ år gammel med 8 GB RAM. Udskiftet til ny bærbar."
+INC256114,Fagsystemer,Visma Løn hænger,"Problem: Visma Løn er meget langsomt i dag. Det tager 1 min at åbne en ordre. Det er anden gang denne uge.
+Løsning (IT): Database-indekser genopbygget. Performance normal."
+INC256154,Password & Login,HASTER: Skal skifte password,"Problem: Min kode er udløbet og jeg er på hjemmearbejde, så jeg kan ikke skifte den på pc'en
+Svar til brugeren: Din adgangskode skal være mindst 14 tegn og må ikke ligne de sidste 5, du har brugt. Et godt trick er at bruge en sætning, fx 'Kaffen-er-varm-kl-8'."
+INC256329,Password & Login,MFA virker ikke,"Problem: Hejsa Har fået ny Samsung og kan ikke få Authenticator til at virke Kan I ringe mig op på 43 13 46 87?
+Svar til brugeren: Vi har nulstillet din MFA. Næste gang du logger på, bliver du guidet igennem opsætning af Microsoft Authenticator på din nye telefon. Husk at nulstille den gamle telefon, før du afleverer den."
+INC256367,E-mail & Outlook,Kunde modtager ikke mails,"Problem: En kunde siger at mine mails ikke kommer frem til dem. lars@byggepartner.dk Det er anden gang denne uge.
+Løsning (IT): Kundens domæne havde os på blocklist. Bedt kunden whiteliste vores domæne."
+INC256523,E-mail & Outlook,Postkassen er fuld,"Problem: Jeg får besked om at min postkasse er fuld og jeg kan ikke sende.
+Løsning (IT): Aktiveret onlinearkiv og autoarkiveringspolitik (2 år)."
+INC256576,Netværk & VPN,SV: Langsomt netværk,"Problem: Internettet er meget langsomt på hele 3. sal i dag
+Svar til brugeren: En netværksenhed på 3. sal var defekt og er skiftet. Hastigheden er normal igen."
+INC256687,Telefoni & Mobil,Roaming,"Problem: Skal til USA i næste uge. Virker min telefon derovre?
+Løsning (IT): Bestilt rejsepakke hos teleudbyder for USA."
+INC256808,Teams & Møder,Kan ikke høres i møder,"Problem: Folk kan ikke høre mig i Teams møder
+Svar til brugeren: Teams brugte den indbyggede mikrofon i stedet for dit headset. Klik på de tre prikker i mødet > Enhedsindstillinger og vælg dit headset under Mikrofon."
+INC256883,Printer,Tilføj printer,"Problem: Jeg er flyttet til 2. sal. Hvordan får jeg printeren deroppe på min pc?
+Løsning (IT): Vejledning sendt (FollowMe).
+Svar til brugeren: Alle printere bruger Follow-Me print. Du printer bare til 'FollowMe' og henter udskriften ved den printer, der er nærmest, ved at holde dit adgangskort op."
+INC256935,Bestilling,større skærm,"Problem: jeg vil gerne bestille en større skærm (27"") birgitte thomsen har godkendt det haster ikke
+Løsning (IT): Bestilt hos leverandør, forventet levering 3 dage. Opsættes ved arbejdsplads."
+INC257209,Password & Login,Telefon mistet MFA,"Problem: Har mistet min telefon i weekenden. Kan ikke logge på noget der kræver MFA. Hvad gør jeg?
+Løsning (IT): Telefon meldt mistet: sessioner tilbagekaldt, MFA nulstillet, midlertidig adgangskode (TAP) udstedt i 8 timer."
+INC257259,Printer,printer derhjemme,"Problem: godmorgen kan jeg få min printer derhjemme til at virke med arbejdscomputeren?
+Svar til brugeren: Vi supporterer ikke private printere, men du kan selv prøve at tilføje den under Indstillinger > Bluetooth og enheder > Printere og scannere. Virker det ikke, kan du printe på kontoret."
+INC257281,Bestilling,usb-c til hdmi,"Problem: Hej IT-support Har brug for en USB-C til HDMI adapter til at præsentere hos kunder.
+Svar til brugeren: Du kan hente adapteren i IT – vi har den på lager."
+INC257319,Password & Login,Skifte password selv,"Problem: Kan man selv nulstille sin kode uden at ringe til jer?
+Løsning (IT): Vejledning til selvbetjening (SSPR) sendt."
+INC257375,E-mail & Outlook,Tilføj til mailliste,"Problem: Hej IT Jeg modtager ikke mails sendt til hele Kundeservice. Kan I tilføje mig?
+Svar til brugeren: Du er nu tilføjet til listen og modtager mails sendt til den fremover."
+INC257614,Hardware,Kan ikke åbne USB,"Problem: Når jeg sætter et USB-stik i, sker der ingenting.
+Svar til brugeren: USB-stik er blokeret på firmaets computere af sikkerhedshensyn. Kom forbi IT, så tjekker vi stikket for virus og lægger filerne over til dig. Bed gerne kunden sende dem via mail eller et delingslink næste gang."
+INC257786,Netværk & VPN,VPN ustabil,"Problem: Mister VPN-forbindelsen flere gange i timen hjemmefra
+Løsning (IT): Brugerens router blokerede UDP. Skiftet til SSL-tilstand."
+INC257843,Printer,Hvordan scanner jeg til mail?,"Problem: Hvordan scanner man til sin egen mail på den nye printer?
+Svar til brugeren: Hold dit adgangskort op til printeren, tryk 'Scan til mig selv' og tryk Start. Scanningen kommer i din indbakke som PDF."
+INC257914,Password & Login,Outlook spørger efter kode hele tiden,"Problem: Outlook bliver ved med at spørge efter mit password. Jeg taster det, og 5 min efter spørger den igen. Det startede i går.
+Løsning (IT): Slettet gemte legitimationsoplysninger og tilknyttet konto igen under Adgang til arbejde eller skole.
+Svar til brugeren: Din pc havde gemt et gammelt login. Vi har ryddet det, så du burde ikke blive spurgt mere. Sig til, hvis det kommer igen."
+INC257965,Password & Login,nyt efternavn,"Problem: Jeg er blevet gift og har skiftet efternavn til Hansen. Kan I ændre min mail og mit brugernavn?
+Løsning (IT): Opdateret navn, UPN og primær SMTP. Gammel adresse beholdt som alias.
+Svar til brugeren: Dit navn og din mailadresse er opdateret. Din gamle adresse virker stadig, så du mister ikke mails. Næste gang du logger på, skal du bruge din nye mailadresse. Tillykke!"
+INC258157,Ny medarbejder,Midlertidig bruger,"Problem: vi har en praktikant fra 1 januar i 8 uger: anders rasmussen skal have pc og mail gerne hurtigst muligt
+Løsning (IT): Bruger oprettet med udløbsdato. Lånepc klargjort."
+INC258177,Password & Login,Bliver bedt om login igen og igen,"Problem: Teams og Outlook beder hele tiden om at jeg logger ind Vedhæfter screenshot.
+Løsning (IT): Fjernet gammel konto fra Windows-kontoindstillinger. Login stabilt."
+INC258204,Fratrædelse,Filer fra fratrådt medarbejder,"Problem: Frederik Thomsen er stoppet, og vi skal bruge nogle filer fra hans OneDrive. Kan I hjælpe?
+Løsning (IT): Leder givet adgang til OneDrive i 30 dage før sletning."
+INC258261,Password & Login,Outlook spørger efter kode hele tiden,"Problem: Hej IT Teams og Outlook beder hele tiden om at jeg logger ind Det startede i går.
+Løsning (IT): Slettet gemte legitimationsoplysninger og tilknyttet konto igen under Adgang til arbejde eller skole."
+INC258405,Sikkerhed,underlig mail fra chefen,"Problem: Mail fra direktøren der beder mig købe gavekort. Virker underlig.
+Løsning (IT): CEO-fraud. Mail fjernet fra 14 postkasser. Advarsel sendt til alle.
+Svar til brugeren: Det er svindel. Direktøren beder aldrig om gavekort via mail. Svar ikke på mailen – vi har fjernet den fra alle indbakker."
+INC258481,Fratrædelse,Filer fra fratrådt medarbejder,"Problem: Hej med jer Signe Madsen er stoppet, og vi skal bruge nogle filer fra hans OneDrive. Kan I hjælpe?
+Løsning (IT): Leder givet adgang til OneDrive i 30 dage før sletning."
+INC258523,Password & Login,Låst hver morgen,"Problem: Hej igen Min konto bliver låst flere gange om dagen. Jeg har ikke tastet forkert.
+Svar til brugeren: Din konto blev låst, fordi din telefon blev ved med at prøve med den gamle kode. Den er låst op nu – husk at opdatere koden i mail-appen på din telefon, ellers sker det igen."
+INC258700,Software,onedrive fejl,"Problem: Hej OneDrive siger 'Synkronisering sat på pause' og jeg kan ikke starte den
+Svar til brugeren: Nogle af dine filer lå i så mange undermapper, at stien blev for lang. Vi har forkortet mappenavnene, og alt synkroniserer igen."
+INC258732,Sikkerhed,Fundet USB-stik,"Problem: der ligger et usb-stik i kantinen som ingen kender skal jeg se hvad der er på?
+Løsning (IT): USB-stik indleveret og destrueret uden at blive tilsluttet.
+Svar til brugeren: Godt du spurgte – sæt det aldrig i en computer. Ukendte USB-stik kan indeholde skadelig software. Aflever det i IT, så tager vi os af det."
+INC258785,Password & Login,Hvordan skifter jeg min kode?,"Problem: Hvordan skifter jeg selv min adgangskode?
+Løsning (IT): Vejledning til selvbetjening (SSPR) sendt."
+INC258926,Fagsystemer,Debitorliste viser intet,"Problem: Rapporten 'Debitorliste' i e-conomic viser ingen data
+Svar til brugeren: Rapporten havde gemt et gammelt filter. Vi har nulstillet dine indstillinger, så rapporten virker igen."
+INC258945,Sikkerhed,Underlig mail fra chefen,"Problem: mail fra direktøren der beder mig købe gavekort virker underlig
+Svar til brugeren: Det er svindel. Direktøren beder aldrig om gavekort via mail. Svar ikke på mailen – vi har fjernet den fra alle indbakker."
+INC259055,Netværk & VPN,Intet net i kabel,"Problem: Godmorgen Jeg er flyttet til et nyt skrivebord på 3. sal og der er ikke net i kablet Vedhæfter screenshot.
+Svar til brugeren: Udtaget ved dit skrivebord var ikke tilsluttet. Det er det nu."
+INC259142,E-mail & Outlook,Kan ikke booke Kantinen,"Problem: når jeg booker kantinen bliver mødet afvist automatisk
+Løsning (IT): Ressource manglede i adresseliste. Rettet.
+Svar til brugeren: Kantinen kunne kun bookes af en bestemt gruppe. Vi har givet dig adgang, så du kan booke det nu."
+INC259186,E-mail & Outlook,Ingen signatur på telefonen,"Problem: har ikke nogen signatur på mobilen
+Løsning (IT): Forklaret at signatur tilføjes serverside (Exclaimer)."
+INC259246,Hardware,Touchpad virker ikke,"Problem: Touchpad'en på min bærbare reagerer ikke mere
+Løsning (IT): Touchpad slået fra med Fn-tast. Slået til."
+INC259317,Fratrædelse,Luk konto straks,"Problem: Lene Larsen er fratrådt med øjeblikkelig virkning. Luk adgang i dag. Det haster ikke.
+Løsning (IT): Konto spærret straks, sessioner tilbagekaldt, mobil fjernslettet.
+Svar til brugeren: Adgangen er lukket. Telefonen er fjernslettet. Udstyret skal stadig afleveres i IT."
+INC259512,Fratrædelse,Luk konto straks,"Problem: Lars Olsen er fratrådt med øjeblikkelig virkning. Luk adgang i dag.
+Løsning (IT): Konto spærret straks, sessioner tilbagekaldt, mobil fjernslettet."
+INC259561,Hardware,Dockingstation,"Problem: Ingen af mine skærme virker når jeg er i docken. Laptopskærmen virker fint. Vedhæfter screenshot.
+Løsning (IT): Opdateret firmware på dock (Dell WD19) og grafikdriver. Begge skærme virker."
+INC259597,Sikkerhed,Er denne mail ægte?,"Problem: Har fået en mail om en pakke fra PostNord med et link. Er det spam?
+Løsning (IT): Phishing. Mail slettet fra alle postkasser via Defender. Afsender blokeret."
+INC259610,Bestilling,Skærm til hjemmet,"Problem: Hvad har jeg ret til af udstyr til hjemmekontor? Det haster ikke.
+Svar til brugeren: Efter vores politik kan du få en dockingstation, en skærm, tastatur og mus til hjemmekontoret. Det ligger klar til afhentning i IT fra i morgen."
+INC259651,Netværk & VPN,Kan ikke åbne hjemmeside,"Problem: Hvorfor er skat.dk blokeret? Jeg skal bruge den til arbejde
+Svar til brugeren: Siden er blokeret, fordi den bruges til fildeling, som vi ikke tillader. Brug OneDrive til at dele filer med eksterne."
+INC260092,Software,excel - sikkerhedsrisiko makro,"Problem: Når jeg åbner en Excel-fil fra en leverandør står der 'Microsoft har blokeret makroer'. Hvordan får jeg dem til at virke?
+Svar til brugeren: Makroer fra filer hentet fra internettet er blokeret af sikkerhedshensyn. Hvis du stoler på filen og afsenderen, så send den til os, så tjekker vi den og frigiver den."
+INC260215,Hardware,Bærbar tænder ikke,"Problem: Computeren går ud af sig selv når den ikke er i strøm
+Svar til brugeren: Batteriet var defekt, og vi har skiftet det. Din computer virker igen."
+INC260538,Fagsystemer,Fejlbesked i Dynamics 365,"Problem: får fejlbesked 'der opstod en fejl under bogføring' i dynamics 365 vedhæfter screenshot har genstartet men det hjælper ikke
+Løsning (IT): Fejl i bogføringsopsætning. Sendt til leverandør, rettet i patch."
+INC260599,E-mail & Outlook,Signatur,"Problem: Der står stadig min gamle titel i min signatur. Jeg er nu senior controller.
+Svar til brugeren: Signaturen styres centralt og henter din titel fra HR-systemet. Vi har opdateret din titel, så den nye signatur kommer på dine mails inden for et døgn."
+INC260841,Software,VS: Kan ikke redigere i Word,"Problem: Hejsa Der står 'Produktet er ikke aktiveret' øverst i Word og jeg kan ikke redigere
+Svar til brugeren: Din Office-licens manglede. Den er tildelt nu – luk alle Office-programmer, åbn Word igen og log ind med din arbejdsmail, hvis du bliver bedt om det."
+INC260963,Printer,Hjemmeprinter,"Problem: kan jeg få min printer derhjemme til at virke med arbejdscomputeren?
+Løsning (IT): Forklaret: private printere supporteres ikke, men kan tilføjes af bruger.
+Svar til brugeren: Vi supporterer ikke private printere, men du kan selv prøve at tilføje den under Indstillinger > Bluetooth og enheder > Printere og scannere. Virker det ikke, kan du printe på kontoret."
+INC261193,Password & Login,Haster - Nyt efternavn,"Problem: Jeg er blevet gift og har skiftet efternavn til Larsen. Kan I ændre min mail og mit brugernavn? Er det noget I kan kigge på i dag?
+Svar til brugeren: Dit navn og din mailadresse er opdateret. Din gamle adresse virker stadig, så du mister ikke mails. Næste gang du logger på, skal du bruge din nye mailadresse. Tillykke!"
+INC261299,Fratrædelse,Medarbejder på barsel,"Problem: Kasper Rasmussen går på barsel fra 15. februar. Skal der gøres noget med hendes konto?
+Svar til brugeren: Kontoen bliver ikke lukket ved barsel. Vi anbefaler at sætte autosvar og evt. videresende mails til en kollega. Pc'en kan blive hos medarbejderen eller opbevares hos os."
+INC261314,Adgang & Rettigheder,Adgang til drev,"Problem: jeg skal have adgang til p:\projekter\2026 min chef camilla poulsen har godkendt det
+Svar til brugeren: Du har nu adgang til P:\Projekter\2026. Log af og på din pc, så rettighederne træder i kraft."
+INC261360,Bestilling,Ny skærm,"Problem: Godmorgen Jeg vil gerne bestille en større skærm (27""). Lene Thomsen har godkendt.
+Løsning (IT): Bestilt hos leverandør, forventet levering 3 dage. Opsættes ved arbejdsplads.
+Svar til brugeren: Skærmen er bestilt og forventes leveret på torsdag. Vi sætter den op ved dit skrivebord."
+INC261427,Telefoni & Mobil,Mistet firmatelefon,"Problem: Min telefon er stjålet! Hvad skal jeg gøre?
+Løsning (IT): Enhed fjernslettet via Intune. Spærret SIM hos teleudbyder. Ny telefon bestilt.
+Svar til brugeren: Vi har slettet alle data på telefonen og spærret SIM-kortet. Du får en ny telefon inden for 2 hverdage. Husk at anmelde tyveriet til politiet."
+INC261596,Fratrædelse,Medarbejder på barsel,"Problem: Lars Madsen går på barsel fra 15. januar. Skal der gøres noget med hendes konto?
+Svar til brugeren: Kontoen bliver ikke lukket ved barsel. Vi anbefaler at sætte autosvar og evt. videresende mails til en kollega. Pc'en kan blive hos medarbejderen eller opbevares hos os."
+INC261690,E-mail & Outlook,Modtager ikke mails,"Problem: jeg modtager ikke mails fra faktura@medicolinecom
+Løsning (IT): Mails fra afsender lå i karantæne (spam). Frigivet og afsender tilføjet til tilladte afsendere."
+INC261759,Netværk & VPN,Kode til gæste wifi,"Problem: Hvad er koden til gæstenettet? Har kunder på besøg
+Løsning (IT): Gæstenettets kode var skiftet. Ny kode hængt op i receptionen.
+Svar til brugeren: Gæstenettet har fået ny kode. Den hænger i receptionen og i alle mødelokaler."
+INC261954,Ny medarbejder,Praktikant,"Problem: Vi har en praktikant fra 4. januar i 8 uger: Henrik Pedersen. Skal have pc og mail.
+Løsning (IT): Bruger oprettet med udløbsdato. Lånepc klargjort."
+INC261996,Printer,papirstop pr-2-syd,"Problem: Der er papirstop i PR-2-SYD og vi kan ikke få det ud
+Svar til brugeren: Printeren virker igen. Der sad papir fast inde bag den bagerste klap."
+INC262256,Netværk & VPN,Side blokeret af firewall,"Problem: Hej igen Hvorfor er dropbox.com blokeret? Jeg skal bruge den til arbejde
+Løsning (IT): Side fejlklassificeret i webfilter. Whitelistet."
+INC262281,Software,windows opdatering hænger,"Problem: min pc siger den skal genstarte for at installere opdateringer men det sker hver dag
+Svar til brugeren: Opdateringen er gennemført nu. Husk at genstarte din pc mindst en gang om ugen – det hjælper meget."
+INC262390,Password & Login,Glemt kode,"Problem: Jeg har glemt min kode og kan ikke komme på pc'en. Kan I nulstille den? Kan I ringe mig op på 71 99 57 85?
+Svar til brugeren: Din konto er låst op, og du har fået en midlertidig adgangskode via SMS. Du bliver bedt om at vælge en ny, når du logger på."
+INC262550,Fagsystemer,Login til Salesforce virker ikke,"Problem: hej it-support jeg kan ikke huske min kode til salesforce det er ikke det samme login som windows
+Svar til brugeren: Din bruger i Salesforce er låst op, og du har fået en mail med et link til at lave ny kode."
+INC262874,Password & Login,kan ikke logge på,"Problem: Hejsa Jeg har glemt min kode og kan ikke komme på pc'en. Kan I nulstille den? Det er anden gang denne uge.
+Løsning (IT): Konto låst op i AD og password nulstillet. Bruger skal skifte ved næste login."
+INC262954,Fratrædelse,Fratrædelse Mette Petersen,"Problem: kan i lukke mette petersen's konto? har sidste arbejdsdag den 1 januar
+Svar til brugeren: Kontoen lukkes på sidste arbejdsdag kl. 16. Du får adgang til postkassen, og mails bliver videresendt til dig i 3 måneder. Husk at udstyret skal afleveres i IT."
+INC263006,Hardware,Pc hænger,"Problem: computeren hænger hele tiden når jeg har excel åbent. den er vist ret gammel
+Svar til brugeren: Din pc er ved at være gammel, så vi har bestilt en ny til dig. Vi kontakter dig, når den er klar til udlevering."
+INC263410,Password & Login,Kode udløbet efter ferie,"Problem: Den siger jeg skal skifte adgangskode, men den nye bliver afvist hver gang.
+Svar til brugeren: Din adgangskode skal være mindst 14 tegn og må ikke ligne de sidste 5, du har brugt. Et godt trick er at bruge en sætning, fx 'Kaffen-er-varm-kl-8'."
+INC263499,E-mail & Outlook,Kunde modtager ikke mails,"Problem: En kunde siger at mine mails ikke kommer frem til dem. faktura@medicoline.com Haster lidt, har kundemøde kl. 10.
+Løsning (IT): Kundens domæne havde os på blocklist. Bedt kunden whiteliste vores domæne."
+INC263575,Telefoni & Mobil,Skjult nummer,"Problem: Når jeg ringer ud fra Teams vises mit nummer som skjult hos kunderne
+Løsning (IT): Opkalds-ID-politik ændret i Teams admin.
+Svar til brugeren: Vi har rettet indstillingen, så kunderne nu ser dit direkte nummer, når du ringer."
+INC263690,Fagsystemer,Glemt kode til Planday,"Problem: Jeg kan ikke huske min kode til Planday. Det er ikke det samme login som Windows.
+Løsning (IT): Nulstillet password i Planday.
+Svar til brugeren: Din bruger i Planday er låst op, og du har fået en mail med et link til at lave ny kode."
+INC263724,Adgang & Rettigheder,Mangler rolle i e-conomic,"Problem: i e-conomic er menuen 'rapporter' grå for mig men mine kolleger kan godt bruge den
+Løsning (IT): Tildelt manglende rolle i e-conomic efter godkendelse fra Jonas Larsen."
+INC263912,Ny medarbejder,Ny elev,"Problem: Vi har en ny elev der starter 1. marts. Navn: Lene Thomsen. Skal bare have pc og mail.
+Løsning (IT): Bruger oprettet. Pc klargjort. Ingen mobil."
+INC264208,Printer,Scan kommer ikke,"Problem: Scanneren sender ikke længere til min mail Haster lidt, har kundemøde kl. 10.
+Svar til brugeren: Fejlen lå på printeren og er rettet nu. Du kan scanne til mail igen."
+INC264324,Software,Æ ø å virker ikke,"Problem: Hej IT-support Mit tastatur er gået over til engelsk
+Løsning (IT): Bruger havde trykket Alt+Shift. Engelsk tastaturlayout fjernet.
+Svar til brugeren: Du er kommet til at skifte tastatursprog (Alt+Shift eller Windows+mellemrum). Vi har fjernet det engelske layout, så det ikke kan ske igen."
+INC264439,Fratrædelse,Barsel,"Problem: Camilla Nielsen går på barsel fra 1. januar. Skal der gøres noget med hendes konto?
+Svar til brugeren: Kontoen bliver ikke lukket ved barsel. Vi anbefaler at sætte autosvar og evt. videresende mails til en kollega. Pc'en kan blive hos medarbejderen eller opbevares hos os."
+INC264468,Ny medarbejder,Onboarding Peter Sørensen,"Problem: Hej IT. Vi får en ny kollega i Indkøb: Peter Sørensen, start 15. januar. Hun skal have det samme som Michael Olsen.
+Svar til brugeren: Alt er klar til Peter Sørensen. Pc og telefon kan hentes i IT på første arbejdsdag kl. 9, hvor vi også gennemgår login og MFA."
+INC264632,Hardware,skærm 2 virker ik,"Problem: Min ene skærm er helt sort efter jeg kom tilbage fra frokost. Har prøvet at logge af og på.
+Løsning (IT): Skærm stod på forkert input. Skiftet til DP."
+INC264998,Fagsystemer,Kan ikke eksportere til Excel,"Problem: Eksport-knappen i Dynamics 365 giver fejl
+Svar til brugeren: Din browser blokerede downloaden. Vi har tilladt den for Dynamics 365, så eksporten virker nu."
+INC265012,Password & Login,VS: Skifte password selv,"Problem: Hvordan skifter jeg selv min adgangskode?
+Svar til brugeren: Du kan selv skifte din kode ved at trykke Ctrl+Alt+Delete og vælge 'Skift adgangskode'. Har du glemt den, kan du nulstille den på passwordreset.microsoftonline.com med din telefon – det kræver, at du har sat MFA op."
+INC265059,Telefoni & Mobil,Skjult nummer,"Problem: Kunderne ser hovednummeret i stedet for mit direkte nummer Er det noget I kan kigge på i dag?
+Svar til brugeren: Vi har rettet indstillingen, så kunderne nu ser dit direkte nummer, når du ringer."
+INC265385,Teams & Møder,Har forladt et team ved en fejl,"Problem: Godmorgen Jeg er kommet til at forlade Ny hjemmeside-teamet. Kan I sætte mig ind igen?
+Svar til brugeren: Du er tilføjet til teamet igen."
+INC265459,Adgang & Rettigheder,Kan ikke komme ind ad døren,"Problem: kortet virker ikke til 3 sal mere
+Svar til brugeren: Dit kort var udløbet i systemet. Det er forlænget nu og virker igen."
+INC265502,Fagsystemer,Rapport i Navision tom,"Problem: Rapporten 'Debitorliste' i Navision viser ingen data Flere kolleger har samme problem.
+Løsning (IT): Filter i rapport var gemt forkert. Nulstillet brugerindstillinger."
+INC265552,Adgang & Rettigheder,Oprettelse i Visma Løn,"Problem: Skal have Visma Løn - min leder er Camilla Hansen
+Løsning (IT): Oprettet bruger i Visma Løn med rolle svarende til Økonomi. Licens tildelt."
+INC265652,Password & Login,Glemt kode,"Problem: password reset tak
+Løsning (IT): Nulstillet password i AD, midlertidig kode sendt på SMS efter verifikation."
+INC265771,Sikkerhed,Fundet USB-stik,"Problem: Hej support, Der ligger et USB-stik i kantinen som ingen kender. Skal jeg se hvad der er på?
+Svar til brugeren: Godt du spurgte – sæt det aldrig i en computer. Ukendte USB-stik kan indeholde skadelig software. Aflever det i IT, så tager vi os af det."
+INC265851,Software,Gendan gammel version,"Problem: hej it-support har overskrevet en excel-fil med en gammel version kan i få den fra i går tilbage?
+Løsning (IT): Gendannet fra backup (Veeam) pr. i går kl. 22."
+INC265888,Teams & Møder,Lyd i Teams,"Problem: Hej Folk kan ikke høre mig i Teams møder Det har virket fint indtil i morges.
+Løsning (IT): Valgt korrekt mikrofon i Teams enhedsindstillinger."
+INC266012,E-mail & Outlook,Tilbagekald mail,"Problem: Jeg har sendt en mail til den forkerte Kasper Olsen. Kan den trækkes tilbage?
+Svar til brugeren: Mails til eksterne kan desværre ikke trækkes tilbage. Da mailen indeholdt personoplysninger, skal det meldes som et muligt brud på persondatasikkerheden. Vi har orienteret vores DPO, som kontakter dig i dag."
+INC266106,Hardware,Revnet skærm,"Problem: tabte min computer og nu er skærmen revnet
+Løsning (IT): Sendt til reparation hos Dell (ProSupport). Lånemaskine udleveret imens."
+INC266124,E-mail & Outlook,Sende store filer,"Problem: Jeg kan ikke sende en mail med en video på 80 MB. Hvordan sender jeg den?
+Svar til brugeren: Mails kan højst være 25 MB. Læg filen i OneDrive, højreklik > Del, og indsæt linket i din mail. Så kan modtageren hente den, og du kan selv lukke for adgangen igen."
+INC266250,Password & Login,MFA virker ikke,"Problem: Har skiftet telefon i weekenden og kan ikke logge på Outlook. Den beder om godkendelse på den gamle telefon. Det har virket fint indtil i morges.
+Svar til brugeren: Vi har nulstillet din MFA. Næste gang du logger på, bliver du guidet igennem opsætning af Microsoft Authenticator på din nye telefon. Husk at nulstille den gamle telefon, før du afleverer den."
+INC266283,Password & Login,HASTER: Mistet telefon - kan ikke logge på,"Problem: Har mistet min telefon i weekenden. Kan ikke logge på noget der kræver MFA. Hvad gør jeg? Det startede i går.
+Løsning (IT): Telefon meldt mistet: sessioner tilbagekaldt, MFA nulstillet, midlertidig adgangskode (TAP) udstedt i 8 timer."
+INC266386,Software,VS: Kan ikke åbne PDF,"Problem: Kan ikke åbne PDF
+Løsning (IT): Standardprogram for .pdf sat til Adobe Reader."
+INC266442,Adgang & Rettigheder,Adgang til intranet-side,"Problem: Jeg får 'Du har brug for adgang' når jeg åbner Indkøb-siden på SharePoint.
+Løsning (IT): Tilføjet som medlem af M365-gruppen bag sitet efter godkendelse fra ejer."
+INC266467,Adgang & Rettigheder,Kan ikke se data i Zendesk,"Problem: Kan ikke se data i Zendesk
+Svar til brugeren: Du har nu fået den manglende rolle i Zendesk. Luk programmet helt og åbn det igen, så burde det virke."
+INC266514,Fratrædelse,Filer fra fratrådt medarbejder,"Problem: Frederik Thomsen er stoppet, og vi skal bruge nogle filer fra hans OneDrive. Kan I hjælpe?
+Svar til brugeren: Du har nu adgang til OneDrive i 30 dage. Flyt de filer, I skal bruge, over i jeres Team. Derefter bliver den slettet."
+INC266614,Software,Opdateringer fejler,"Problem: Windows update har stået på 'Arbejder på opdateringer 35%' i 2 timer. Jeg sidder hjemme i dag.
+Løsning (IT): Fejlende KB-opdatering fjernet og geninstalleret manuelt. Compliance OK i Intune.
+Svar til brugeren: Opdateringen er gennemført nu. Husk at genstarte din pc mindst en gang om ugen – det hjælper meget."
+INC266802,Netværk & VPN,Netværksstik virker ikke,"Problem: Netstikket ved mit bord virker ikke
+Svar til brugeren: Udtaget ved dit skrivebord var ikke tilsluttet. Det er det nu."
+INC266929,E-mail & Outlook,Outlook synkroniserer ikke,"Problem: Outlook står på 'Forsøger at oprette forbindelse' hele tiden.
+Løsning (IT): Outlook-profil genopbygget."
+INC267225,Software,Office aktivering,"Problem: Hejsa Der står 'Produktet er ikke aktiveret' øverst i Word og jeg kan ikke redigere
+Svar til brugeren: Din Office-licens manglede. Den er tildelt nu – luk alle Office-programmer, åbn Word igen og log ind med din arbejdsmail, hvis du bliver bedt om det."
+INC267249,Adgang & Rettigheder,Nøglekort,"Problem: Mit adgangskort virker ikke ved hoveddøren i morges
+Svar til brugeren: Adgangskort håndteres af Facility. Vi har sendt din sag videre til dem."
+INC267279,Printer,Installer min egen printer,"Problem: Kan jeg få min printer derhjemme til at virke med arbejdscomputeren?
+Løsning (IT): Forklaret: private printere supporteres ikke, men kan tilføjes af bruger.
+Svar til brugeren: Vi supporterer ikke private printere, men du kan selv prøve at tilføje den under Indstillinger > Bluetooth og enheder > Printere og scannere. Virker det ikke, kan du printe på kontoret."
+INC267396,Fagsystemer,Fejlbesked i Navision,"Problem: Får fejlbesked 'Der opstod en fejl under bogføring' i Navision. Vedhæfter screenshot.
+Svar til brugeren: Fejlen skyldtes en fejl i systemet, som leverandøren har rettet i aftes. Prøv at bogføre igen."
+INC267536,E-mail & Outlook,Signatur på mobil,"Problem: når jeg sender mail fra telefonen er der ingen signatur skal jeg selv lave en?
+Løsning (IT): Forklaret at signatur tilføjes serverside (Exclaimer).
+Svar til brugeren: Signaturen tilføjes automatisk på serveren, når mailen sendes – også fra mobilen. Du ser den bare ikke selv, mens du skriver. Modtageren får den med."
+INC267689,Hardware,ødelagt headset,"Problem: Mit headset er gået i stykker Er det noget I kan kigge på i dag?
+Svar til brugeren: Du kan hente et nyt headset i IT på 2. sal. Vi har lagt det klar med dit navn på."
+INC267756,Hardware,mus virker ikke,"Problem: musen hakker og scrollhjulet virker ikke Flere kolleger har samme problem.
+Løsning (IT): Udleveret ny mus fra lager."
+INC267789,Software,pdf åbner ikke,"Problem: Hej igen PDF-filer kan ikke åbnes, siger der ikke er noget program Har genstartet, men det hjælper ikke.
+Løsning (IT): Standardprogram for .pdf sat til Adobe Reader."
+INC267982,Fagsystemer,data mangler i visma løn,"Problem: Der mangler data fra i går i Visma Løn. Integrationen er vist gået ned.
+Løsning (IT): Integrationsjob fejlet pga. udløbet API-nøgle. Fornyet og job kørt manuelt."
+INC268175,Adgang & Rettigheder,Adgang til intranet-side,"Problem: Kan I give mig adgang til SharePoint-siden for Nyt lager Aarhus?
+Løsning (IT): Tilføjet som medlem af M365-gruppen bag sitet efter godkendelse fra ejer."
+INC268355,Password & Login,password reset,"Problem: Kan I resette mit password?
+Løsning (IT): Nulstillet password i AD, midlertidig kode sendt på SMS efter verifikation."
+INC268403,Telefoni & Mobil,Telefon stjålet,"Problem: Hej IT-support Min telefon er stjålet! Hvad skal jeg gøre? Har genstartet, men det hjælper ikke.
+Svar til brugeren: Vi har slettet alle data på telefonen og spærret SIM-kortet. Du får en ny telefon inden for 2 hverdage. Husk at anmelde tyveriet til politiet."
+INC268614,Adgang & Rettigheder,Medarbejder skiftet afdeling - fjern rettigheder,"Problem: Kan I fjerne Maria Rasmussen's adgang til e-conomic? Hun arbejder ikke med det længere.
+Løsning (IT): Fjernet fra relevante sikkerhedsgrupper."
+INC268663,Hardware,USB-nøgle,"Problem: En kunde har givet mig filer på et USB-stik, men min pc kan ikke læse det
+Svar til brugeren: USB-stik er blokeret på firmaets computere af sikkerhedshensyn. Kom forbi IT, så tjekker vi stikket for virus og lægger filerne over til dig. Bed gerne kunden sende dem via mail eller et delingslink næste gang."
+INC268759,Fagsystemer,Planday langsomt,"Problem: planday er meget langsomt i dag det tager 1 min at åbne en ordre flere kolleger har samme problem
+Svar til brugeren: Vi har lavet vedligehold på databasen bag Planday. Den burde køre normalt igen."
+INC268918,Netværk & VPN,Kan ikke åbne hjemmeside,"Problem: Jeg kan ikke åbne leverandørportalen.dk, der står at siden er blokeret. Det er en leverandør vi bruger.
+Løsning (IT): Side fejlklassificeret i webfilter. Whitelistet."
+INC268950,Sikkerhed,Gavekort fra direktøren?,"Problem: Mail fra direktøren der beder mig købe gavekort. Virker underlig.
+Svar til brugeren: Det er svindel. Direktøren beder aldrig om gavekort via mail. Svar ikke på mailen – vi har fjernet den fra alle indbakker."
+INC269051,Adgang & Rettigheder,Fællespostkasse væk,"Problem: info@ er væk fra min outlook efter i gik den reparerede
+Løsning (IT): Postkassen var fjernet ved Outlook-genopsætning. Tilføjet manuelt igen under Kontoindstillinger."
+INC269280,Netværk & VPN,Intet wifi i Fjorden,"Problem: Hej support, Der er intet wifi i mødelokale Fjorden.
+Svar til brugeren: Vi har genstartet det trådløse access point i lokalet. Det virker nu."
+INC269342,Software,Tastaturet er på engelsk,"Problem: Pludselig kan jeg ikke skrive æ, ø og å og tegnene sidder forkert
+Svar til brugeren: Du er kommet til at skifte tastatursprog (Alt+Shift eller Windows+mellemrum). Vi har fjernet det engelske layout, så det ikke kan ske igen."
+INC269528,Password & Login,Bliver bedt om login igen og igen,"Problem: Outlook bliver ved med at spørge efter mit password. Jeg taster det, og 5 min efter spørger den igen.
+Løsning (IT): Slettet gemte legitimationsoplysninger og tilknyttet konto igen under Adgang til arbejde eller skole."
+INC269592,Netværk & VPN,Kan ikke åbne hjemmeside,"Problem: Hvorfor er skat.dk blokeret? Jeg skal bruge den til arbejde
+Løsning (IT): Side korrekt blokeret (kategori: fildeling). Afvist.
+Svar til brugeren: Siden er blokeret, fordi den bruges til fildeling, som vi ikke tillader. Brug OneDrive til at dele filer med eksterne."
+INC269603,Netværk & VPN,Gæstenet,"Problem: Gæster kan ikke komme på gæstenettet
+Svar til brugeren: Gæstenettet har fået ny kode. Den hænger i receptionen og i alle mødelokaler."
+INC269772,Adgang & Rettigheder,Delt postkasse,"Problem: Jeg skal kunne læse og sende fra produktion@firma.dk. Kan I give mig adgang? Det haster ikke.
+Løsning (IT): Givet fuld adgang + send som til delt postkasse. Den dukker automatisk op i Outlook efter ca. 30 min."
+INC269824,Fagsystemer,Fejl i Navision,"Problem: Får fejlbesked 'Der opstod en fejl under bogføring' i Navision. Vedhæfter screenshot.
+Løsning (IT): Fejl i bogføringsopsætning. Sendt til leverandør, rettet i patch."
+INC269975,E-mail & Outlook,Signatur,"Problem: Hej med jer Min titel er ændret. Hvordan opdaterer jeg min mailsignatur?
+Svar til brugeren: Signaturen styres centralt og henter din titel fra HR-systemet. Vi har opdateret din titel, så den nye signatur kommer på dine mails inden for et døgn."
+INC270118,Fagsystemer,Haster - Fejl i e-conomic,"Problem: Får fejlbesked 'Der opstod en fejl under bogføring' i e-conomic. Vedhæfter screenshot. Har genstartet, men det hjælper ikke.
+Svar til brugeren: Fejlen skyldtes en fejl i systemet, som leverandøren har rettet i aftes. Prøv at bogføre igen."
+INC270326,Sikkerhed,Phishing?,"Problem: Jeg har fået en mail fra 'Microsoft' om at min konto bliver lukket. Er den ægte?
+Løsning (IT): Phishing. Mail slettet fra alle postkasser via Defender. Afsender blokeret."
+INC270365,Telefoni & Mobil,Telefon stjålet,"Problem: min telefon er stjålet! hvad skal jeg gøre? flere kolleger har samme problem
+Løsning (IT): Enhed fjernslettet via Intune. Spærret SIM hos teleudbyder. Ny telefon bestilt."
+INC270463,Ny medarbejder,Onboarding Frederik Andersen,"Problem: hejsa frederik andersen starter i salg den 18 december skal have pc mobil mail og adgang til dynamics 365
+Svar til brugeren: Alt er klar til Frederik Andersen. Pc og telefon kan hentes i IT på første arbejdsdag kl. 9, hvor vi også gennemgår login og MFA."
+INC270842,Adgang & Rettigheder,Oprettelse i Dynamics 365,"Problem: Jeg mangler login til Dynamics 365
+Løsning (IT): Oprettet bruger i Dynamics 365 med rolle svarende til Indkøb. Licens tildelt."
+INC270898,Software,Tastaturet er på engelsk,"Problem: Mit tastatur er gået over til engelsk
+Svar til brugeren: Du er kommet til at skifte tastatursprog (Alt+Shift eller Windows+mellemrum). Vi har fjernet det engelske layout, så det ikke kan ske igen."
+INC270983,Password & Login,MFA,"Problem: Hej Jeg har fået ny telefon og nu kan jeg ikke godkende login, Authenticator er tom. Jeg sidder hjemme i dag.
+Svar til brugeren: Vi har nulstillet din MFA. Næste gang du logger på, bliver du guidet igennem opsætning af Microsoft Authenticator på din nye telefon. Husk at nulstille den gamle telefon, før du afleverer den."
+INC271070,Adgang & Rettigheder,Medarbejder skiftet afdeling - fjern rettigheder,"Problem: Jonas Christensen er flyttet fra Salg til Salg. Fjern venligst hans adgang til P:\Projekter\2026. Sig til hvis I mangler noget.
+Løsning (IT): Rettigheder fjernet og licens frigivet."
+INC271089,Hardware,Ny computer?,"Problem: Min pc er fra 2020 og kan ikke følge med. Kan jeg få en ny?
+Svar til brugeren: Din pc er ved at være gammel, så vi har bestilt en ny til dig. Vi kontakter dig, når den er klar til udlevering."
+INC271132,Hardware,Kan ikke åbne USB,"Problem: når jeg sætter et usb-stik i sker der ingenting
+Svar til brugeren: USB-stik er blokeret på firmaets computere af sikkerhedshensyn. Kom forbi IT, så tjekker vi stikket for virus og lægger filerne over til dig. Bed gerne kunden sende dem via mail eller et delingslink næste gang."
+INC271228,Teams & Møder,Teams virker ikke,"Problem: Teams loader bare og loader Det er anden gang denne uge.
+Svar til brugeren: Vi har ryddet Teams' cache. Næste gang det sker, kan du selv: Luk Teams helt, tryk Windows+R, skriv %appdata%\Microsoft\Teams og slet indholdet af mappen."
+INC271351,Password & Login,Skal skifte password,"Problem: den siger jeg skal skifte adgangskode men den nye bliver afvist hver gang
+Løsning (IT): Bruger forsøgte at genbruge gammel kode. Forklaret historikkrav."
+INC271471,Fagsystemer,Haster - Kan ikke eksportere til Excel,"Problem: Når jeg prøver at eksportere til Excel fra Salesforce sker der ingenting
+Løsning (IT): Pop-up blokering i Edge forhindrede download. Undtagelse tilføjet."
+INC271642,E-mail & Outlook,Lokalebooking afvises,"Problem: Når jeg booker Kantinen bliver mødet afvist automatisk
+Svar til brugeren: Kantinen kunne kun bookes af en bestemt gruppe. Vi har givet dig adgang, så du kan booke det nu."
+INC271801,Sikkerhed,Virus fundet,"Problem: min pc siger der er virus vedhæfter screenshot
+Løsning (IT): Trussel sat i karantæne automatisk (PUA fra browserudvidelse). Fuld scanning ren. Udvidelse fjernet."
+INC271917,Printer,Scan to mail,"Problem: Hvordan scanner man til sin egen mail på den nye printer?
+Svar til brugeren: Hold dit adgangskort op til printeren, tryk 'Scan til mig selv' og tryk Start. Scanningen kommer i din indbakke som PDF."
+INC271939,Software,Side loader ikke i Edge,"Problem: Side loader ikke i Edge
+Svar til brugeren: Vi har ryddet din browsers cache. Det kan du selv næste gang: tryk Ctrl+Shift+Delete i Edge og slet 'Cachelagrede billeder og filer' samt 'Cookies'."
+INC271990,Teams & Møder,SV: Teams Room virker ikke,"Problem: Mødelokale 2.05: skærmen og kamera virker ikke til Teams møder
+Løsning (IT): Teams Room i 2.05 genstartet og opdateret."
+INC272035,Printer,VS: Hjemmeprinter,"Problem: kan jeg få min printer derhjemme til at virke med arbejdscomputeren?
+Svar til brugeren: Vi supporterer ikke private printere, men du kan selv prøve at tilføje den under Indstillinger > Bluetooth og enheder > Printere og scannere. Virker det ikke, kan du printe på kontoret."
+INC272061,Fagsystemer,Rapport i Navision tom,"Problem: Rapporten 'Debitorliste' i Navision viser ingen data
+Svar til brugeren: Rapporten havde gemt et gammelt filter. Vi har nulstillet dine indstillinger, så rapporten virker igen."
+INC272088,Fagsystemer,Zendesk langsomt,"Problem: Zendesk er meget langsomt i dag. Det tager 1 min at åbne en ordre.
+Svar til brugeren: Vi har lavet vedligehold på databasen bag Zendesk. Den burde køre normalt igen."
+INC272132,Netværk & VPN,VS: Kan ikke forbinde til VPN,"Problem: Jeg arbejder hjemme og kan ikke komme på VPN. Får fejl 'Connection attempt has failed'. Det startede i går.
+Løsning (IT): Certifikat på pc var udløbet. Fornyet via Intune sync."
+INC272584,Telefoni & Mobil,dårligt batteri,"Problem: Min mobil er meget gammel og batteriet holder kun en halv dag.
+Svar til brugeren: Vi har bestilt en ny telefon til dig. Vi giver besked, når den er klar."
+INC272716,Sikkerhed,Er denne mail ægte?,"Problem: Jeg har fået en mail fra 'Microsoft' om at min konto bliver lukket. Er den ægte?
+Løsning (IT): Phishing. Mail slettet fra alle postkasser via Defender. Afsender blokeret."
+INC273059,Bestilling,USB-C til HDMI,"Problem: Har brug for en USB-C til HDMI adapter til at præsentere hos kunder.
+Svar til brugeren: Du kan hente adapteren i IT – vi har den på lager."
+INC273478,Sikkerhed,Virus fundet,"Problem: Min pc siger der er virus
+Løsning (IT): Trussel sat i karantæne automatisk (PUA fra browserudvidelse). Fuld scanning ren. Udvidelse fjernet."
+INC273622,Hardware,Pc hænger,"Problem: Min pc er fra 2020 og kan ikke følge med. Kan jeg få en ny? Det har virket fint indtil i morges.
+Løsning (IT): Pc 5+ år gammel med 8 GB RAM. Udskiftet til ny bærbar."
+INC273836,Fagsystemer,integration fejler,"Problem: Ordrer fra webshoppen er ikke kommet over i e-conomic siden i går Har prøvet at logge af og på.
+Løsning (IT): Sendt til leverandør. Data genindlæst."
+INC273871,Sikkerhed,Fundet USB-stik,"Problem: der ligger et usb-stik i kantinen som ingen kender skal jeg se hvad der er på?
+Svar til brugeren: Godt du spurgte – sæt det aldrig i en computer. Ukendte USB-stik kan indeholde skadelig software. Aflever det i IT, så tager vi os af det."
+INC273937,Password & Login,VS: Låst hver morgen,"Problem: Jeg bliver låst ude hver morgen, også selvom jeg ikke har prøvet at logge på.
+Løsning (IT): Gammel kode gemt i Windows Legitimationsstyring (netværksdrev). Slettet, konto låst op."
+INC274091,Fagsystemer,Login til Visma Løn virker ikke,"Problem: jeg kan ikke huske min kode til visma løn det er ikke det samme login som windows
+Løsning (IT): Bruger låst op i Visma Løn."
+INC274155,Fagsystemer,Salesforce virker ikke,"Problem: Kan ikke logge på Salesforce - 'Licens ikke tilgængelig'
+Svar til brugeren: Der var for få licenser til Salesforce. Vi har frigjort nogle, så du kan logge på igen."
+INC274312,Software,Excel crasher,"Problem: excel crasher hele tiden har mistet mit arbejde 2 gange i dag!!
+Svar til brugeren: Vi har deaktiveret et gammelt tilføjelsesprogram, som fik Excel til at gå ned. Prøv igen og sig til, hvis det sker igen."
+INC274364,Teams & Møder,VS: Ekstern adgang til Teams,"Problem: Hvordan inviterer jeg en ekstern konsulent ind i vores Team?
+Svar til brugeren: Som ejer af teamet kan du klikke på de tre prikker ved teamnavnet > Tilføj medlem og skrive den eksterne mailadresse. Vedkommende får en invitation. Husk at fjerne dem igen, når projektet slutter."
+INC274385,E-mail & Outlook,postkassen er fuld,"Problem: Jeg får besked om at min postkasse er fuld og jeg kan ikke sende. Det er anden gang denne uge.
+Løsning (IT): Aktiveret onlinearkiv og autoarkiveringspolitik (2 år).
+Svar til brugeren: Vi har slået onlinearkiv til på din postkasse, så mails ældre end 2 år automatisk flyttes til arkivet. Du kan stadig finde dem i Outlook under 'Onlinearkiv'."
+INC274504,Telefoni & Mobil,Viderestilling,"Problem: Kan I viderestille mit nummer til min mobil mens jeg er på messe?
+Svar til brugeren: Du kan selv sætte viderestilling op i Teams: Indstillinger > Opkald > Viderestil mine opkald > vælg 'Nyt nummer eller kontakt' og skriv dit mobilnummer."
+INC274575,Adgang & Rettigheder,Medarbejder skiftet afdeling - fjern rettigheder,"Problem: louise thomsen er flyttet fra indkøb til salg fjern venligst hans adgang til s:\lager\optælling
+Løsning (IT): Fjernet fra relevante sikkerhedsgrupper.
+Svar til brugeren: Adgangen er fjernet. Tak fordi du sagde til – det er vigtigt for sikkerheden."
+INC274600,Telefoni & Mobil,dårligt batteri,"Problem: min mobil er meget gammel og batteriet holder kun en halv dag
+Svar til brugeren: Vi har bestilt en ny telefon til dig. Vi giver besked, når den er klar."
+INC274883,Netværk & VPN,vpn virker ikke,"Problem: Jeg arbejder hjemme og kan ikke komme på VPN. Får fejl 'Connection attempt has failed'.
+Svar til brugeren: Din VPN-klient var forældet. Vi har opdateret den via fjernsupport, så den virker igen."
+INC275172,Sikkerhed,Microsoft siger jeg skal ringe,"Problem: der kom en stor rød side op der siger min pc er hacket og jeg skal ringe til microsoft på et nummer jeg har ikke ringet
+Løsning (IT): Scam-side i browser. Browser lukket, cache ryddet, scanning ren."
+INC275237,Printer,Striber på print,"Problem: Printeren PR-LAGER-01 printer kun halve sider og striber Kan I ringe mig op på 84 39 92 46?
+Løsning (IT): Fusingenhed defekt. Servicesag oprettet hos leverandør (Konica Minolta)."
+INC275285,Fagsystemer,Kan ikke eksportere til Excel,"Problem: Når jeg prøver at eksportere til Excel fra Zendesk sker der ingenting
+Løsning (IT): Pop-up blokering i Edge forhindrede download. Undtagelse tilføjet."
+INC275304,Software,Røde kryds på filer,"Problem: Der er røde krydser på mine filer i OneDrive og de bliver ikke gemt
+Svar til brugeren: Nogle af dine filer lå i så mange undermapper, at stien blev for lang. Vi har forkortet mappenavnene, og alt synkroniserer igen."
+INC275378,Ny medarbejder,Onboarding Jonas Pedersen,"Problem: Hej IT. Vi får en ny kollega i Løn: Jonas Pedersen, start 15. januar. Hun skal have det samme som Karina Petersen.
+Løsning (IT): Bruger oprettet i AD/M365, pc og mobil klargjort, adgang til Salesforce oprettet. Udleveres på startdato."
+INC275429,Password & Login,Låst ude,"Problem: Hej, jeg skrev forkert kode for mange gange i morges og nu er jeg låst ude. Ringer fra kollegas telefon: 53 89 49 23
+Løsning (IT): Nulstillet password i AD, midlertidig kode sendt på SMS efter verifikation.
+Svar til brugeren: Din konto er låst op, og du har fået en midlertidig adgangskode via SMS. Du bliver bedt om at vælge en ny, når du logger på."
+INC275729,Netværk & VPN,VPN fejl,"Problem: Jeg arbejder hjemme og kan ikke komme på VPN. Får fejl 'Connection attempt has failed'.
+Svar til brugeren: Din VPN-klient var forældet. Vi har opdateret den via fjernsupport, så den virker igen."
+INC275793,E-mail & Outlook,Sendt mail til forkert person,"Problem: Kom til at sende en mail med lønoplysninger til en forkert modtager!!
+Løsning (IT): Ekstern modtager - kan ikke trækkes tilbage. Henvist til DPO jf. procedure for brud på persondatasikkerhed.
+Svar til brugeren: Mails til eksterne kan desværre ikke trækkes tilbage. Da mailen indeholdt personoplysninger, skal det meldes som et muligt brud på persondatasikkerheden. Vi har orienteret vores DPO, som kontakter dig i dag."
+INC276600,E-mail & Outlook,Signatur,"Problem: der står stadig min gamle titel i min signatur jeg er nu key account manager
+Løsning (IT): Titel opdateret i AD. Signatur (Exclaimer) opdateres automatisk.
+Svar til brugeren: Signaturen styres centralt og henter din titel fra HR-systemet. Vi har opdateret din titel, så den nye signatur kommer på dine mails inden for et døgn."
+INC276655,Ny medarbejder,Bruger til konsulent,"Problem: Kan vi oprette en bruger til en ekstern konsulent? Han har sin egen pc.
+Svar til brugeren: Konsulenten er oprettet med adgang i 3 måneder. Han får en invitation på sin egen mail. Husk at give os besked, hvis samarbejdet stopper før."
+INC276970,Adgang & Rettigheder,Medarbejder skiftet afdeling - fjern rettigheder,"Problem: Kan I fjerne Kasper Rasmussen's adgang til Dynamics 365? Hun arbejder ikke med det længere.
+Løsning (IT): Rettigheder fjernet og licens frigivet."
+INC277033,Andet,Nøgle til cykelkælder,"Problem: Hvem har nøglen til cykelkælderen? Står der IT på?
+Løsning (IT): Ikke IT. Henvist til reception.
+Svar til brugeren: Det er receptionen, der har nøglerne."
+INC277083,Software,Snipping Tool gemmer ikke,"Problem: Når jeg tager et skærmbillede med Windows+Shift+S kan jeg ikke finde billedet bagefter
+Svar til brugeren: Det ligger i udklipsholderen – sæt det ind med Ctrl+V. Du kan også klikke på beskeden nederst til højre for at gemme det."
+INC277160,Fagsystemer,Moms forkert i e-conomic,"Problem: Når vi fakturerer til Tyskland lægger e-conomic dansk moms på. Det plejer den ikke. Haster da vi skal sende 40 fakturaer i dag.
+Løsning (IT): Debitorgruppe 'EU' ændret ved fejl til momskode 'S25'. Rettet til 'EU-salg'. Ikke IT-fejl, men løst sammen med bogholder.
+Svar til brugeren: Debitorgruppen for EU-kunder havde fået en forkert momskode. Den er rettet, så fakturaer til Tyskland nu er uden dansk moms. Tjek gerne de fakturaer, der allerede er lavet i dag – de skal krediteres og laves igen."
+INC277163,Teams & Møder,Lyd i Teams,"Problem: Det her er tredje gang jeg skriver: lyd virker ikke i teams men i spotify virker det
+Svar til brugeren: En opdatering i nat gav problemer med Jabra-headsets. Vi har sendt en rettelse ud – genstart din pc, så burde det virke igen."
+INC277165,Teams & Møder,HASTER: Lyd i Teams,"Problem: lyd virker ikke i teams men i spotify virker det
+Løsning (IT): Fejl i Jabra-firmware efter Windows-opdatering. Ny driver rullet ud via Intune. Koblet til MI-2026-037."
+INC277166,Teams & Møder,Lyd i Teams,"Problem: Teams finder ikke mit Jabra-headset
+Svar til brugeren: En opdatering i nat gav problemer med Jabra-headsets. Vi har sendt en rettelse ud – genstart din pc, så burde det virke igen."
+INC277167,Teams & Møder,Ingen lyd efter opdatering,"Problem: lyd virker ikke i teams men i spotify virker det
+Løsning (IT): Fejl i Jabra-firmware efter Windows-opdatering. Ny driver rullet ud via Intune. Koblet til MI-2026-037."
+INC277172,Teams & Møder,Lyd i Teams,"Problem: Godmorgen efter opdateringen i nat virker mit headset ikke i Teams
+Løsning (IT): Fejl i Jabra-firmware efter Windows-opdatering. Ny driver rullet ud via Intune. Koblet til MI-2026-037."
+INC277173,Teams & Møder,HASTER: Teams lyd,"Problem: Efter opdateringen i nat virker mit headset ikke i Teams
+Svar til brugeren: Tak for din henvendelse. En opdatering i nat gav problemer med Jabra-headsets. Vi har sendt en rettelse ud – genstart din pc, så burde det virke igen. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC277228,Password & Login,Skifte password selv,"Problem: kan man selv nulstille sin kode uden at ringe til jer?
+Svar til brugeren: Kære Susanne Du kan selv skifte din kode ved at trykke Ctrl+Alt+Delete og vælge 'Skift adgangskode'. Har du glemt den, kan du nulstille den på passwordreset.microsoftonline.com med din telefon – det kræver, at du har sat MFA op."
+INC277302,E-mail & Outlook,IT,"Problem: Jeg kan ikke se Frederik Ali's kalender mere, der står bare 'kan ikke opdateres'
+Løsning (IT): Fjernet og tilføjet delt kalender igen."
+INC277376,Sikkerhed,Fået ransom-lignende besked,"Problem: Der står at alle mine filer er krypteret og jeg skal betale i bitcoin!!! Hvad gør jeg??
+Løsning (IT): Falsk alarm: scareware-side i browser, ingen filer krypteret. Verificeret via Defender og filsystem. Browser-notifikationer fra tvivlsomt site fjernet.
+Svar til brugeren: Vi har tjekket din pc grundigt, og dine filer er ikke krypteret. Beskeden kom fra en hjemmeside, du havde givet lov til at sende notifikationer. Vi har fjernet tilladelsen. Det var helt rigtigt at kontakte os med det samme og ikke betale noget."
+INC277460,Fagsystemer,Zendesk virker ikke,"Problem: Det virker STADIG ikke. kan ikke logge på Zendesk - 'Licens ikke tilgængelig' Det koster os penge hver time.
+Løsning (IT): Alle licenser i brug. Frigjort licenser fra fratrådte brugere."
+INC277514,Netværk & VPN,Gæstenet,"Problem: Hvad er koden til gæstenettet? Har kunder på besøg
+Svar til brugeren: Gæstenettet har fået ny kode. Den hænger i receptionen og i alle mødelokaler."
+INC277553,Sikkerhed,Kollega deler sin kode,"Problem: Jeg ved ikke om jeg skal sige det, men en kollega har sin kode på en post-it under tastaturet og deler den med vikarerne
+Løsning (IT): Sendt videre til IT-sikkerhed. Kode skiftet, leder orienteret, vikarer fået egne brugere.
+Svar til brugeren: Tak fordi du sagde det. Vi har håndteret det diskret: koden er skiftet, og vikarerne har fået deres egne brugere. Din henvendelse er anonym."
+INC277580,Telefoni & Mobil,revnet skærm på mobil,"Problem: Skærmen på min firmatelefon er revnet. Kan den repareres?
+Løsning (IT): Bestilt skærmreparation via leverandør. Lånetelefon udleveret."
+INC277607,Hardware,Second screen,"Problem: My second monitor is black since this morning Kind regards Flemming Holm
+Svar til brugeren: Hi Flemming Your monitor cable was faulty. We have replaced it."
+INC277682,Software,Regel i Outlook,"Problem: Kan man få Outlook til automatisk at flytte mails fra vores system i en mappe?
+Svar til brugeren: Tak for din henvendelse. Højreklik på en mail fra systemet > Regler > Opret regel. Vælg 'Fra [afsender]' og 'Flyt elementet til mappe', og vælg mappen. Så sker det automatisk fremover. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC277918,Hardware,lyd fra pc,"Problem: min pc summer højt når jeg har den i opladeren. kun der
+Løsning (IT): Coil whine fra defekt oplader. Ny oplader udleveret."
+INC277964,Sikkerhed,Mistet pc,"Problem: Jeg har glemt min bærbare i toget i morges!! Flere kolleger har samme problem.
+Løsning (IT): Enhed spærret og fjernslettet via Intune. BitLocker aktiv. Ny pc klargjort. Hændelse logget."
+INC277992,Fagsystemer,Lås øverste række i Excel,"Problem: Der kommer en grå boks op hele tiden
+Svar til brugeren: Kære Gitte Gå til fanen Vis > Frys ruder > Frys øverste række. Så bliver overskrifterne stående, når du scroller."
+INC278126,Bestilling,Ny skærm,"Problem: Skriver på vegne af Ana Petersen: Jeg vil gerne bestille en større skærm (27""). Ana Petersen har godkendt.
+Løsning (IT): Bestilt hos leverandør, forventet levering 3 dage. Opsættes ved arbejdsplads.
+Svar til brugeren: Kære Dorthe Skærmen er bestilt og forventes leveret på torsdag. Vi sætter den op ved dit skrivebord."
+INC278240,Netværk & VPN,Hjemmearbejde - ingen adgang til drev,"Problem: Kan ikke se S-drevet hjemmefra. Internet virker fint.
+Svar til brugeren: Drevet kræver, at du er forbundet til VPN. Klik på GlobalProtect-ikonet nede ved uret og vælg 'Connect'. Derefter kan du se S-drevet som normalt."
+INC278299,Password & Login,HASTER: Mistet telefon - kan ikke logge på,"Problem: HASTER: Mistet telefon - kan ikke logge på
+Svar til brugeren: Vi har logget din konto ud på alle enheder og givet dig en midlertidig adgangskode, som virker i 8 timer. Brug den til at logge på. Når du har fået en ny telefon, så ring til os, så sætter vi Authenticator op sammen."
+INC278430,Adgang & Rettigheder,Fakturaer bliver ikke sendt til kunder,"Problem: Kunder siger de ikke har fået fakturaer fra os siden tirsdag. De står som sendt i e-conomic.
+Løsning (IT): Afsenderadresse faktura@ manglede SPF efter domæneflytning. Rettet. Fakturaer sendt igen.
+Svar til brugeren: Fakturaerne blev afvist af kundernes mailservere pga. en fejl i vores opsætning efter domæneflytningen. Det er rettet, og vi har sendt alle fakturaer fra tirsdag og frem igen."
+INC278505,Fratrædelse,Fratrådt med øjeblikkelig virkning,"Problem: Ida Poulsen er fratrådt med øjeblikkelig virkning. Luk adgang i dag.
+Løsning (IT): Konto spærret straks, sessioner tilbagekaldt, mobil fjernslettet.
+Svar til brugeren: Adgangen er lukket. Telefonen er fjernslettet. Udstyret skal stadig afleveres i IT."
+INC278597,Andet,Ved ikke hvor jeg skal skrive,"Problem: Ved ikke om det er jer, men vores fælles kalender i kantinen er forkert
+Svar til brugeren: Det er ikke IT, men Løn, der kan hjælpe med det. Du kan skrive til loen@firma.dk."
+INC278827,Hardware,Dock virker kun i venstre side,"Problem: Min docking virker kun hvis jeg sætter kablet i venstre USB-C på computeren
+Løsning (IT): Højre port er kun USB-C data, ikke Thunderbolt. Forklaret.
+Svar til brugeren: Det er helt normalt – kun den venstre port på din model understøtter dockingstation."
+INC278860,E-mail & Outlook,Delt kalender viser ikke,"Problem: Jeg kan ikke se Susanne Dam's kalender mere, der står bare 'kan ikke opdateres' Fejlkode: 0x81C01A5E Skete første gang i går ca. kl. 14. Pc: PC-1952.
+Løsning (IT): Fjernet og tilføjet delt kalender igen."
+INC278909,Fagsystemer,Salesforce synk med Outlook,"Problem: Mine møder fra Outlook kommer ikke over i Salesforce mere. Det har virket i 2 år.
+Løsning (IT): Outlook-integrationens token udløbet efter passwordskift. Bruger genforbundet i Salesforce-indstillinger."
+INC278958,Adgang & Rettigheder,adgang til produktion@ mail,"Problem: Jeg skal kunne læse og sende fra produktion@firma.dk. Kan I give mig adgang?
+Løsning (IT): Givet fuld adgang + send som til delt postkasse. Den dukker automatisk op i Outlook efter ca. 30 min."
+INC279054,Netværk & VPN,Kan ikke printe hjemme via VPN,"Problem: Når jeg er på VPN kan jeg ikke printe til min egen printer derhjemme
+Løsning (IT): Forventet adfærd: lokal netværksadgang blokeret på VPN af sikkerhedshensyn. Forklaret: afbryd VPN for at printe.
+Svar til brugeren: Når du er på VPN, kan din pc af sikkerhedshensyn ikke se andre enheder på dit hjemmenetværk. Afbryd VPN kort, mens du printer, og forbind igen bagefter."
+INC279293,Ny medarbejder,ekstern konsulent,"Problem: kan vi oprette en bruger til en ekstern konsulent?
+Løsning (IT): Oprettet gæstekonto med adgang til Planday, udløb om 90 dage. Ingen M365-licens."
+INC279336,E-mail & Outlook,Gammel kollegas mail,"Problem: Vi får stadig mails til Mette Olsen, som stoppede for et år siden. Kan de sendes til mig?
+Løsning (IT): Delt postkasse slettet efter 12 mdr. Oprettet alias på brugerens postkasse."
+INC279364,Printer,Scan to mail,"Problem: Det er sikkert noget dumt, men hvordan scanner man til sin egen mail på den nye printer?
+Svar til brugeren: Kære Frederik Hold dit adgangskort op til printeren, tryk 'Scan til mig selv' og tryk Start. Scanningen kommer i din indbakke som PDF."
+INC279795,Andet,Payslip,"Problem: Who do I contact about my payslip? Is that IT? Kind regards Dorthe Lund
+Svar til brugeren: Hi Dorthe That's not IT – please contact Payroll at loen@firma.dk. Best regards IT Helpdesk"
+INC279883,Andet,Kaffemaskine,"Problem: Kaffemaskinen på 2. sal siger 'Fejl 12' og der kommer ikke noget kaffe
+Svar til brugeren: Kaffemaskinen hører under Facility, så vi har sendt din besked videre til dem. Du kan også skrive direkte til facility@firma.dk."
+INC279929,Hardware,Ny printer på pc,"Problem: jeg er flyttet til 2. sal. hvordan får jeg printeren derope på min pc?
+Løsning (IT): Vejledning sendt (FollowMe).
+Svar til brugeren: Tak for din henvendelse. Alle printere bruger Follow-Me print. Du printer bare til 'FollowMe' og henter udskriften ved den printer, der er nærmest, ved at holde dit adgangskort op. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC279977,Software,Teams sletter mine beskeder?,"Problem: Beskeder i en af vores Teams-kanaler forsvinder efter et stykke tid. Er der en regel?
+Løsning (IT): Kanalen ligger i team med opbevaringspolitik (90 dage, HR-data). Forklaret."
+INC280269,Telefoni & Mobil,Kan ikke modtage SMS-koder,"Problem: Jeg modtager ikke SMS fra bankens erhvervsløsning, men alle andre SMS'er kommer
+Løsning (IT): Afsender-ID blokeret af spamfilter i teleudbyders erhvervsløsning. Whitelistet."
+INC280670,Bestilling,Mobil til ny medarbejder,"Problem: Hej igen Kan vi få et data-SIM til iPad'en i servicebilen? Gerne hurtigst muligt.
+Løsning (IT): Bestilt data-SIM hos teleudbyder."
+INC280736,Adgang & Rettigheder,Oprettelse i Power BI,"Problem: Jeg mangler login til Power BI
+Løsning (IT): Sendt videre til systemejer for Power BI, som har oprettet brugeren."
+INC280789,Software,Gendan gammel version,"Problem: Det er sikkert noget dumt, men har overskrevet en Excel-fil med en gammel version. Kan I få den fra i går tilbage?
+Løsning (IT): Gendannet fra backup (Veeam) pr. i går kl. 22.
+Svar til brugeren: Du kan selv hente en tidligere version: Højreklik på filen i Teams eller OneDrive > Versionshistorik > vælg versionen fra i går > Gendan. Vi har gjort det for dig denne gang."
+INC280997,Password & Login,Nulstil adgangskode,"Problem: kan ikke logge ind har glemt min kode Sendt fra Outlook til Android
+Svar til brugeren: Din konto er låst op, og du har fået en midlertidig adgangskode via SMS. Du bliver bedt om at vælge en ny, når du logger på."
+INC281227,Bestilling,USB-C til HDMI (igen),"Problem: Har ikke hørt noget, så jeg opretter den igen: Beklager hvis det er et dumt spørgsmål. har brug for en USB-C til HDMI adapter til at præsentere hos kunder.
+Løsning (IT): Dublet af INC281226"
+INC281324,Netværk & VPN,Pc finder ikke wifi,"Problem: Min pc kan ikke finde firmaets wifi, men mobilen kan godt.
+Løsning (IT): Lukket – virker efter genstart"
+INC281447,Hardware,Langsom opstart,"Problem: alt går rigtig langsomt på min computer Sendt fra min iPhone
+Løsning (IT): Startprogrammer ryddet, OneDrive synk-loop rettet. Genstartet."
+INC281477,Netværk & VPN,Lagerets wifi falder ud i reolerne,"Problem: Scannerne mister forbindelsen nede ved reol 40-55 hele tiden
+Løsning (IT): Wifi-dækningsmåling viste hul. Ekstra AP monteret ved reol 48.
+Svar til brugeren: Vi har målt wifi på lageret og fundet et hul ved reol 40-55. Der er sat et ekstra access point op, så dækningen burde være fin nu. Sig til, hvis scannerne stadig falder ud."
+INC281478,Netværk & VPN,Re: Pc finder ikke wifi,"Problem: Min pc kan ikke finde firmaets wifi, men mobilen kan godt.
+Løsning (IT): Dublet af INC281324"
+INC281787,Software,Kan ikke installere printer driver til plotter,"Problem: Vi har fået en ny HP DesignJet plotter i Produktion og den er ikke på listen over printere
+Løsning (IT): Driver pakket og tilføjet printserver. Plotter oprettet som PR-PROD-PLOT."
+INC281864,Software,Adobe beder om betaling,"Problem: Adobe Acrobat siger min prøveperiode er udløbet og jeg skal betale. Jeg har aldrig startet en prøveperiode?
+Løsning (IT): Bruger havde installeret Acrobat Pro trial i stedet for Reader. Afinstalleret, Reader installeret via Company Portal."
+INC281964,Netværk & VPN,alarm fra overvågning,"Problem: PRTG: Ping timeout på SW-3-02
+Løsning (IT): Backupjob kørt manuelt. OK."
+INC282147,Telefoni & Mobil,Roaming,"Problem: Jeg er i Tyskland på messe og har ikke mobildata på firmatelefonen
+Løsning (IT): Bestilt rejsepakke hos teleudbyder for USA."
+INC282194,Software,Hvordan gendanner jeg en slettet fil?,"Problem: Undskyld jeg forstyrrer igen, jeg har ved en fejl slettet en mappe i vores Teams-kanal. Kan den gendannes?
+Svar til brugeren: Vi har gendannet mappen. Til næste gang: Du kan selv gendanne slettede filer fra SharePoint i 93 dage. Gå til kanalen i Teams > Filer > Åbn i SharePoint > Papirkurv (i venstre menu). Markér filen og tryk 'Gendan'."
+INC282392,Hardware,Ingen lyd i Teams på storskærm,"Problem: Når vi har møde i Solsikken kommer lyden ud af laptoppen i stedet for de store højttalere
+Løsning (IT): Forklaret valg af lydenhed (HDMI-skærm) i Teams.
+Svar til brugeren: Når du har sat kablet i, så vælg skærmen i Solsikken som højttaler i Teams under Enhedsindstillinger."
+INC282468,Teams & Møder,Har forladt et team ved en fejl,"Problem: Det virker STADIG ikke. et af mine teams er forsvundet fra Teams Det koster os penge hver time.
+Svar til brugeren: Du er tilføjet til teamet igen."
+INC282506,Fagsystemer,Glemt kode til Visma Løn,"Problem: Min bruger i Visma Løn er låst Det sker kun når jeg sidder i docken, ikke når jeg arbejder hjemme. Har vedhæftet screenshot.
+Løsning (IT): Bruger låst op i Visma Løn."
+INC282589,Password & Login,MFA new phone,"Problem: I got a new phone and the Authenticator app is empty. I can't log in. Thanks! Jens
+Svar til brugeren: Hi Jens We have reset your MFA. Next time you log in, you will be guided through setting up Microsoft Authenticator on your new phone."
+INC282639,Bestilling,Licens til Adobe Creative Cloud,"Problem: kan vi købe en licens til adobe creative cloud?
+Svar til brugeren: Adobe Creative Cloud koster 520 kr. om måneden. Når din leder har godkendt udgiften på denne mail, bestiller vi den."
+INC282640,Netværk & VPN,Wifi virker ikke,"Problem: Kabelnet virker heller ikke på 3.
+Løsning (IT): Strømudfald i krydsfelt 3. sal. Switch genstartet 14.05. Koblet til MI-2026-036."
+INC282655,Netværk & VPN,intet internet,"Problem: Hele vores afdeling er uden internet
+Svar til brugeren: Et strømudfald i netværksskabet på 3. sal tog nettet ned. Det virker igen nu."
+INC282662,Netværk & VPN,Wifi 3. sal,"Problem: Hele vores afdeling er uden internet
+Svar til brugeren: Et strømudfald i netværksskabet på 3. sal tog nettet ned. Det virker igen nu."
+INC282666,Netværk & VPN,Intet internet,"Problem: Netværket på 3. sal er nede
+Løsning (IT): Strømudfald i krydsfelt 3. sal. Switch genstartet 14.05. Koblet til MI-2026-036.
+Svar til brugeren: Et strømudfald i netværksskabet på 3. sal tog nettet ned. Det virker igen nu."
+INC282668,Netværk & VPN,Intet internet,"Problem: Hele vores afdeling er uden internet
+Løsning (IT): Strømudfald i krydsfelt 3. sal. Switch genstartet 14.05. Koblet til MI-2026-036."
+INC282711,Printer,Farveprint virker ikke,"Problem: Printeren vil ikke
+Svar til brugeren: Farveprint kræver godkendelse fra din leder. Hvis din leder svarer OK på denne mail, giver vi dig adgang."
+INC282736,Ny medarbejder,Medarbejder fra Polen,"Problem: Vi får 2 nye lagermedarbejdere fra Polen, Piotr og Kasia. De taler ikke dansk. Kan WMS og scannerne sættes på engelsk eller polsk?
+Løsning (IT): Brugere oprettet. WMS-sprog sat til engelsk (polsk ikke understøttet). Scannere sat til engelsk.
+Svar til brugeren: Brugerne er oprettet. WMS og scannerne er sat op på engelsk – desværre findes der ikke polsk. Vi har også en engelsk kom-godt-i-gang-vejledning, som vi lægger ved deres scannere."
+INC282797,Hardware,Problem,"Problem: Min venstre skærm flimrer og har en grøn streg
+Løsning (IT): Skærm defekt (strømforsyning). Ombyttet med lagerskærm, gammel sendt til garanti."
+INC282965,Teams & Møder,Problemer,"Problem: jeg er kommet til at forlade nyt lager aarhus-teamet
+Svar til brugeren: Du er tilføjet til teamet igen."
+INC283130,Fratrædelse,Medarbejder død,"Problem: Vores kollega Zeynep Kowalski er desværre gået bort i weekenden. Hvad gør vi med hendes konto, telefon osv.? Familien vil gerne have billeder fra hendes telefon.
+Løsning (IT): Konto spærret for login men bevaret. Autosvar aftalt med leder. Telefon ikke fjernslettet - afventer aftale med HR om udlevering af private billeder til familie.
+Svar til brugeren: Vi er kede af at høre det. Vi har spærret kontoen for login, men intet er slettet. Telefonen sletter vi ikke – vi venter på, at HR aftaler med familien, hvordan de private billeder bedst kan udleveres. Sig til, hvis vi kan hjælpe med noget."
+INC283348,Hardware,Skærm blinker,"Problem: Min venstre skærm flimrer og har en grøn streg Flere kolleger har samme problem.
+Løsning (IT): Ingen svar fra bruger. Lukket efter 5 dage.
+Svar til brugeren: Hvilket nummer står der på klistermærket under din pc?"
+INC283402,Adgang & Rettigheder,Skal bruge admin-adgang,"Problem: Jeg skal installere en driver til en måler, men den beder om administrator. Kan jeg få admin-rettigheder?
+Løsning (IT): Admin-rettigheder ikke givet jf. politik. Driver installeret via fjernsupport."
+INC283436,Software,Windows 11 problemer,"Problem: Den nye Windows er meget langsommere end før
+Løsning (IT): Windows 11-udrulning: vejledning sendt.
+Svar til brugeren: Startmenuen kan flyttes: Højreklik på proceslinjen > Indstillinger for proceslinje > Funktionsmåder for proceslinje > Justering: Venstre. Du finder flere tips til Windows 11 på intranettet under IT > Windows 11."
+INC283439,Software,HASTER: Windows 11,"Problem: Kan jeg udskyde opgraderingen? Har deadline fredag
+Løsning (IT): Windows 11-udrulning: vejledning sendt."
+INC283443,Software,Fra Flemming,"Problem: Højreklik-menuen er anderledes, kan jeg få den gamle?
+Løsning (IT): Opgradering udskudt 1 uge efter aftale.
+Svar til brugeren: Startmenuen kan flyttes: Højreklik på proceslinjen > Indstillinger for proceslinje > Funktionsmåder for proceslinje > Justering: Venstre. Du finder flere tips til Windows 11 på intranettet under IT > Windows 11."
+INC283444,Software,windows 11,"Problem: den nye windows er meget langsommere end før
+Løsning (IT): Grafikdriver opdateret efter opgradering."
+INC283449,Software,Haster - Windows 11 problemer,"Problem: Højreklik-menuen er anderledes, kan jeg få den gamle?
+Løsning (IT): Windows 11-udrulning: vejledning sendt."
+INC283453,Software,windows 11,"Problem: efter windows 11 er min startmenu i midten. kan den fltytes til venstre?
+Løsning (IT): Windows 11-udrulning: vejledning sendt."
+INC283457,Software,Ny Windows,"Problem: Højreklik-menuen er anderledes, kan jeg få den gamle?
+Løsning (IT): Windows 11-udrulning: vejledning sendt.
+Svar til brugeren: Startmenuen kan flyttes: Højreklik på proceslinjen > Indstillinger for proceslinje > Funktionsmåder for proceslinje > Justering: Venstre. Du finder flere tips til Windows 11 på intranettet under IT > Windows 11."
+INC283462,Software,Windows 11,"Problem: Hvorfor virker det aldrig? mine skrivebordsikoner er væk efter opgraderingen
+Løsning (IT): Opgradering udskudt 1 uge efter aftale.
+Svar til brugeren: Startmenuen kan flyttes: Højreklik på proceslinjen > Indstillinger for proceslinje > Funktionsmåder for proceslinje > Justering: Venstre. Du finder flere tips til Windows 11 på intranettet under IT > Windows 11."
+INC283467,Software,Startmenu,"Problem: Kan jeg udskyde opgraderingen? Har deadline fredag
+Løsning (IT): Opgradering udskudt 1 uge efter aftale."
+INC283468,Software,Windows 11 problemer,"Problem: Højreklik-menuen er anderledes, kan jeg få den gamle?
+Løsning (IT): Grafikdriver opdateret efter opgradering.
+Svar til brugeren: Startmenuen kan flyttes: Højreklik på proceslinjen > Indstillinger for proceslinje > Funktionsmåder for proceslinje > Justering: Venstre. Du finder flere tips til Windows 11 på intranettet under IT > Windows 11."
+INC283493,Fagsystemer,Kan ikke se info@ postkassen,"Problem: Den fælles postkasse er forsvundet fra min Outlook Det haster ikke.
+Svar til brugeren: Kære Ida Postkassen er tilføjet igen. Genstart Outlook, så burde den være der."
+INC283540,Fagsystemer,Ny makro,"Problem: kan vi få lavet en ny makro i zendesk til returneringer?
+Svar til brugeren: Tak for din henvendelse. Personlige makroer laver du under Admin > Arbejdsområder > Makroer > Tilføj makro (vælg 'Kun mig'). Fælles makroer skal godkendes af jeres teamleder, så send teksten til os, når den er godkendt. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC283642,Adgang & Rettigheder,Delt postkasse,"Problem: Hvordan får jeg adgang til kundeservice-postkassen? Er ny i teamet.
+Svar til brugeren: Du har nu adgang til den delte postkasse. Den dukker op i venstre side i Outlook inden for en halv time. Du sender fra den ved at klikke 'Fra' i en ny mail og vælge adressen."
+INC283731,Telefoni & Mobil,Arbejdsmail på ny iPhone,"Problem: jeg skal have arbejdsmail på min nye iphone. hvordan gør jeg? Sendt fra Outlook til Android
+Svar til brugeren: Tak for din henvendelse. Installer Outlook-appen fra App Store og log ind med din arbejdsmail. Du bliver bedt om at installere 'Company Portal' – følg trinene på skærmen. Det tager ca. 10 minutter. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC284018,Teams & Møder,Kan ikke dele skærm,"Problem: Kan ikke dele min skærm i Teams. Knappen er grå. Er det noget I kan kigge på i dag?
+Løsning (IT): Skærmdeling blokeret af mødepolitik. Ændret til standardpolitik."
+INC284073,Netværk & VPN,Re: Skal bruge admin-adgang,"Problem: Hej, undskyld at jeg spørger igen. der er intet wifi i mødelokale Kløveren.
+Løsning (IT): Lukket som dublet af INC283879
+Svar til brugeren: Vi har allerede din sag INC283879 og arbejder på den. Vi lukker denne, så du ikke får to svar."
+INC284115,Sikkerhed,Mail om ukendt login,"Problem: Hejsa Jeg fik en MFA-godkendelse på telefonen, men jeg var ikke ved at logge ind
+Løsning (IT): MFA-træthedsangreb. Password nulstillet, number matching tjekket. Ingen adgang opnået."
+INC284155,Hardware,Scanner på lager,"Problem: scanner 7 på lageret vil ikke lade
+Løsning (IT): Scanner nulstillet og WMS-app geninstalleret."
+INC284342,E-mail & Outlook,Vil gerne på maillisten,"Problem: kan i sætte mig på maillisten kvalitet-alle?
+Løsning (IT): Tilføjet til distributionsgruppe."
+INC284395,E-mail & Outlook,sende store filer,"Problem: Godmorgen Jeg kan ikke sende en mail med en video på 80 MB. Hvordan sender jeg den?
+Svar til brugeren: Mails kan højst være 25 MB. Læg filen i OneDrive, højreklik > Del, og indsæt linket i din mail. Så kan modtageren hente den, og du kan selv lukke for adgangen igen."
+INC284560,Fratrædelse,Medarbejder stopper,"Problem: Medarbejder stopper
+Løsning (IT): Deaktivering planlagt til 2. januar kl. 16. Postkasse konverteres til delt med adgang til leder, videresendelse opsat."
+INC284643,Software,Teams på privat pc,"Problem: Må jeg bruge Teams og Outlook på min private computer derhjemme?
+Løsning (IT): Forklaret: kun via browser (web), ikke installerede apps, jf. politik for ikke-administrerede enheder.
+Svar til brugeren: Du må gerne bruge Outlook og Teams i browseren på din private computer (outlook.office.com og teams.microsoft.com). Du kan ikke installere programmerne eller downloade filer på en privat pc – det er af hensyn til datasikkerheden."
+INC284732,Sikkerhed,Is this phishing?,"Problem: Got an email from 'Microsoft' saying my mailbox will be deleted. Looks fake? BR Kenneth
+Svar til brugeren: Hi Kenneth Good catch – it is phishing. Delete it and don't click anything. We have removed it from all other inboxes. Kind regards Julie, IT"
+INC284862,Password & Login,ny telefon - authenticator,"Problem: Har fået ny Samsung og kan ikke få Authenticator til at virke Er det noget I kan kigge på i dag?
+Løsning (IT): Krævet genregistrering af MFA. Gammel enhed fjernet fra kontoen."
+INC285194,Teams & Møder,Hvor er optagelsen?,"Problem: vi optog et møde i går men jeg kan ikke finde optagelsen Sendt fra min iPhone
+Svar til brugeren: Optagelser gemmes i OneDrive hos den, der startede optagelsen, og der kommer et link i mødechatten. Du starter en optagelse i mødet under 'Flere' (…) > Optag og transskriber."
+INC285242,Password & Login,låst hver morgen,"Problem: Bliver ved med at blive låst ude. Tredje gang i dag. Er det noget I kan kigge på i dag?
+Løsning (IT): Konto var låst pga. gammel kode gemt på mobil (mail-app). Låst op og bedt bruger opdatere kode på telefonen."
+INC285275,Software,må jeg bruge chatgpt?,"Problem: Undskyld jeg forstyrrer igen, har vi Copilot? Hvordan får jeg det?
+Svar til brugeren: Du må gerne bruge Microsoft Copilot, som du logger ind i med din arbejdskonto – så bliver data i firmaet. Du må ikke lægge kunde- eller persondata ind i gratis AI-tjenester som den åbne ChatGPT. Læs AI-politikken på intranettet under IT > Retningslinjer."
+INC285458,Hardware,Skærm har døde pixels,"Problem: Der er en lille rød prik midt på min nye skærm som ikke går væk
+Løsning (IT): Død pixel. Skærm ombyttet under garanti."
+INC285541,Adgang & Rettigheder,Problem,"Problem: Beklager hvis det er et dumt spørgsmål. kan I give mig adgang til lagerdashboardet?
+Løsning (IT): Tilføjet til arbejdsområde-app med læseadgang efter godkendelse."
+INC285591,Software,Kan ikke åbne gammel Access database,"Problem: Vi har en gammel Access-database fra 2009 med vores reservedelskatalog. Den kan ikke åbnes på min nye pc.
+Løsning (IT): Access ikke del af standardinstallation. Access Runtime installeret. Anbefalet migrering til SharePoint-liste (ny sag oprettet)."
+INC285732,E-mail & Outlook,Mails forsvinder fra indbakken,"Problem: Mails forsvinder fra min indbakke ca. 1 minut efter de kommer. Jeg kan se dem kort og så er de væk. Det er meget mystisk. Charlotte
+Løsning (IT): Fundet indbakkeregel 'RSS' der flyttede alle mails til mappen RSS-feeds. Regel oprettet af angriber? Tjekket logins - regel oprettet af bruger selv i 2024. Slettet.
+Svar til brugeren: Du havde en regel i Outlook, som flyttede alle nye mails over i mappen 'RSS-feeds'. Vi har slettet reglen og flyttet mails tilbage til indbakken. Ingen grund til bekymring – vi har tjekket, at det ikke skyldes andre end dig selv."
+INC285769,Sikkerhed,Underlig mail fra chefen,"Problem: mail fra direktøren der beder mig købe gavekort
+Svar til brugeren: Det er svindel. Direktøren beder aldrig om gavekort via mail. Svar ikke på mailen – vi har fjernet den fra alle indbakker."
+INC285967,Software,Sprog i Teams,"Problem: Mit Teams er pludselig på tysk?
+Svar til brugeren: Klik på de tre prikker øverst > Einstellungen > Allgemein > Sprache, og vælg Dansk. Genstart Teams."
+INC286044,Software,vpn ustabil,"Problem: Opretter for Freja Madsen (vores direktør): Mister VPN-forbindelsen flere gange i timen hjemmefra
+Løsning (IT): Brugerens router blokerede UDP. Skiftet til SSL-tilstand."
+INC286080,Adgang & Rettigheder,Glemt kode,"Problem: Beklager hvis det er et dumt spørgsmål. jeg mangler login til WMS (lager)
+Løsning (IT): Sendt videre til systemejer for WMS (lager), som har oprettet brugeren."
+INC286277,Password & Login,MFA virker ikke,"Problem: Opretter for Mads Holm (vores direktør): Jeg har fået ny telefon og nu kan jeg ikke godkende login, Authenticator er tom.
+Løsning (IT): MFA-metoder nulstillet i Entra ID. Bruger har registreret Authenticator på ny telefon sammen med supporter."
+INC286325,E-mail & Outlook,Stor fil kan ikke sendes,"Problem: Den blå mail-ting åbner ikke
+Løsning (IT): Vejledning til deling via OneDrive sendt."
+INC286521,Telefoni & Mobil,Teams-møde har forkert link,"Problem: Kunder siger mødelinket i min invitation fører til et gammelt møde
+Løsning (IT): Bruger kopierede gammel invitation. Forklaret at oprette nyt møde."
+INC286542,Printer,Printer,"Problem: How do I print on the printers here? I'm new. Thanks! Anne
+Svar til brugeren: Hi Anne All printers use Follow-Me print. Print to 'FollowMe' and collect your printout at any printer by holding your access card to the reader."
+INC286730,Adgang & Rettigheder,Gammel medarbejder kan stadig se mappe,"Problem: Jeg kan se at Charlotte Petersen, som er stoppet, stadig står med adgang til vores projektmappe
+Løsning (IT): Konto deaktiveret korrekt, men stod stadig i gruppe. Fjernet fra alle grupper. Gennemgået offboarding-script, fejl rettet.
+Svar til brugeren: Tak for at sige til. Kontoen var lukket, så der var ingen adgang i praksis, men den stod stadig i gruppen. Vi har ryddet op og rettet vores fratrædelsesproces, så det ikke sker igen."
+INC286940,Sikkerhed,Login fra udlandet,"Problem: jeg har fået en mail fra microsoft om et loign fra vietnam. det er ikke mig! Sendt fra min iPhone
+Løsning (IT): MFA-træthedsangreb. Password nulstillet, number matching tjekket. Ingen adgang opnået."
+INC287087,Netværk & VPN,Kan ikke komme på hotelets wifi,"Problem: Jeg er på hotel i Odense og når jeg forbinder til wifi kommer login-siden ikke frem
+Løsning (IT): Forklaret: åbn http://neverssl.com for at få login-side frem (VPN blokerer).
+Svar til brugeren: Hotellets login-side bliver blokeret af VPN. Forbind til wifi, åbn browseren og skriv neverssl.com i adresselinjen – så kommer hotellets login-side frem. Forbind til VPN bagefter."
+INC287167,Hardware,HASTER: iPad til lager,"Problem: Vi skal bruge 2 iPads til kvalitetskontrol i produktionen Sig til hvis I mangler noget.
+Løsning (IT): Bestilt og klargjort 2 iPads med kiosk-profil."
+INC287218,Hardware,Pc genstarter om natten,"Problem: Hver morgen er alt jeg havde åbent lukket. Jeg mister ikke-gemte ting.
+Løsning (IT): Windows-opdateringer genstarter i aktive timer uden for 7-18. Forklaret.
+Svar til brugeren: Det er Windows-opdateringer, som genstarter pc'en om natten. Gem dit arbejde, før du går hjem."
+INC287283,Printer,Haster,"Problem: Der er papirstop i PR-LAGER-01 og vi kan ikke få det ud
+Svar til brugeren: Tak for din henvendelse. Printeren virker igen. Der sad papir fast inde bag den bagerste klap. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC287379,Teams & Møder,Mødet blev optaget uden at jeg vidste det,"Problem: Jeg opdagede at et møde jeg deltog i blev optaget og transskriberet. Ingen sagde det. Er det lovligt?
+Løsning (IT): Henvist til HR og DPO. Forklaret at Teams viser banner ved optagelse.
+Svar til brugeren: Teams viser et banner øverst, når et møde optages, men vi forstår godt, at det kan overses. Spørgsmålet om, hvorvidt det var i orden, har vi sendt videre til HR og vores DPO, som kontakter dig."
+INC287763,Password & Login,Navneskift,"Problem: Jeg er blevet gift og har skiftet efternavn til Østergaard. Kan I ændre min mail og mit brugernavn?
+Løsning (IT): Opdateret navn, UPN og primær SMTP. Gammel adresse beholdt som alias.
+Svar til brugeren: Kære Camilla Dit navn og din mailadresse er opdateret. Din gamle adresse virker stadig, så du mister ikke mails. Næste gang du logger på, skal du bruge din nye mailadresse. Tillykke!"
+INC287915,Password & Login,MFA new phone,"Problem: I got a new phone and the Authenticator app is empty. I can't log in. Kind regards Mette Lund
+Svar til brugeren: Hi Mette We have reset your MFA. Next time you log in, you will be guided through setting up Microsoft Authenticator on your new phone."
+INC287966,Adgang & Rettigheder,Access to shared drive,"Problem: I need access to S:\HR\Personalesager, my manager Oliver Lund has approved.
+Svar til brugeren: Hi Anne You now have access to S:\HR\Personalesager. Log off and on again for the change to take effect. Kind regards Julie, IT"
+INC288138,Software,Ingen signatur på telefonen,"Problem: når jeg sender mail fra telefonen er der ingen signatur
+Svar til brugeren: Tak for din henvendelse. Signaturen tilføjes automatisk på serveren, når mailen sendes – også fra mobilen. Du ser den bare ikke selv, mens du skriver. Modtageren får den med. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC288380,Software,Hvordan gendanner jeg en slettet fil?,"Problem: Hej, jeg skriver for Bjarne Dam, som er på farten. Hvor finder man papirkurven i SharePoint?
+Løsning (IT): Gendannet mappe fra SharePoint-papirkurv.
+Svar til brugeren: Vi har gendannet mappen. Til næste gang: Du kan selv gendanne slettede filer fra SharePoint i 93 dage. Gå til kanalen i Teams > Filer > Åbn i SharePoint > Papirkurv (i venstre menu). Markér filen og tryk 'Gendan'."
+INC288445,Password & Login,Hvad er det for et tal?,"Problem: Appen viser et tal-felt, men der står ikke noget tal på min pc
+Løsning (IT): Authenticator opdateret på telefon."
+INC288448,Password & Login,Authenticator spørger om tal,"Problem: Hej IT hvad er det for et nummer jeg skal taste i appen?
+Løsning (IT): Forklaret number matching jf. projekt PRJ-MFA-NUMMER.
+Svar til brugeren: Vi har slået 'number matching' til for at gøre login mere sikkert. Når du logger på, står der et tal på din computerskærm. Skriv det tal ind i Authenticator på din telefon og godkend. Kan du ikke se noget felt i appen, så opdatér Authenticator i App Store/Google Play."
+INC288455,Password & Login,Nyt MFA,"Problem: Hvad er det for et nummer jeg skal taste i appen?
+Løsning (IT): Forklaret number matching jf. projekt PRJ-MFA-NUMMER."
+INC288458,Password & Login,Authenticator spørger om tal,"Problem: Hej IT-support authenticator beder mig nu om at skrive et tal. Hvor finder jeg det?
+Løsning (IT): Authenticator opdateret på telefon."
+INC288462,Password & Login,Nyt MFA,"Problem: efter skiftet til det nye loin kan jeg ikke godkende på telefonen
+Løsning (IT): Authenticator opdateret på telefon.
+Svar til brugeren: Vi har slået 'number matching' til for at gøre login mere sikkert. Når du logger på, står der et tal på din computerskærm. Skriv det tal ind i Authenticator på din telefon og godkend. Kan du ikke se noget felt i appen, så opdatér Authenticator i App Store/Google Play."
+INC288464,Adgang & Rettigheder,ny login-metode,"Problem: appen viser et tal-felt, men der står ikke noget tal på min pc
+Løsning (IT): Forklaret number matching jf. projekt PRJ-MFA-NUMMER.
+Svar til brugeren: Vi har slået 'number matching' til for at gøre login mere sikkert. Når du logger på, står der et tal på din computerskærm. Skriv det tal ind i Authenticator på din telefon og godkend. Kan du ikke se noget felt i appen, så opdatér Authenticator i App Store/Google Play."
+INC288465,Password & Login,MFA ændring,"Problem: Efter skiftet til det nye login kan jeg ikke godkende på telefonen
+Løsning (IT): Forklaret number matching jf. projekt PRJ-MFA-NUMMER.
+Svar til brugeren: Vi har slået 'number matching' til for at gøre login mere sikkert. Når du logger på, står der et tal på din computerskærm. Skriv det tal ind i Authenticator på din telefon og godkend. Kan du ikke se noget felt i appen, så opdatér Authenticator i App Store/Google Play."
+INC288469,Password & Login,Ny login-metode,"Problem: Appen viser et tal-felt, men der står ikke noget tal på min pc
+Løsning (IT): Forklaret number matching jf. projekt PRJ-MFA-NUMMER."
+INC288477,Password & Login,Authenticator spørger om tal,"Problem: Hvad er det for et nummer jeg skal taste i appen?
+Løsning (IT): Authenticator opdateret på telefon.
+Svar til brugeren: Kære Freja Vi har slået 'number matching' til for at gøre login mere sikkert. Når du logger på, står der et tal på din computerskærm. Skriv det tal ind i Authenticator på din telefon og godkend. Kan du ikke se noget felt i appen, så opdatér Authenticator i App Store/Google Play."
+INC288511,Teams & Møder,Status i Teams,"Problem: min stauts i teams står altid som 'væk' selvom jeg sidder ved pc'en Sendt fra min iPhone
+Løsning (IT): Bruger meldte tilbage at det virker efter genstart
+Svar til brugeren: Kan du prøve at genstarte og skrive hvis det fortsætter?"
+INC288537,Adgang & Rettigheder,Kan ikke komme ind ad døren,"Problem: Kortet virker ikke til 3. sal mere
+Svar til brugeren: Dit kort var udløbet i systemet. Det er forlænget nu og virker igen."
+INC288569,Hardware,Hvem skal jeg kontakte?,"Problem: ved ikke om det er jer, men vores fælles kalender i kantinen er forkert
+Svar til brugeren: Det er ikke IT, men Løn, der kan hjælpe med det. Du kan skrive til loen@firma.dk."
+INC288850,Password & Login,Kan ikke logge på med ansigtsgenkendelse,"Problem: Windows Hello genkender ikke mit ansigt efter jeg har fået briller
+Løsning (IT): Windows Hello ansigt genregistreret ('Forbedre genkendelse').
+Svar til brugeren: Gå til Indstillinger > Konti > Logonindstillinger > Ansigtsgenkendelse > Forbedre genkendelse, og scan dit ansigt med brillerne på."
+INC288947,Andet,Kaffemaskine,"Problem: Sender lige igen: Hej support, Kaffemaskinen på 2. sal siger 'Fejl 12' og der kommer ikke noget kaffe Haster lidt, har kundemøde kl. 10.
+Løsning (IT): Dublet - se INC288946"
+INC289065,Hardware,Pc'en vil ikke vågne,"Problem: Når jeg lukker låget og åbner igen er skærmen sort, og jeg skal holde tænd-knappen inde
+Løsning (IT): BIOS opdateret, Modern Standby-driver (Intel) opdateret."
+INC289284,Fagsystemer,Data mangler i Visma Løn,"Problem: Ordrer fra webshoppen er ikke kommet over i e-conomic siden i går
+Løsning (IT): Sendt til leverandør. Data genindlæst."
+INC289304,Fratrædelse,Orlov - hvad med kontoen?,"Problem: Hej med jer Malene Østergaard går på barsel fra 18. december. Skal der gøres noget med hendes konto?
+Løsning (IT): Konto bevares. Autosvar sat, pc tilbageleveret til opbevaring."
+INC289336,E-mail & Outlook,Tilbagekald mail,"Problem: Det er sikkert noget dumt, men jeg har sendt en mail til den forkerte Ana Kristensen. Kan den trækkes tilbage?
+Løsning (IT): Ekstern modtager - kan ikke trækkes tilbage. Henvist til DPO jf. procedure for brud på persondatasikkerhed.
+Svar til brugeren: Kære Dorthe Det lykkedes at fjerne mailen, fordi modtageren var intern. Til næste gang: I Outlook kan du gå til 'Sendt post', åbne mailen og vælge 'Tilbagekald meddelelsen' – det virker dog kun inden for firmaet."
+INC289439,E-mail & Outlook,Outlook offline,"Problem: Hej IT-support Outlook står på 'Forsøger at oprette forbindelse' hele tiden.
+Svar til brugeren: Sker det på alle filer, eller kun på én bestemt?"
+INC289491,Adgang & Rettigheder,Adgang til fællesmail,"Problem: Hej, undskyld at jeg spørger igen. jeg skal kunne læse og sende fra salg@firma.dk. Kan I give mig adgang?
+Løsning (IT): Givet fuld adgang + send som til delt postkasse. Den dukker automatisk op i Outlook efter ca. 30 min."
+INC289520,Hardware,Pc-udskiftning,"Problem: Planlagt udskiftning: Pc PC-1478 er 5 år gammel og skal udskiftes. Bruger kontaktes for aftale.
+Løsning (IT): Ny pc udleveret, data flyttet via OneDrive. Gammel pc slettet og sendt til genbrug."
+INC289555,Software,Tegnsætning forkert i CSV,"Problem: Når jeg åbner en CSV-fil fra Navision i Excel står alt i én kolonne og æøå er blevet til mærkelige tegn
+Løsning (IT): Forklaret import via Data > Fra tekst/CSV med UTF-8 og semikolon.
+Svar til brugeren: Åbn ikke filen ved at dobbeltklikke. Gå i stedet til Data > Fra tekst/CSV i Excel, vælg filen, sæt 'Filoprindelse' til 65001: Unicode (UTF-8) og 'Afgrænser' til Semikolon. Så kommer alt i de rigtige kolonner med æøå."
+INC289620,Fagsystemer,Rapport i Dynamics 365 tom,"Problem: Rapporten 'Debitorliste' i Dynamics 365 viser ingen data
+Svar til brugeren: Rapporten havde gemt et gammelt filter. Vi har nulstillet dine indstillinger, så rapporten virker igen."
+INC289709,E-mail & Outlook,Mail med forkert afsendernavn,"Problem: Når jeg sender mails står der 'Jensen Mette' i stedet for 'Mette Jensen' hos modtageren
+Løsning (IT): Visningsnavn ændret i Entra ID."
+INC289752,Sikkerhed,Haster,"Problem: Der ligger et USB-stik i kantinen som ingen kender. Skal jeg se hvad der er på?
+Svar til brugeren: Kære Hanne Godt du spurgte – sæt det aldrig i en computer. Ukendte USB-stik kan indeholde skadelig software. Aflever det i IT, så tager vi os af det."
+INC289801,Password & Login,IT,"Problem: Min konto bliver låst flere gange om dagen. Jeg har ikke tastet forkert. Jeg sidder hjemme i dag.
+Løsning (IT): Gammel kode gemt i Windows Legitimationsstyring (netværksdrev). Slettet, konto låst op."
+INC290056,E-mail & Outlook,Ingen notifikationer om nye mails,"Problem: Jeg får ikke længere en lille besked nede i hjørnet når der kommer mail
+Løsning (IT): Fokushjælp/Forstyr ikke slået til i Windows. Slået fra."
+INC290087,E-mail & Outlook,Kunde modtager ikke mails,"Problem: en kunde siger at mine mails ikke kommer frem til dem. kontakt@aalborg-agro.dk Sendt fra min iPhone
+Løsning (IT): Kundens domæne havde os på blocklist. Bedt kunden whiteliste vores domæne."
+INC290122,Software,Firmaskabelon mangler,"Problem: Programmet er forsvundet fra skrivebordet
+Svar til brugeren: Firmaets skabeloner ligger i Word under Filer > Ny > fanen 'Firma'. Kan du ikke se fanen, så genstart Word – den kommer efter din pc har hentet indstillingerne."
+INC290336,Sikkerhed,Mistænkelig mail,"Problem: Jeg klikkede på DocuSign-linket men lukkede siden da den bad om min kode
+Løsning (IT): Bruger klikkede men indtastede ikke kode. Sessioner tilbagekaldt for en sikkerheds skyld.
+Svar til brugeren: Tak fordi du sagde det! Det er en phishing-mail, som mange har fået i dag. Vi har fjernet den fra alle indbakker og blokeret afsenderen. Har du tastet din kode ind på siden, så ring til os med det samme på 7070 1234."
+INC290338,Sikkerhed,underlig docusign,"Problem: er docusign-mailen fra 'økonomi' ægt?e
+Løsning (IT): Phishing-bølge (DocuSign). Mails fjernet fra alle postkasser, domæne blokeret. Koblet til KAMPAGNE-PHISH-DOCUSIGN."
+INC290341,Sikkerhed,Mistænkelig mail,"Problem: Jeg klikkede på DocuSign-linket men lukkede siden da den bad om min kode
+Løsning (IT): Phishing-bølge (DocuSign). Mails fjernet fra alle postkasser, domæne blokeret. Koblet til KAMPAGNE-PHISH-DOCUSIGN."
+INC290343,Sikkerhed,phishing?,"Problem: Spam fra docusign igen
+Løsning (IT): Phishing-bølge (DocuSign). Mails fjernet fra alle postkasser, domæne blokeret. Koblet til KAMPAGNE-PHISH-DOCUSIGN."
+INC290347,Sikkerhed,Underlig DocuSign,"Problem: Fået mail om at underskrive 'Lønregulering 2027' via DocuSign. Ser mærkelig ud
+Svar til brugeren: Tak fordi du sagde det! Det er en phishing-mail, som mange har fået i dag. Vi har fjernet den fra alle indbakker og blokeret afsenderen. Har du tastet din kode ind på siden, så ring til os med det samme på 7070 1234."
+INC290357,Sikkerhed,?,"Problem: Det her er tredje gang jeg skriver: har fået en DocuSign-mail om en kontrakt jeg skal underskrive. Kender ikke afsenderen.
+Løsning (IT): Bruger klikkede men indtastede ikke kode. Sessioner tilbagekaldt for en sikkerheds skyld.
+Svar til brugeren: Tak fordi du sagde det! Det er en phishing-mail, som mange har fået i dag. Vi har fjernet den fra alle indbakker og blokeret afsenderen. Har du tastet din kode ind på siden, så ring til os med det samme på 7070 1234."
+INC290360,Sikkerhed,Phishing?,"Problem: Er DocuSign-mailen fra 'Økonomi' ægte?
+Løsning (IT): Phishing-bølge (DocuSign). Mails fjernet fra alle postkasser, domæne blokeret. Koblet til KAMPAGNE-PHISH-DOCUSIGN.
+Svar til brugeren: Tak for din henvendelse. Tak fordi du sagde det! Det er en phishing-mail, som mange har fået i dag. Vi har fjernet den fra alle indbakker og blokeret afsenderen. Har du tastet din kode ind på siden, så ring til os med det samme på 7070 1234. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC290361,Sikkerhed,Mistænkelig mail,"Problem: Hej IT-support jeg klikkede på DocuSign-linket men lukkede siden da den bad om min kode
+Løsning (IT): Bruger klikkede men indtastede ikke kode. Sessioner tilbagekaldt for en sikkerheds skyld."
+INC290364,Sikkerhed,Phishing?,"Problem: Hej support, jeg klikkede på DocuSign-linket men lukkede siden da den bad om min kode
+Svar til brugeren: Tak fordi du sagde det! Det er en phishing-mail, som mange har fået i dag. Vi har fjernet den fra alle indbakker og blokeret afsenderen. Har du tastet din kode ind på siden, så ring til os med det samme på 7070 1234."
+INC290752,Password & Login,Skal skifte password,"Problem: Undskyld jeg forstyrrer igen, min kode er udløbet og jeg er på hjemmearbejde, så jeg kan ikke skifte den på pc'en
+Svar til brugeren: Din adgangskode skal være mindst 14 tegn og må ikke ligne de sidste 5, du har brugt. Et godt trick er at bruge en sætning, fx 'Kaffen-er-varm-kl-8'."
+INC290833,Sikkerhed,VS: Navneskift,"Problem: Har ikke hørt noget, så jeg opretter den igen: Den vil ikke tage min kode
+Løsning (IT): Dublet - se INC290832"
+INC290890,Fratrædelse,Re: Orlov - hvad med kontoen?,"Problem: Er min sag blevet glemt? freja pedersne går på barsel fra 15. feburar. skal der gøres noget med hendes konto?
+Løsning (IT): Lukket som dublet af INC290778
+Svar til brugeren: Vi har allerede din sag INC290778 og arbejder på den. Vi lukker denne, så du ikke får to svar."
+INC290977,Hardware,Ny pc vil ikke starte op første gang,"Problem: Jeg har fået min nye pc, men den står bare og drejer med 'Gør klar til dig' i over en time
+Løsning (IT): Autopilot ESP hang på app-installation. Genstartet, gennemført."
+INC291183,Fratrædelse,Adgang til OneDrive for Birgitte Poulsen,"Problem: birgitte poulsen er stoppet, og vi skal bruge nogle filer fra hendes onedrive
+Løsning (IT): Leder givet adgang til OneDrive i 30 dage før sletning."
+INC291207,Netværk & VPN,Langsomt internet hjemme,"Problem: Jeg arbejder hjemmefra og alt i Teams hakker. Min mands computer på samme net kører fint. Jeg er på VPN hele dagen.
+Løsning (IT): Split tunnel ikke aktiveret i brugers VPN-profil (gammel profil). Teams-trafik gik via VPN. Profil opdateret.
+Svar til brugeren: Din VPN sendte al trafik – også Teams – gennem kontoret, hvilket gjorde det langsomt. Vi har opdateret din VPN-profil, så Teams nu går direkte på internettet. Det burde køre meget bedre nu."
+INC291380,Bestilling,Mobil til ny medarbejder,"Problem: Beklager hvis det er et dumt spørgsmål. kan vi få et data-SIM til iPad'en i servicebilen?
+Løsning (IT): Bestilt data-SIM hos teleudbyder."
+INC291547,Hardware,ny mus,"Problem: min mus er gået i stykker, kan jeg få en ny?
+Løsning (IT): Udleveret ny mus fra lager."
+INC291548,Fagsystemer,Navision,"Problem: Kan ikke bogføre, det tager evigheder
+Løsning (IT): Database-server overbelastet af fejlende rapportjob. Job stoppet 13.30. Koblet til MI-2026-035."
+INC291552,Fagsystemer,IT,"Problem: navision kører som sirup
+Løsning (IT): Database-server overbelastet af fejlende rapportjob. Job stoppet 13.30. Koblet til MI-2026-035."
+INC291556,Fagsystemer,Navision langsomt,"Problem: Det virker STADIG ikke. kan ikke bogføre, det tager evigheder
+Løsning (IT): Database-server overbelastet af fejlende rapportjob. Job stoppet 13.30. Koblet til MI-2026-035.
+Svar til brugeren: Kære Kasper Navision var langsomt pga. et rapportjob, der kørte løbsk. Det er stoppet, og systemet kører normalt igen. Tjek venligst, at dine ordrer fra i dag er gemt."
+INC291558,Fagsystemer,Problemer,"Problem: Navision er ekstremt langsomt i dag
+Svar til brugeren: Navision var langsomt pga. et rapportjob, der kørte løbsk. Det er stoppet, og systemet kører normalt igen. Tjek venligst, at dine ordrer fra i dag er gemt."
+INC291559,Adgang & Rettigheder,Navision,"Problem: navision er ekstremt langsomt i dag
+Løsning (IT): Database-server overbelastet af fejlende rapportjob. Job stoppet 13.30. Koblet til MI-2026-035.
+Svar til brugeren: Navision var langsomt pga. et rapportjob, der kørte løbsk. Det er stoppet, og systemet kører normalt igen. Tjek venligst, at dine ordrer fra i dag er gemt."
+INC291561,Fagsystemer,NAV virker ikke,"Problem: Hej igen navision kører som sirup
+Løsning (IT): Database-server overbelastet af fejlende rapportjob. Job stoppet 13.30. Koblet til MI-2026-035.
+Svar til brugeren: Navision var langsomt pga. et rapportjob, der kørte løbsk. Det er stoppet, og systemet kører normalt igen. Tjek venligst, at dine ordrer fra i dag er gemt."
+INC291563,Fagsystemer,NAV virker ikke,"Problem: får timeout i navisoon
+Svar til brugeren: Navision var langsomt pga. et rapportjob, der kørte løbsk. Det er stoppet, og systemet kører normalt igen. Tjek venligst, at dine ordrer fra i dag er gemt."
+INC291567,Fagsystemer,Kan ikke bogføre,"Problem: navision kører som sirup
+Løsning (IT): Database-server overbelastet af fejlende rapportjob. Job stoppet 13.30. Koblet til MI-2026-035."
+INC291571,Fagsystemer,navision,"Problem: Kan ikke bogføre, det tager evigheder
+Svar til brugeren: Tak for din henvendelse. Navision var langsomt pga. et rapportjob, der kørte løbsk. Det er stoppet, og systemet kører normalt igen. Tjek venligst, at dine ordrer fra i dag er gemt. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC291573,Fagsystemer,navision langsomt,"Problem: Får timeout i Navision
+Svar til brugeren: Navision var langsomt pga. et rapportjob, der kørte løbsk. Det er stoppet, og systemet kører normalt igen. Tjek venligst, at dine ordrer fra i dag er gemt."
+INC291576,Fagsystemer,VS: NAV virker ikke,"Problem: Får timeout i Navision
+Løsning (IT): Database-server overbelastet af fejlende rapportjob. Job stoppet 13.30. Koblet til MI-2026-035.
+Svar til brugeren: Navision var langsomt pga. et rapportjob, der kørte løbsk. Det er stoppet, og systemet kører normalt igen. Tjek venligst, at dine ordrer fra i dag er gemt."
+INC291617,Fagsystemer,Power BI tal passer ikke,"Problem: Salgsrapporten i Power BI viser 2,1 mio for november, men Navision siger 2,4 mio
+Løsning (IT): Rapportens dataset ikke opdateret siden 18/11 pga. udløbet gateway-login. Opdateret, credentials fornyet, overvågning sat op.
+Svar til brugeren: Rapporten havde ikke hentet nye data siden 18. november, fordi forbindelsen til Navision var udløbet. Den er opdateret nu, og tallene burde passe. Vi har sat en alarm op, så vi opdager det næste gang."
+INC291744,Password & Login,mfa virker ikke,"Problem: har skiftet telefon i weekenden og kan ikke logge på outlook
+Løsning (IT): Bruger meldte tilbage at det virker efter genstart
+Svar til brugeren: Kan du prøve at genstarte og skrive hvis det fortsætter?"
+INC291908,Software,Excel åbner filer i skrivebeskyttet,"Problem: Alle Excel-filer fra S-drevet åbner som 'Skrivebeskyttet'. Det har de ikke gjort før. Kollegerne kan godt redigere.
+Løsning (IT): Filen var åben hos anden bruger (låsefil ~$). Slettet forældet låsefil efter kontrol."
+INC291962,Telefoni & Mobil,mobiltelefon ødelagt,"Problem: Skærmen på min firmatelefon er revnet. Kan den repareres?
+Løsning (IT): Bestilt skærmreparation via leverandør. Lånetelefon udleveret."
+INC291963,Netværk & VPN,Wifi virker ikke,"Problem: Har ikke hørt noget, så jeg opretter den igen: Undskyld jeg forstyrrer igen, min pc kan ikke finde firmaets wifi, men mobilen kan godt.
+Løsning (IT): Dublet - se INC291850"
+INC291987,Printer,Printer,"Problem: How do I print on the printers here? I'm new.
+Svar til brugeren: Hi Flemming All printers use Follow-Me print. Print to 'FollowMe' and collect your printout at any printer by holding your access card to the reader. Kind regards Julie, IT"
+INC292182,Ny medarbejder,Sommerferieafløsere,"Problem: Det er sikkert noget dumt, men vi har 4 sommerferieafløsere på lageret i uge 27-32. De skal kun bruge scannerne og WMS.
+Løsning (IT): Oprettet 4 midlertidige WMS-brugere uden mail, udløb efter uge 32."
+INC292202,Password & Login,Logger ind som forkert bruger,"Problem: Når jeg logger på Office kommer den automatisk ind på min private Microsoft-konto
+Løsning (IT): Personlig konto fjernet fra Windows og Office-kontolisten."
+INC292359,Password & Login,Glemt kode,"Problem: Min konto er låst efter jeg tastede forkert for mange gange.
+Løsning (IT): Konto låst op i AD og password nulstillet. Bruger skal skifte ved næste login."
+INC292379,Ny medarbejder,SV: Bruger til konsulent,"Problem: vi har en konsulent fra deloitte der skal have adgang til dynamics 365 og vores team i 3 måneder
+Svar til brugeren: Tak for din henvendelse. Konsulenten er oprettet med adgang i 3 måneder. Han får en invitation på sin egen mail. Husk at give os besked, hvis samarbejdet stopper før. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC292484,Printer,Printer kræver PIN,"Problem: Jeg har glemt mit adgangskort derhjemme. Kan jeg printe alligevel?
+Svar til brugeren: Ja, tast dit medarbejdernummer og PIN (de sidste 4 cifre i dit mobilnummer) på printerens skærm."
+INC292536,Netværk & VPN,Hjemmeside til lager-tv virker ikke,"Problem: Skærmen på lageret der viser dagens ordrer viser 'Denne side kan ikke vises'
+Løsning (IT): Kiosk-pc'ens login udløbet. Ny servicekonto uden passwordudløb opsat."
+INC292567,Adgang & Rettigheder,Haster - Fjern adgang,"Problem: Hej, undskyld at jeg spørger igen. charlotte Jørgensen er flyttet fra Lager til Salg. Fjern venligst hendes adgang til S:\Fælles\Økonomi.
+Løsning (IT): Rettigheder fjernet og licens frigivet."
+INC292698,Sikkerhed,Phishing test,"Problem: Var den mail om pakkelevering en test fra jer? Gerne hurtigst muligt.
+Løsning (IT): Del af awareness-kampagne. Tildelt kort e-learning.
+Svar til brugeren: Ja, det var en af vores tests. Der sker ikke noget – det er for at vi alle bliver bedre. Du får tilsendt et kort kursus på 5 minutter. Næste gang: hold musen over linket og tjek adressen, før du klikker."
+INC292914,Hardware,Headset,"Problem: Kabel på headset er knækket. Har brug for et nyt hurtigst muligt, har møder hele dagen Haster lidt, har kundemøde kl. 10.
+Løsning (IT): Udleveret Jabra Evolve2 headset.
+Svar til brugeren: Du kan hente et nyt headset i IT på 2. sal. Vi har lagt det klar med dit navn på."
+INC292991,Telefoni & Mobil,Hovednummer,"Problem: kunderne kan ikke komme igennem på hovednummeret Sendt fra min iPhone
+Løsning (IT): Fejl i kø-regel efter ændring af åbningstider. Rettet."
+INC293028,Bestilling,Sag,"Problem: Beklager hvis det er et dumt spørgsmål. kan jeg få et tastatur med numerisk tastatur? Jeg taster mange tal.
+Svar til brugeren: Du kan hente en vertikal mus i IT. God bedring med håndleddet."
+INC293122,Fratrædelse,HASTER: Barsel (igen),"Problem: Sender lige igen: Beklager hvis det er et dumt spørgsmål. piotr Nguyen går på barsel fra 1. marts. Skal der gøres noget med hans konto?
+Svar til brugeren: Vi har allerede din sag INC293075 og arbejder på den. Vi lukker denne, så du ikke får to svar."
+INC293176,Sikkerhed,Klikkede i phishing-test,"Problem: Hej, undskyld at jeg spørger igen. var den mail om pakkelevering en test fra jer?
+Svar til brugeren: Ja, det var en af vores tests. Der sker ikke noget – det er for at vi alle bliver bedre. Du får tilsendt et kort kursus på 5 minutter. Næste gang: hold musen over linket og tjek adressen, før du klikker."
+INC293247,Hardware,Lader ikke via USB-C,"Problem: Min computer driller
+Løsning (IT): Lukket – virker efter genstart"
+INC293284,Bestilling,Ny telefon - hvilken?,"Problem: Min telefon er 4 år gammel. Kan jeg vælge mellem iPhone og Samsung?
+Svar til brugeren: Du kan vælge mellem iPhone 16 og Samsung Galaxy S25. Skriv hvilken du vil have, så bestiller vi."
+INC293571,Software,Ctrl+C virker ikke,"Problem: Kopier/indsæt virker pludselig ikke i nogen programmer. Hverken Ctrl+C eller højreklik.
+Løsning (IT): Udklipsholder-proces hang (rdpclip/Teams). Genstart af Stifinder og Teams løste det.
+Svar til brugeren: Prøv at genstarte pc'en – det løser det næsten altid."
+INC293807,E-mail & Outlook,Sendte mails ligger ikke i Sendt post,"Problem: Når jeg sender fra den delte postkasse kundeservice@ ligger mailen kun i min egen Sendt post, ikke i den delte
+Løsning (IT): Aktiveret MessageCopyForSentAsEnabled på delt postkasse."
+INC293924,Software,Opdateringer fejler,"Problem: får besked om at min pc ikke overholder politikker og skal opdateres
+Svar til brugeren: Opdateringen er gennemført nu. Husk at genstarte din pc mindst en gang om ugen – det hjælper meget."
+INC294011,E-mail & Outlook,Kunde får vores mails i spam,"Problem: Vores største kunde siger at alle vores mails havner i deres spamfilter siden mandag. Hvad kan vi gøre?
+Løsning (IT): Nyt nyhedsbrevssystem sendte som firma.dk uden SPF/DKIM. Tilføjet til SPF og DKIM opsat. Bedt kunde whiteliste midlertidigt."
+INC294191,Sikkerhed,Is this phishing?,"Problem: Got an email from 'Microsoft' saying my mailbox will be deleted. Looks fake? BR Ahmed
+Svar til brugeren: Hi Ahmed Good catch – it is phishing. Delete it and don't click anything. We have removed it from all other inboxes. Kind regards Julie, IT"
+INC294292,Fagsystemer,WMS fejl,"Problem: Ordre SO-104587 sidder fast i WMS og kan ikke plukkes
+Løsning (IT): Ordre låst af afbrudt session. Lås fjernet."
+INC294344,Adgang & Rettigheder,Access to shared drive,"Problem: I need access to S:\HR\Personalesager, my manager Camilla Hansen has approved.
+Svar til brugeren: Hi Lene You now have access to S:\HR\Personalesager. Log off and on again for the change to take effect. Best regards IT Helpdesk"
+INC294386,Password & Login,nyt efternavn,"Problem: jeg er blevet gift og har skiftet efternavn til larsen
+Løsning (IT): Opdateret navn, UPN og primær SMTP. Gammel adresse beholdt som alias.
+Svar til brugeren: Tak for din henvendelse. Dit navn og din mailadresse er opdateret. Din gamle adresse virker stadig, så du mister ikke mails. Næste gang du logger på, skal du bruge din nye mailadresse. Tillykke! Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC294463,Software,Second screen,"Problem: My second monitor is black since this morning Kind regards Flemming Holm
+Svar til brugeren: Hi Flemming Your monitor cable was faulty. We have replaced it. Best regards IT Helpdesk"
+INC294563,Teams & Møder,Teams sound,"Problem: People can't hear me in Teams meetings
+Svar til brugeren: Hi Ida Teams was using the built-in microphone instead of your headset. Click the three dots in the meeting > Device settings and choose your headset. Kind regards Julie, IT"
+INC294631,E-mail & Outlook,Hvordan laver jeg autosvar?,"Problem: hvordan sætter jeg fraværsbesked på?
+Svar til brugeren: I det nye Outlook: Klik på tandhjulet øverst til højre > Konti > Automatiske svar. Slå 'Automatiske svar' til, skriv din besked og vælg evt. start- og slutdato. Husk at udfylde både til personer i og uden for organisationen."
+INC294825,Bestilling,bestilling af headsets,"Problem: Hej IT-support Vi skal bruge 3 nye headsets til nye folk i Indkøb
+Svar til brugeren: Tak for din henvendelse. Headsets er bestilt og kommer i løbet af 2-3 dage. Vi giver besked. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC294897,E-mail & Outlook,Delt kalender viser ikke,"Problem: jeg kan ikke se ole yilmaz's kalender mere der står bare 'kan ikke opdateres'
+Løsning (IT): Fjernet og tilføjet delt kalender igen.
+Svar til brugeren: Vi har fjernet kalenderen og tilføjet den igen. Den burde opdatere nu."
+INC294949,Hardware,XOPSLAG,"Problem: Min LOPSLAG giver #I/T selvom varenummeret står der
+Svar til brugeren: #I/T betyder, at Excel ikke kan finde værdien. Ofte er varenumrene gemt som tekst i det ene ark og som tal i det andet (der er en lille grøn trekant i hjørnet). Markér kolonnen > klik på det gule udråbstegn > 'Konvertér til tal'. Brug gerne XOPSLAG i stedet for LOPSLAG: =XOPSLAG(A2;Ark2!A:A;Ark2!B:B;""Ikke fundet"")."
+INC295076,Fratrædelse,Medarbejder stopper,"Problem: Emma Mortensen stopper den 4. januar. Mailen skal videresendes til mig i 3 måneder.
+Svar til brugeren: Tak for din henvendelse. Kontoen lukkes på sidste arbejdsdag kl. 16. Du får adgang til postkassen, og mails bliver videresendt til dig i 3 måneder. Husk at udstyret skal afleveres i IT. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC295205,Telefoni & Mobil,Kan ikke ringe til udlandet,"Problem: Jeg kan ikke ringe til en kunde i Norge fra min Teams-telefon. Der kommer en besked om at opkaldet ikke er tilladt.
+Løsning (IT): Brugeren havde nationalt opkaldsabonnement. Opgraderet til international efter OK fra leder."
+INC295399,Fagsystemer,Lønseddel kan ikke åbnes,"Problem: Min lønseddel i e-Boks kan ikke åbnes, der står 'Dokumentet er beskadiget'
+Løsning (IT): Ikke IT - henvist til Løn/Visma."
+INC295427,E-mail & Outlook,?,"Problem: Jeg får besked om at min postkasse er fuld og jeg kan ikke sende.
+Svar til brugeren: Vi har slået onlinearkiv til på din postkasse, så mails ældre end 2 år automatisk flyttes til arkivet. Du kan stadig finde dem i Outlook under 'Onlinearkiv'."
+INC295569,E-mail & Outlook,Kan ikke se billeder fra kunde,"Problem: En kunde sender billeder af skader, men jeg kan kun se dem som .heic filer som ikke kan åbnes
+Løsning (IT): HEIF-billedudvidelse installeret fra Company Portal."
+INC295647,Software,Lås øverste række i Excel,"Problem: Hvordan får jeg overskrifterne til at blive stående når jeg scroller ned i Excel?
+Svar til brugeren: Gå til fanen Vis > Frys ruder > Frys øverste række. Så bliver overskrifterne stående, når du scroller."
+INC295685,Fagsystemer,Fejl ved lønkørsel,"Problem: Visma Løn giver fejl 'Medarbejder 1043 mangler skattekort' og vi skal køre løn i morgen
+Løsning (IT): Ikke teknisk fejl. Skattekort ikke hentet pga. forkert CPR i stamdata (tastefejl). Løn rettede selv efter vejledning."
+INC295718,Netværk & VPN,Fejl,"Problem: påmindelse: ssl-certifikat for webmail.firma.dk udløber om 14 dage
+Løsning (IT): Certifikat fornyet og installeret."
+INC295773,Hardware,Pc'en er blevet meget tung,"Problem: Kan jeg få en lettere bærbar? Jeg pendler med tog hver dag og den nuværende vejer en del
+Løsning (IT): Afvist - ikke grundlag for udskiftning før livscyklus. Tilbudt lettere oplader."
+INC295794,Password & Login,Outlook spørger efter kode hele tiden,"Problem: Outlook bliver ved med at spørge efter mit password. Jeg taster det, og 5 min efter spørger den igen.
+Løsning (IT): Fjernet gammel konto fra Windows-kontoindstillinger. Login stabilt."
+INC295830,Software,(intet emne),"Problem: knappne 'teams-møde' er væk i min outlook-kalender Sendt fra min iPhone
+Svar til brugeren: Tilføjelsesprogrammet til Teams var blevet slået fra i Outlook. Vi har slået det til igen – genstart Outlook, så er knappen der."
+INC295928,Sikkerhed,Microsoft siger jeg skal ringe,"Problem: Pop-up med alarm-lyd der siger jeg skal ringe til support Det er anden gang denne uge.
+Svar til brugeren: Det er svindel – Microsoft ringer aldrig og beder dig aldrig ringe. Bare luk browseren (Ctrl+Shift+Esc > afslut Edge). Din pc er ikke inficeret. Godt du ikke ringede!"
+INC296134,Netværk & VPN,SSL-certifikat,"Problem: Certifikat på VPN-gateway udløber om 30 dage Kan I ringe mig op på 52 40 47 72?
+Løsning (IT): Certifikat fornyet og installeret."
+INC296375,Netværk & VPN,Gæst kan ikke komme med i Teams-møde (igen),"Problem: Er min sag blevet glemt? Ekstern deltager får fejl når han klikker på mødelinket Jeg har prøvet: - genstarte pc'en - logge af og på - tjekke kabler Intet hjælper.
+Løsning (IT): Dublet - se INC296282"
+INC296429,Hardware,Batteri hævet,"Problem: Bunden af min bærbare buler ud og touchpad'en er svær at trykke på
+Løsning (IT): Opsvulmet batteri - brandfare. Pc taget ud af drift med det samme, batteri bortskaffet som farligt affald. Ny pc udleveret.
+Svar til brugeren: Dit batteri var svulmet op, hvilket kan være farligt. Det var godt, du sagde til. Vi har taget pc'en ud af drift, og du har fået en ny med dine filer på."
+INC296463,Adgang & Rettigheder,Access to shared drive,"Problem: I need access to S:\Fælles\Salg\Tilbud, my manager Maria Kowalski has approved.
+Svar til brugeren: Hi Malene You now have access to S:\Fælles\Salg\Tilbud. Log off and on again for the change to take effect. Best regards IT Helpdesk"
+INC296568,Adgang & Rettigheder,Adgang til e-conomic,"Problem: Det er sikkert noget dumt, men skal have e-conomic - min leder er Signe Petersen
+Løsning (IT): Oprettet bruger i e-conomic med rolle svarende til HR. Licens tildelt."
+INC296595,Adgang & Rettigheder,Kan ikke redigere i Excel-fil i Teams,"Problem: Jeg kan åbne vores budgetfil i Teams men den er skrivebeskyttet for mig, selvom jeg er medlem af teamet
+Løsning (IT): Filen havde unik tilladelse (brudt arv). Bruger tilføjet som redigerer på filen."
+INC296621,E-mail & Outlook,Skal jeg opdatere Chrome?,"Problem: Chrome siger der er en vigtig opdatering. Må jeg selv trykke på den?
+Svar til brugeren: Ja, tryk endelig på den – opdateringer lukker sikkerhedshuller."
+INC296665,Software,Viruskontrol blokerer program,"Problem: Defender blokerer vores gamle måleprogram fra Kvalitet (CalibrationPro.exe)
+Løsning (IT): Programmet verificeret med leverandør, undtagelse tilføjet for signeret version."
+INC296686,Software,Mus virker ikke,"Problem: musen hakker og scrollhjulet virker ikke
+Løsning (IT): Udleveret ny mus fra lager."
+INC296736,Sikkerhed,Ændring af brugernavn,"Problem: Hej support, Jeg er blevet gift og har skiftet efternavn til Madsen. Kan I ændre min mail og mit brugernavn?
+Løsning (IT): Opdateret navn, UPN og primær SMTP. Gammel adresse beholdt som alias."
+INC296757,Password & Login,Konto låser hele tiden,"Problem: Min konto bliver låst flere gange om dagen. Jeg har ikke tastet forkert. Er det noget I kan kigge på i dag?
+Svar til brugeren: Tak for din henvendelse. Din konto blev låst, fordi din telefon blev ved med at prøve med den gamle kode. Den er låst op nu – husk at opdatere koden i mail-appen på din telefon, ellers sker det igen. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC296857,Teams & Møder,Står altid som 'Væk',"Problem: Min status i Teams står altid som 'Væk' selvom jeg sidder ved pc'en Jeg sidder hjemme i dag.
+Løsning (IT): Nulstillet status, logget ud/ind af Teams. Fjernet gammel mobil-session."
+INC297158,Netværk & VPN,Langsomt netværk,"Problem: internettet er meget langsomt på hele 3
+Løsning (IT): Defekt switch på 3. sal udskiftet."
+INC297377,Software,Fil væk fra Teams,"Problem: Hej, undskyld at jeg spørger igen. jeg har ved en fejl slettet en mappe i vores Teams-kanal. Kan den gendannes?
+Løsning (IT): Gendannet mappe fra SharePoint-papirkurv.
+Svar til brugeren: Vi har gendannet mappen. Til næste gang: Du kan selv gendanne slettede filer fra SharePoint i 93 dage. Gå til kanalen i Teams > Filer > Åbn i SharePoint > Papirkurv (i venstre menu). Markér filen og tryk 'Gendan'."
+INC297422,E-mail & Outlook,Kunde modtager ikke mails,"Problem: en kunde siger at mine mails ikke kommer frem til dem
+Svar til brugeren: Er du på kontoret eller hjemme? Så ringer jeg dig op."
+INC297542,Teams & Møder,Nyt Teams-team til projekt,"Problem: Kan I oprette et Team til projekt Ny hjemmeside? Medlemmer: mig, Flemming Kjær og William Madsen. Sig til hvis I mangler noget.
+Svar til brugeren: Teamet 'Ny hjemmeside' er oprettet, og du er sat som ejer. Du kan selv tilføje flere medlemmer under Administrer team."
+INC297585,Hardware,Skærme i forkert rækkefølge,"Problem: mine skærme står forkert Sendt fra min iPhone
+Svar til brugeren: Højreklik på skrivebordet > Skærmindstillinger. Træk de to firkanter (1 og 2), så de står ligesom dine skærme på bordet, og tryk Anvend."
+INC297660,E-mail & Outlook,Re: fraværsmeddelelse på kollegas mail,"Problem: Beklager hvis det er et dumt spørgsmål. jonas Madsen er sygemeldt længe. Kan I sætte autosvar på hans mail? Jeg er hans leder.
+Løsning (IT): Dublet - se INC297633"
+INC297808,Fagsystemer,eksport fra visma løn,"Problem: Eksport-knappen i Visma Løn giver fejl Det sker kun når jeg sidder i docken, ikke når jeg arbejder hjemme. Har vedhæftet screenshot.
+Løsning (IT): Kendt fejl hos leverandør. Workaround: eksportér som CSV."
+INC297980,Software,OneNote synkroniserer ikke,"Problem: Min OneNote-notesbog siger 'Synkroniseringsfejl' med en gul trekant
+Løsning (IT): Notesbog flyttet til ny SharePoint-sti ved teamomdøbning. Lukket og genåbnet fra ny placering."
+INC298263,Printer,Spørgsmål,"Problem: kan jeg få min printer derhjemme til at virke med arbejdscomputeren?
+Løsning (IT): Forklaret: private printere supporteres ikke, men kan tilføjes af bruger."
+INC298291,Telefoni & Mobil,Telefonen ringer ikke,"Problem: Min firmamobil ringer ikke når folk ringer, de kommer direkte på telefonsvarer. Jeg kan godt ringe ud.
+Løsning (IT): Fokus/Forstyr ikke slået til med tidsplan. Slået fra.
+Svar til brugeren: Din telefon stod på 'Forstyr ikke', som slog til automatisk hver dag. Vi har slået det fra. Du finder det under Indstillinger > Fokus."
+INC298361,E-mail & Outlook,Spørgsmål,"Problem: Hej igen Der står stadig min gamle titel i min signatur. Jeg er nu teamleder.
+Løsning (IT): Titel opdateret i AD. Signatur (Exclaimer) opdateres automatisk."
+INC298492,Password & Login,Re: Mistet telefon - kan ikke logge på,"Problem: Hejsa Har mistet min telefon i weekenden. Kan ikke logge på noget der kræver MFA. Hvad gør jeg?
+Løsning (IT): Dublet - se INC298491
+Svar til brugeren: Vi har allerede din sag INC298491 og arbejder på den. Vi lukker denne, så du ikke får to svar."
+INC298888,Bestilling,Vertikal mus,"Problem: Hej med jer Kan jeg få et tastatur med numerisk tastatur? Jeg taster mange tal.
+Svar til brugeren: Du kan hente en vertikal mus i IT. God bedring med håndleddet."
+INC299147,E-mail & Outlook,Kalenderinvitationer kommer i forkert tid,"Problem: Når kunder i England sender mødeindkaldelser står de en time forkert i min kalender
+Løsning (IT): Brugers Outlook-tidszone stod på UTC. Ændret til København.
+Svar til brugeren: Din Outlook stod på en forkert tidszone. Den er sat til København nu, så møder fra udlandet bliver vist korrekt."
+INC299292,Printer,Hjemmeprinter (igen),"Problem: Er min sag blevet glemt? Kan jeg få min printer derhjemme til at virke med arbejdscomputeren?
+Løsning (IT): Lukket som dublet af INC299291
+Svar til brugeren: Vi har allerede din sag INC299291 og arbejder på den. Vi lukker denne, så du ikke får to svar."
+INC299315,Netværk & VPN,Kode til gæste wifi,"Problem: Internettet er gået i stykker
+Løsning (IT): Gæstenettets kode var skiftet. Ny kode hængt op i receptionen."
+INC299353,Fagsystemer,OneDrive synkroniserer ikke,"Problem: onderive sger 'synkronisering sat på pause' og jeg kan ikke starte den Sendt fra Outlook til Android
+Løsning (IT): Filsti over 400 tegn. Mappestruktur forkortet. Synk OK."
+INC299388,Printer,Printer,"Problem: Ingen af printerne virker
+Løsning (IT): Printserver PRT01 hang efter Windows-opdatering. Genstartet 10.45. Koblet til MI-2026-034."
+INC299390,Printer,FollowMe virker ikke,"Problem: Hejsa mine print kommer ikke ud ved FollowMe
+Løsning (IT): Printserver PRT01 hang efter Windows-opdatering. Genstartet 10.45. Koblet til MI-2026-034."
+INC299391,Printer,Kan ikke printe,"Problem: Ingen af printerne virker
+Løsning (IT): Printserver PRT01 hang efter Windows-opdatering. Genstartet 10.45. Koblet til MI-2026-034.
+Svar til brugeren: Tak for din henvendelse. Vores printserver hang efter en opdatering i nat. Den er genstartet, og print virker igen. Udskrifter sendt i formiddag skal desværre sendes igen. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC299395,Printer,Printer,"Problem: Print forsvinder bare
+Løsning (IT): Printserver PRT01 hang efter Windows-opdatering. Genstartet 10.45. Koblet til MI-2026-034."
+INC299405,Printer,IT,"Problem: Hej mine print kommer ikke ud ved FollowMe
+Svar til brugeren: Vores printserver hang efter en opdatering i nat. Den er genstartet, og print virker igen. Udskrifter sendt i formiddag skal desværre sendes igen."
+INC299664,E-mail & Outlook,HASTER: Ingen signatur på telefonen,"Problem: har ikke nogen signatur på mobilen
+Svar til brugeren: Signaturen tilføjes automatisk på serveren, når mailen sendes – også fra mobilen. Du ser den bare ikke selv, mens du skriver. Modtageren får den med."
+INC299773,Adgang & Rettigheder,Adgang til WMS (lager) (igen),"Problem: Er min sag blevet glemt? Skal have WMS (lager) - min leder er Ida Thomsen
+Løsning (IT): Dublet - se INC299609"
+INC299934,Telefoni & Mobil,Problem,"Problem: Jeg skal have arbejdsmail på min nye iPhone. Hvordan gør jeg?
+Svar til brugeren: Installer Outlook-appen fra App Store og log ind med din arbejdsmail. Du bliver bedt om at installere 'Company Portal' – følg trinene på skærmen. Det tager ca. 10 minutter."
+INC299938,Netværk & VPN,VPN,"Problem: Hej IT-support globalProtect forbinder ikke
+Svar til brugeren: Tak for din henvendelse. Vores VPN var nede i morges pga. et udløbet certifikat. Det er rettet, og du kan forbinde igen. Virker det stadig ikke, så genstart din pc. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC299950,Netværk & VPN,VPN fejl igen,"Problem: Hej kan ikke komme på VPN i morges
+Løsning (IT): Udløbet certifikat på VPN-gateway. Fornyet kl. 09.10. Koblet til MI-2026-033."
+INC299959,Netværk & VPN,Hjemmearbejde virker ikke,"Problem: kan ikke komme på vpn i morges
+Løsning (IT): Udløbet certifikat på VPN-gateway. Fornyet kl. 09.10. Koblet til MI-2026-033."
+INC299963,Netværk & VPN,Problem,"Problem: Kan ikke komme på VPN i morges
+Løsning (IT): Udløbet certifikat på VPN-gateway. Fornyet kl. 09.10. Koblet til MI-2026-033.
+Svar til brugeren: Tak for din henvendelse. Vores VPN var nede i morges pga. et udløbet certifikat. Det er rettet, og du kan forbinde igen. Virker det stadig ikke, så genstart din pc. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC299965,Netværk & VPN,Kan ikke komme på VPN,"Problem: Jeg sidder hjemme og kan ikke komme på noget
+Løsning (IT): Udløbet certifikat på VPN-gateway. Fornyet kl. 09.10. Koblet til MI-2026-033.
+Svar til brugeren: Vores VPN var nede i morges pga. et udløbet certifikat. Det er rettet, og du kan forbinde igen. Virker det stadig ikke, så genstart din pc."
+INC299966,Software,Kan ikke komme på VPN,"Problem: Kan ikke komme på VPN i morges
+Løsning (IT): Udløbet certifikat på VPN-gateway. Fornyet kl. 09.10. Koblet til MI-2026-033."
+INC299971,Netværk & VPN,VPN,"Problem: GlobalProtect forbinder ikke
+Svar til brugeren: Vores VPN var nede i morges pga. et udløbet certifikat. Det er rettet, og du kan forbinde igen. Virker det stadig ikke, så genstart din pc."
+INC299978,Netværk & VPN,Kan ikke komme på VPN,"Problem: Det virker STADIG ikke. kan ikke komme på S-drevet hjemmefra, VPN vil ikke
+Svar til brugeren: Vores VPN var nede i morges pga. et udløbet certifikat. Det er rettet, og du kan forbinde igen. Virker det stadig ikke, så genstart din pc."
+INC300086,Hardware,Touchpad virker ikke,"Problem: touchpad'en på min bærbare reagerer ikke mere
+Svar til brugeren: Touchpad'en var slået fra. Du kan slå den til og fra med Fn + F7 (tasten med touchpad-ikonet)."
+INC300119,Netværk & VPN,Gæstenet til stort arrangement,"Problem: Vi har kundedag 14. marts med 120 gæster i kantinen. Kan wifi klare det?
+Løsning (IT): Ekstra AP opsat midlertidigt i kantinen. Separat SSID 'Kundedag' med tidsbegrænset kode.
+Svar til brugeren: Vi sætter et ekstra access point op i kantinen dagen før og laver et særskilt gæstenet 'Kundedag'. Koden sender vi til dig dagen før, så I kan skrive den på bordkortene."
+INC300153,Andet,Det er koldt på kontoret,"Problem: Det er sikkert noget dumt, men det er alt for koldt i vores afdeling, kan I skrue op?
+Svar til brugeren: Det hører under Facility. Vi har sendt din besked videre til dem."
+INC300216,Hardware,Second screen,"Problem: My second monitor is black since this morning
+Svar til brugeren: Hi Birgitte Your monitor cable was faulty. We have replaced it. Best regards IT Helpdesk"
+INC300245,Fagsystemer,Kan ikke logge på WMS på ny scanner,"Problem: Den nye scanner siger 'Licens overskredet' når jeg logger ind i WMS
+Løsning (IT): WMS-licenser bundet til gamle enheder. 6 udfasede scannere frigjort."
+INC300317,E-mail & Outlook,Mail til hele firmaet,"Problem: Hvordan sender jeg en mail til alle ansatte? Vi skal invitere til julefrokost.
+Løsning (IT): Givet midlertidig sendetilladelse til alle@firma.dk.
+Svar til brugeren: Kun udvalgte kan sende til alle@firma.dk. Vi har givet dig tilladelse til og med fredag. Husk at bruge Bcc, hvis du vedhæfter en tilmeldingsliste."
+INC300455,Software,kan ikke redigere i word,"Problem: Der står 'Produktet er ikke aktiveret' øverst i Word og jeg kan ikke redigere
+Løsning (IT): Licens manglede efter afdelingsskift. Tildelt M365 E3. Logget ud og ind af Office."
+INC300498,Password & Login,Nyt efternavn,"Problem: jeg er blevet gift og har skiftet eftermavn til sørensen. kan i ædre min mail og mit brugernavn? Sendt fra min iPhone
+Løsning (IT): Dublet af INC300424"
+INC300527,E-mail & Outlook,Fraværsbesked,"Problem: Kan ikke finde hvor man laver autosvar i det nye Outlook
+Svar til brugeren: Kære Flemming I det nye Outlook: Klik på tandhjulet øverst til højre > Konti > Automatiske svar. Slå 'Automatiske svar' til, skriv din besked og vælg evt. start- og slutdato. Husk at udfylde både til personer i og uden for organisationen."
+INC300785,Teams & Møder,Baggrund i Teams,"Problem: Kan vi få firmaets baggrundsbillede i Teams? Marketing har lavet et.
+Løsning (IT): Baggrund uploadet centralt via Teams Premium. Tilgængelig for alle.
+Svar til brugeren: Firmaets baggrunde er nu tilgængelige for alle i Teams under Effekter > Baggrunde > 'Fra din organisation'."
+INC300811,Andet,Julefrokost playliste,"Problem: Har IT en højttaler vi kan låne til julefrokosten?
+Løsning (IT): Lånt Bluetooth-højttaler fra mødelokale-udstyr.
+Svar til brugeren: Ja, I kan låne den fra Bestyrelseslokalet. Husk at aflevere den igen :)"
+INC300889,Adgang & Rettigheder,e-conomic langsomt,"Problem: e-conomic er meget langsomt i dag. Det tager 1 min at åbne en ordre. Fejlkode: 0x8A8359CF Skete første gang i går ca. kl. 14. Pc: PC-1160.
+Løsning (IT): Database-indekser genopbygget. Performance normal."
+INC301068,Fagsystemer,Kan ikke se kunder i Salesforce efter afdelingsskift,"Problem: Jeg er skiftet fra salg Øst til salg Vest og kan stadig kun se mine gamle kunder
+Løsning (IT): Rolle i Salesforce-hierarki ændret til Salg Vest. Delingsregler genberegnet."
+INC301098,Bestilling,Bestilling af headsets,"Problem: Det er sikkert noget dumt, men vi skal bruge 3 nye headsets til nye folk i Marketing
+Løsning (IT): Bestilt hos leverandør, levering 2-3 dage."
+INC301130,Netværk & VPN,Kan ikke se S-drev hjemme (igen),"Problem: Har ikke hørt noget, så jeg opretter den igen: Hej IT Kan ikke se S-drevet hjemmefra. Internet virker fint.
+Løsning (IT): Lukket som dublet af INC301037"
+INC301319,Software,Billeder i mail vises ikke,"Problem: Når jeg modtager nyhedsbreve er der kun små kasser med røde kryds hvor billederne skal være
+Løsning (IT): Forklaret: eksterne billeder downloades ikke automatisk af sikkerhedshensyn."
+INC301400,Software,Word går ned med tracked changes,"Problem: Word lukker ned hver gang jeg prøver at acceptere ændringer i en kontrakt på 80 sider
+Løsning (IT): Dokument med 2.400 korrupte kommentarer. Gemt som .rtf og tilbage til .docx. Fungerer.
+Svar til brugeren: Dokumentet var beskadiget et sted i kommentarerne. Vi har reddet det ved at konvertere det frem og tilbage – du finder den rettede udgave i samme mappe med '_rettet' i navnet."
+INC301452,Software,IT,"Problem: Beklager hvis det er et dumt spørgsmål. vores budgetfil kan ikke åbnes længere. Siger filen er beskadiget
+Svar til brugeren: Sker det på alle filer, eller kun på én bestemt?"
+INC301524,Printer,Hjemmeprinter,"Problem: Kan jeg få min printer derhjemme til at virke med arbejdscomputeren?
+Løsning (IT): Forklaret: private printere supporteres ikke, men kan tilføjes af bruger."
+INC301599,Andet,Lys i mødelokale,"Problem: Godmorgen Aircondition i Solsikken larmer Kan I ringe mig op på 84 24 29 81?
+Løsning (IT): Ikke IT. Videresendt til Facility."
+INC301652,Teams & Møder,Webinar for 300 kunder,"Problem: Vi skal holde et webinar for ca. 300 kunder. Kan Teams det? Vi vil gerne have tilmelding.
+Løsning (IT): Teams Webinar oprettet med tilmeldingsside. Teams Premium-licens til arrangør i 1 md.
+Svar til brugeren: Ja, Teams kan bruges til webinarer med tilmelding for op til 1.000 deltagere. Vi har sat det op for dig, og du har fået en licens i en måned. Vi tager gerne en testkørsel med dig ugen før – sig til, hvornår det passer."
+INC301802,Password & Login,Låst hver morgen,"Problem: Hej, jeg skriver for Signe Thomsen, som er på farten. Min konto bliver låst flere gange om dagen. Jeg har ikke tastet forkert.
+Løsning (IT): Gammel kode gemt i Windows Legitimationsstyring (netværksdrev). Slettet, konto låst op."
+INC302031,Bestilling,Licens til Adobe Creative Cloud,"Problem: kan vi købe en licens til adobe creative cloud?
+Løsning (IT): Licens indkøbt og tildelt efter ledergodkendelse."
+INC302113,Adgang & Rettigheder,Bruger til revisor,"Problem: Vores revisor skal have læseadgang til e-conomic i 3 uger fra mandag
+Løsning (IT): Oprettet revisor-bruger (læs) i e-conomic med udløb."
+INC302167,Fagsystemer,Planday sender ikke SMS,"Problem: Medarbejderne får ikke SMS når der er ledige vagter
+Løsning (IT): SMS-kredit i Planday opbrugt. Optanket efter OK fra driftschef.
+Svar til brugeren: Planday-kontoen var løbet tør for SMS-kredit. Den er fyldt op igen, så SMS'erne kommer nu."
+INC302311,Hardware,Haster,"Problem: Hej support, Min MacBook kan ikke se printerne Haster lidt, har kundemøde kl. 10.
+Løsning (IT): Installeret via Company Portal for macOS.
+Svar til brugeren: Din Mac er nu sat op med printere og wifi. Programmer som Teams og Office finder du i 'Company Portal' på din Mac."
+INC302358,Adgang & Rettigheder,Kan ikke komme ind ad døren,"Problem: mit adgangskort virker ikke ved hoveddøren i morges
+Løsning (IT): Sendt videre til Facility, som håndterer adgangskontrol."
+INC302391,Printer,Printer printer på engelsk,"Problem: Kvitteringssiden fra printeren er pludselig på engelsk og datoformatet er amerikansk. Betyder det noget?
+Løsning (IT): Firmware-opdatering nulstillede sprog. Ændret til dansk. Ingen betydning for print.
+Svar til brugeren: En opdatering af printeren havde sat sproget tilbage til engelsk. Det er rettet nu. Det har ingen betydning for dine print."
+INC302452,Fagsystemer,Zendesk sender dobbelt svar,"Problem: Kunder får vores svar fra Zendesk to gange
+Løsning (IT): To triggers der begge sendte notifikation. Deaktiveret duplikat-trigger."
+INC302540,Adgang & Rettigheder,mangler rolle i dynamics 365,"Problem: i dynamics 365 er menuen 'rapporter' grå for mig, men mine kolleger kan godt bruge den
+Løsning (IT): Tildelt manglende rolle i Dynamics 365 efter godkendelse fra Piotr Larsen."
+INC302581,Password & Login,Konto låser hele tiden,"Problem: Bliver ved med at blive låst ude. Tredje gang i dag. Mine kolleger ved siden af har ikke problemet. Jeg har ikke installeret noget nyt.
+Løsning (IT): Konto var låst pga. gammel kode gemt på mobil (mail-app). Låst op og bedt bruger opdatere kode på telefonen."
+INC302608,Hardware,Ingen lyd,"Problem: Det virker STADIG ikke. ingen lyd i højtalerne når pc'en sidder i docken Jeg har meldt det før uden at der skete noget.
+Løsning (IT): Lydudgang stod på skærm (HDMI). Skiftet til dock-højtalere."
+INC302737,Adgang & Rettigheder,Fjern adgang,"Problem: Undskyld jeg forstyrrer igen, karina Jensen er flyttet fra Indkøb til Salg. Fjern venligst hendes adgang til S:\Fælles\Økonomi.
+Svar til brugeren: Adgangen er fjernet. Tak fordi du sagde til – det er vigtigt for sikkerheden."
+INC302815,Fagsystemer,Kan ikke eksportere til Excel,"Problem: når jeg prøver at eksportere til excel fra wms (lager) sker der ingenting
+Løsning (IT): Kendt fejl hos leverandør. Workaround: eksportér som CSV.
+Svar til brugeren: Tak for din henvendelse. Din browser blokerede downloaden. Vi har tilladt den for WMS (lager), så eksporten virker nu. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC302975,Fagsystemer,Kan ikke se vagtplan,"Problem: Mine vagter vises ikke i Planday
+Svar til brugeren: Din bruger i Planday er aktiveret igen. Log ud af appen og ind igen."
+INC303187,Hardware,Ødelagt headset,"Problem: Mit headset er gået i stykker Vedhæfter screenshot.
+Løsning (IT): Udleveret Jabra Evolve2 headset."
+INC303213,Ny medarbejder,Ny direktør,"Problem: Vores nye administrerende direktør Pia Ali starter 1. februar. Hun skal have alt i topklasse: ny MacBook Pro, iPhone, adgang til bestyrelsesmappen og ledergruppens Team. Kan I også flytte hendes privatnummer over på firmaabonnement?
+Løsning (IT): Oprettet. Nummerflytning bestilt hos teleudbyder (kræver fuldmagt - sendt til sekretær). MacBook bestilt, 5 dages levering.
+Svar til brugeren: Alt er bestilt. For at flytte privatnummeret skal den nye direktør underskrive en fuldmagt, som vi har sendt til dig. MacBook'en kommer om ca. 5 dage – vi har en lånemaskine klar, hvis den ikke når frem."
+INC303268,Software,Payslip,"Problem: Who do I contact about my payslip? Is that IT? Kind regards Mette Jensen
+Svar til brugeren: Hi Mette That's not IT – please contact Payroll at loen@firma.dk. Kind regards Julie, IT"
+INC303330,Password & Login,Låst ude igen,"Problem: Min konto bliver låst flere gange om dagen. Jeg har ikke tastet forkert. Jeg har prøvet: - genstarte pc'en - logge af og på - tjekke kabler Intet hjælper.
+Løsning (IT): Gammel kode gemt i Windows Legitimationsstyring (netværksdrev). Slettet, konto låst op.
+Svar til brugeren: Tak for din henvendelse. Din konto blev låst, fordi din telefon blev ved med at prøve med den gamle kode. Den er låst op nu – husk at opdatere koden i mail-appen på din telefon, ellers sker det igen. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC303421,Telefoni & Mobil,Arbejdsmail på ny iPhone,"Problem: Hej Jeg skal have arbejdsmail på min nye iPhone. Hvordan gør jeg?
+Svar til brugeren: Installer Outlook-appen fra App Store og log ind med din arbejdsmail. Du bliver bedt om at installere 'Company Portal' – følg trinene på skærmen. Det tager ca. 10 minutter."
+INC303539,Telefoni & Mobil,Arbejdstelefon som hotspot,"Problem: Må jeg bruge firmatelefonen som hotspot til computeren i toget?
+Svar til brugeren: Ja, det må du gerne. Du har fri data i Danmark."
+INC303665,Netværk & VPN,Problemer,"Problem: Internettet er gået i stykker
+Svar til brugeren: Siden var fejlagtigt blokeret af vores webfilter. Den er åbnet nu."
+INC303709,Andet,Lys i mødelokale,"Problem: Aircondition i Bestyrelseslokalet larmer
+Svar til brugeren: Det hører under Facility. Vi har sendt din besked videre til dem."
+INC303818,Password & Login,Låst hver morgen,"Problem: Bliver ved med at blive låst ude. Tredje gang i dag. Fejlkode: 0x8D203C5C Skete første gang i går ca. kl. 14. Pc: PC-1990.
+Løsning (IT): Konto var låst pga. gammel kode gemt på mobil (mail-app). Låst op og bedt bruger opdatere kode på telefonen."
+INC303873,Teams & Møder,Roaming,"Problem: Jeg er i Tyskland på messe og har ikke mobildata på firmatelefonen
+Løsning (IT): Bestilt rejsepakke hos teleudbyder for USA.
+Svar til brugeren: Dataroaming var slået fra på telefonen: Indstillinger > Mobildata > Dataroaming. Inden for EU er det inkluderet."
+INC303965,Netværk & VPN,Intet wifi i Fjorden,"Problem: Der er intet wifi i mødelokale Fjorden. Har prøvet at logge af og på.
+Løsning (IT): Bruger meldte tilbage at det virker efter genstart
+Svar til brugeren: Kan du prøve at genstarte og skrive hvis det fortsætter?"
+INC304009,Ny medarbejder,Elev starter,"Problem: vi har en ny elev der starter 18
+Svar til brugeren: Bjarne Holm er oprettet, og pc'en er klar. Den kan hentes i IT på første dag."
+INC304092,Printer,Printer derhjemme,"Problem: kan jeg få min printer derhjemme til at virke med arbejdscomputeren? Sendt fra Outlook til Android
+Svar til brugeren: Kære Camilla Vi supporterer ikke private printere, men du kan selv prøve at tilføje den under Indstillinger > Bluetooth og enheder > Printere og scannere. Virker det ikke, kan du printe på kontoret."
+INC304134,Printer,Printer derhjemme,"Problem: kan jeg få min printer derhjemme til at virke med arbejdscomputeren?
+Svar til brugeren: Kære Maria Vi supporterer ikke private printere, men du kan selv prøve at tilføje den under Indstillinger > Bluetooth og enheder > Printere og scannere. Virker det ikke, kan du printe på kontoret."
+INC304406,Hardware,Storskærm i mødelokale,"Problem: kan ikke få billede på storksærmen i mødelokale 1.04 når jeg sætter kablet i Sendt fra min iPhone
+Svar til brugeren: Kære Ida Er du på kontoret eller hjemme? Så ringer jeg dig op."
+INC304443,Netværk & VPN,Hjemmearbejde - ingen adgang til drev,"Problem: Den der VPN-ting virker ikke
+Løsning (IT): Bruger var ikke forbundet til VPN. Vejledning givet.
+Svar til brugeren: Drevet kræver, at du er forbundet til VPN. Klik på GlobalProtect-ikonet nede ved uret og vælg 'Connect'. Derefter kan du se S-drevet som normalt."
+INC304578,Software,Programmer åbner på forkert skærm,"Problem: Alle programmer åbner på laptopskærmen, selvom jeg vil have dem på den store
+Svar til brugeren: Gør den store skærm til hovedskærm: Skærmindstillinger > klik på den store skærm > 'Gør denne skærm til hovedskærm'."
+INC304604,Hardware,Lugt af brændt,"Problem: Der lugter brændt fra min dockingstation og den er meget varm
+Løsning (IT): Dock defekt - taget ud af drift med det samme. Ny dock udleveret. Defekt sendt til Dell med fejlrapport.
+Svar til brugeren: Det var helt rigtigt at sige til. Dockingstationen var defekt og er taget ud af brug. Du har fået en ny. Ser du noget lignende igen, så træk stikket med det samme og ring til os."
+INC304628,Password & Login,Kode skal skiftes men jeg er i Thailand,"Problem: Jeg er på ferie i Thailand og har fået besked om at min kode udløber i morgen. Kan jeg skifte den herfra?
+Svar til brugeren: Ja, gå til mysignins.microsoft.com > Adgangskode > Skift adgangskode. Det virker fra hele verden. God ferie!"
+INC304668,Netværk & VPN,Printer kan ikke ses fra ny pc,"Problem: Min nye pc kan ikke se netværksprinteren på lageret, gamle pc kunne godt
+Løsning (IT): Ny pc i andet VLAN (kontor). Printer tilføjet via printserver i stedet for direkte IP."
+INC304711,Printer,Ny printer på pc,"Problem: Undskyld jeg forstyrrer igen, jeg er flyttet til 2. sal. Hvordan får jeg printeren deroppe på min pc?
+Svar til brugeren: Kære Hanne Alle printere bruger Follow-Me print. Du printer bare til 'FollowMe' og henter udskriften ved den printer, der er nærmest, ved at holde dit adgangskort op."
+INC304779,E-mail & Outlook,Lokalebooking afvises,"Problem: når jeg booker kantinen bliver mødet afvist automatisk Sendt fra min iPhone
+Løsning (IT): Ressource manglede i adresseliste. Rettet."
+INC304929,Printer,Hvordan scanner jeg til mail?,"Problem: Hej, jeg skriver for Mohammed Dam, som er på farten. Hvordan scanner man til sin egen mail på den nye printer?
+Svar til brugeren: Hold dit adgangskort op til printeren, tryk 'Scan til mig selv' og tryk Start. Scanningen kommer i din indbakke som PDF."
+INC304959,Netværk & VPN,VPN ustabil,"Problem: Mister VPN-forbindelsen flere gange i timen hjemmefra
+Svar til brugeren: Din router hjemme blokerede den type trafik, VPN normalt bruger. Vi har skiftet din VPN til en anden forbindelsestype, som burde være mere stabil."
+INC304964,E-mail & Outlook,(intet emne),"Problem: Er mail nede? Har ikke fået noget den sidste time
+Svar til brugeren: Der var en driftsforstyrrelse hos Microsoft, som påvirkede mail for alle i firmaet. Den er løst nu, og mails, der lå i kø, bliver leveret i løbet af den næste time. Du behøver ikke gøre noget."
+INC304966,Software,Sag,"Problem: Mine mails bliver ikke sendt. Haster, skal sende tilbud til kunde
+Svar til brugeren: Der var en driftsforstyrrelse hos Microsoft, som påvirkede mail for alle i firmaet. Den er løst nu, og mails, der lå i kø, bliver leveret i løbet af den næste time. Du behøver ikke gøre noget."
+INC304968,E-mail & Outlook,Kaffemaskine,"Problem: outloko på web virker heller ikke
+Løsning (IT): Driftsforstyrrelse hos Microsoft (EX1234567). Løst kl. 11.20. Koblet til MI-2026-031."
+INC304971,E-mail & Outlook,Outlook nede?,"Problem: Får fejl 'Kan ikke oprette forbindelse til serveren' i Outlook
+Løsning (IT): Driftsforstyrrelse hos Microsoft (EX1234567). Løst kl. 11.20. Koblet til MI-2026-031.
+Svar til brugeren: Tak for din henvendelse. Der var en driftsforstyrrelse hos Microsoft, som påvirkede mail for alle i firmaet. Den er løst nu, og mails, der lå i kø, bliver leveret i løbet af den næste time. Du behøver ikke gøre noget. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC304978,Teams & Møder,outlook,"Problem: Outlook på web virker heller ikke
+Svar til brugeren: Tak for din henvendelse. Der var en driftsforstyrrelse hos Microsoft, som påvirkede mail for alle i firmaet. Den er løst nu, og mails, der lå i kø, bliver leveret i løbet af den næste time. Du behøver ikke gøre noget. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC304979,E-mail & Outlook,Mail virker ikke,"Problem: Mails kommer ikke ind på telefonen heller
+Svar til brugeren: Der var en driftsforstyrrelse hos Microsoft, som påvirkede mail for alle i firmaet. Den er løst nu, og mails, der lå i kø, bliver leveret i løbet af den næste time. Du behøver ikke gøre noget."
+INC304985,E-mail & Outlook,Ingen mails,"Problem: hele afdelingen kan ikke få mails
+Løsning (IT): Driftsforstyrrelse hos Microsoft (EX1234567). Løst kl. 11.20. Koblet til MI-2026-031.
+Svar til brugeren: Der var en driftsforstyrrelse hos Microsoft, som påvirkede mail for alle i firmaet. Den er løst nu, og mails, der lå i kø, bliver leveret i løbet af den næste time. Du behøver ikke gøre noget."
+INC304991,Software,Outlook,"Problem: Er mail nede? Har ikke fået noget den sidste time
+Løsning (IT): Driftsforstyrrelse hos Microsoft (EX1234567). Løst kl. 11.20. Koblet til MI-2026-031.
+Svar til brugeren: Tak for din henvendelse. Der var en driftsforstyrrelse hos Microsoft, som påvirkede mail for alle i firmaet. Den er løst nu, og mails, der lå i kø, bliver leveret i løbet af den næste time. Du behøver ikke gøre noget. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC305003,E-mail & Outlook,Mødelokale Fjorden,"Problem: oultook på web virker heller ikke
+Løsning (IT): Driftsforstyrrelse hos Microsoft (EX1234567). Løst kl. 11.20. Koblet til MI-2026-031.
+Svar til brugeren: Der var en driftsforstyrrelse hos Microsoft, som påvirkede mail for alle i firmaet. Den er løst nu, og mails, der lå i kø, bliver leveret i løbet af den næste time. Du behøver ikke gøre noget."
+INC305005,E-mail & Outlook,Er mail nede?,"Problem: Hej outlook på web virker heller ikke
+Løsning (IT): Driftsforstyrrelse hos Microsoft (EX1234567). Løst kl. 11.20. Koblet til MI-2026-031.
+Svar til brugeren: Der var en driftsforstyrrelse hos Microsoft, som påvirkede mail for alle i firmaet. Den er løst nu, og mails, der lå i kø, bliver leveret i løbet af den næste time. Du behøver ikke gøre noget."
+INC305076,Printer,Scan kommer ikke,"Problem: Printeren vil ikke
+Svar til brugeren: Kære Hanne Fejlen lå på printeren og er rettet nu. Du kan scanne til mail igen."
+INC305131,Netværk & VPN,Kode til gæste wifi,"Problem: gæster kan ikke komme på gæstenettet
+Løsning (IT): Gæstenettets kode var skiftet. Ny kode hængt op i receptionen."
+INC305408,Bestilling,Pistol scanner,"Problem: Håndscanneren på pakkebord 3 scanner ikke stregkoder mere Mine kolleger ved siden af har ikke problemet. Jeg har ikke installeret noget nyt.
+Løsning (IT): Defekt ladestation. Byttet."
+INC305463,Hardware,Tastatur mangler taster,"Problem: Der er faldet to taster af mit tastatur (J og K)
+Svar til brugeren: Hent et nyt i IT"
+INC305513,Teams & Møder,VS: Lyd i Teams,"Problem: VS: Lyd i Teams
+Løsning (IT): Valgt korrekt mikrofon i Teams enhedsindstillinger."
+INC305554,Hardware,Touchpad virker ikke,"Problem: Hej med jer Touchpad'en på min bærbare reagerer ikke mere Har prøvet at logge af og på.
+Løsning (IT): Touchpad slået fra med Fn-tast. Slået til."
+INC305631,Adgang & Rettigheder,Fjern adgang,"Problem: Hej, undskyld at jeg spørger igen. kan I fjerne William Pedersen's adgang til Dynamics 365? Han arbejder ikke med det længere.
+Svar til brugeren: Adgangen er fjernet. Tak fordi du sagde til – det er vigtigt for sikkerheden."
+INC305838,Password & Login,Adgang til Power BI rapport,"Problem: Kan I give mig adgang til lagerdashboardet?
+Løsning (IT): Tilføjet til arbejdsområde-app med læseadgang efter godkendelse."
+INC305895,Bestilling,Udstyr til nyt mødelokale,"Problem: Vi indretter et nyt mødelokale på 4. sal (lokale 4.10, 8 personer). Hvad skal vi have af udstyr til Teams-møder?
+Løsning (IT): Tilbud indhentet på Teams Room (Logitech Rally Bar) + 65"" skærm. Sendt til godkendelse hos facility-chef.
+Svar til brugeren: Til et lokale med 8 personer anbefaler vi et Teams Room-sæt med kamera og mikrofon i én bar samt en 65"" skærm. Samlet pris ca. 38.000 kr. ekskl. installation. Vi har sendt tilbuddet til facility-chefen til godkendelse."
+INC305933,Sikkerhed,Leverandør vil have fjernadgang,"Problem: Vores leverandør af lagersystemet vil have TeamViewer-adgang til serveren for at opdatere. Er det ok?
+Løsning (IT): Afvist TeamViewer. Oprettet tidsbegrænset leverandøradgang via jumphost med MFA og logning.
+Svar til brugeren: Vi tillader ikke TeamViewer til vores servere. Vi har i stedet oprettet en sikker adgang til leverandøren, som er åben torsdag kl. 16-20. Send dem vedlagte vejledning."
+INC306391,Andet,Kaffemaskine,"Problem: kaffemaskinen i kantinen er død igen
+Løsning (IT): Ikke IT. Videresendt til Facility."
+INC306434,Teams & Møder,Har forladt et team ved en fejl,"Problem: Et af mine teams er forsvundet fra Teams
+Løsning (IT): Tilføjet til team igen."
+INC306649,Software,Korrupt fil,"Problem: Det er sikkert noget dumt, men vores budgetfil kan ikke åbnes længere. Siger filen er beskadiget
+Løsning (IT): Fil var korrupt. Gendannet tidligere version fra SharePoint versionshistorik."
+INC306940,Teams & Møder,Teams sound,"Problem: People can't hear me in Teams meetings Kind regards Emma Holm
+Svar til brugeren: Hi Emma Teams was using the built-in microphone instead of your headset. Click the three dots in the meeting > Device settings and choose your headset. Best regards IT Helpdesk"
+INC306977,Fagsystemer,Navision langsomt,"Problem: Godmorgen Navision er meget langsomt i dag. Det tager 1 min at åbne en ordre.
+Svar til brugeren: Tak for din henvendelse. Vi har lavet vedligehold på databasen bag Navision. Den burde køre normalt igen. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC307004,Printer,Konvolutter,"Problem: Hvordan printer jeg på konvolutter? De sætter sig fast
+Svar til brugeren: Brug den manuelle bakke på siden af printeren (læg konvolutten med klappen nedad) og vælg 'Konvolut' som papirtype i printvinduet."
+INC307084,Hardware,Kan ikke dele fil med kunde,"Problem: Når jeg prøver at dele en fil fra OneDrive med en kunde står der 'Deling med personer uden for organisationen er ikke tilladt'
+Løsning (IT): Ekstern deling slået fra for brugerens afdeling (HR). Forklaret politik, alternativ: krypteret mail.
+Svar til brugeren: Afdelinger, der arbejder med personfølsomme data, kan ikke dele filer eksternt fra OneDrive. Du kan i stedet sende filen som krypteret mail: skriv 'krypter' i emnefeltet, så krypteres mailen automatisk."
+INC307114,Telefoni & Mobil,Hjælp,"Problem: Jeg er i Tyskland på messe og har ikke mobildata på firmatelefonen
+Løsning (IT): Bestilt rejsepakke hos teleudbyder for USA."
+INC307151,Adgang & Rettigheder,Adgang til Planday,"Problem: kan i oprette mig i planday? jeg er statet i kundeservice i mandags. Sendt fra min iPhone
+Svar til brugeren: Du er nu oprettet i Planday. Log ind med din normale arbejdsmail."
+INC307185,Hardware,Lås øverste række i Excel,"Problem: hvordan får jeg overskrofterne til at blove stående når jeg scroller ned i excel? Sendt fra Outlook til Android
+Svar til brugeren: Gå til fanen Vis > Frys ruder > Frys øverste række. Så bliver overskrifterne stående, når du scroller."
+INC307216,Bestilling,Ekstra oplader,"Problem: Kan jeg få en ekstra oplader til hjemmekontoret?
+Løsning (IT): Udleveret fra lager.
+Svar til brugeren: Kære Jonas Du kan hente en oplader i IT – vi har dem på lager."
+INC307395,Andet,Varme,"Problem: Lyset i Mødelokale 3.12 blinker hele tiden
+Løsning (IT): Ikke IT. Videresendt til Facility."
+INC307422,Sikkerhed,Mistanke om falsk faktura,"Problem: Vi har fået en faktura fra vores rengøringsfirma med nyt kontonummer i Litauen. Beløb 48.750 kr.
+Løsning (IT): Bekræftet falsk ved opringning til rengøringsfirma (kendt nr.). Leverandørs mailkonto kompromitteret. Økonomi og leverandør orienteret.
+Svar til brugeren: Godt fanget. Vi har ringet til rengøringsfirmaet, og fakturaen er falsk – deres mail er blevet hacket. Betal den ikke. Økonomi og rengøringsfirmaet er orienteret."
+INC307477,Hardware,HASTER: Oplader virker ikke,"Problem: Der står 'Langsom oplader' og batteriet falder alligevel
+Svar til brugeren: Tak for din henvendelse. Sker det på alle filer, eller kun på én bestemt? Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
+INC307517,Andet,Gammel telefon,"Problem: Hvad skal jeg gøre med min gamle firmatelefon nu jeg har fået en ny?
+Løsning (IT): Aflever i IT. Nulstilles og sendes til certificeret genbrug.
+Svar til brugeren: Aflever den i IT, så sletter vi den og sender den til genbrug."
+INC307602,Fagsystemer,Ny makro,"Problem: Kan vi få lavet en ny makro i Zendesk til returneringer?
+Svar til brugeren: Personlige makroer laver du under Admin > Arbejdsområder > Makroer > Tilføj makro (vælg 'Kun mig'). Fælles makroer skal godkendes af jeres teamleder, så send teksten til os, når den er godkendt."
+INC307649,Adgang & Rettigheder,Adgang til lønmappe,"Problem: Jeg er ny controller og skal bruge adgang til lønmappen på S-drevet. HR har sagt jeg skulle skrive til jer.
+Løsning (IT): Afvist: kræver godkendelse fra HR-chef jf. procedure for følsomme data. Bedt bruger få godkendelse.
+Svar til brugeren: Adgang til lønmappen kræver en skriftlig godkendelse fra HR-chefen, fordi den indeholder følsomme oplysninger. Bed HR-chefen sende en mail til it@firma.dk, så giver vi adgang samme dag."
+INC307711,Password & Login,Ny telefon - authenticator,"Problem: Jeg har fået ny telefon og nu kan jeg ikke godkende login, Authenticator er tom. Har genstartet, men det hjælper ikke.
+Løsning (IT): MFA-metoder nulstillet i Entra ID. Bruger har registreret Authenticator på ny telefon sammen med supporter.
+Svar til brugeren: Vi har nulstillet din MFA. Næste gang du logger på, bliver du guidet igennem opsætning af Microsoft Authenticator på din nye telefon. Husk at nulstille den gamle telefon, før du afleverer den."
+INC307766,Hardware,Skærm med for lav opløsning,"Problem: Alt ser kæmpestort og grynet ud på min skærm efter jeg fik ny pc
+Løsning (IT): Opløsning sat til 1920x1080 og skalering til 100% på ekstern skærm."
+INC307861,Bestilling,Licens til Visio Plan 2,"Problem: kan vi købe en licens til visio plan 2?
+Svar til brugeren: Licensen til Visio Plan 2 er købt og tildelt dig. Du kan installere programmet via Company Portal."
+INC307940,Fratrædelse,fratrådt med øjeblikkelig virkning,"Problem: Det er sikkert noget dumt, men lars Christensen er fratrådt med øjeblikkelig virkning. Luk adgang i dag.
+Svar til brugeren: Adgangen er lukket. Telefonen er fjernslettet. Udstyret skal stadig afleveres i IT."
+INC308092,Hardware,HASTER: Pc hænger,"Problem: Skriver på vegne af Malene Kristensen: Min pc er fra 2020 og kan ikke følge med. Kan jeg få en ny?
+Svar til brugeren: Din pc er ved at være gammel, så vi har bestilt en ny til dig. Vi kontakter dig, når den er klar til udlevering."
+INC308167,Teams & Møder,Har forladt et team ved en fejl,"Problem: Et af mine teams er forsvundet fra Teams
+Svar til brugeren: Kære William Du er tilføjet til teamet igen."
+INC308297,Software,Keyboard,"Problem: My keyboard suddenly types weird characters, @ is not where it should be Kind regards Morten Hansen
+Svar til brugeren: Hi Morten You switched keyboard layout by accident (Alt+Shift). We removed the extra layout so it won't happen again."
+INC308374,E-mail & Outlook,Distributionsliste,"Problem: Det er sikkert noget dumt, men jeg modtager ikke mails sendt til hele Lager. Kan I tilføje mig?
+Løsning (IT): Tilføjet til distributionsgruppe."
+INC308416,Sikkerhed,Ringede til mig fra 'IT',"Problem: En mand ringede og sagde han var fra IT-afdelingen og skulle bruge min kode til en opdatering. Jeg gav ham den IKKE men ville lige sige det. Nummeret var skjult.
+Løsning (IT): Vishing-forsøg. Brugers konto tjekket - ingen mistænkelige logins. Advarsel sendt til alle ansatte.
+Svar til brugeren: Tak – det var helt rigtigt at sige nej! IT spørger aldrig efter din kode, hverken i telefon eller mail. Vi har sendt en advarsel ud til alle, så andre også er opmærksomme."
+INC308466,Software,Tastatur skriver forkert,"Problem: Beklager hvis det er et dumt spørgsmål. pludselig kan jeg ikke skrive æ, ø og å og tegnene sidder forkert
+Løsning (IT): Bruger havde trykket Alt+Shift. Engelsk tastaturlayout fjernet."
+INC308633,Hardware,Second screen,"Problem: My second monitor is black since this morning BR Flemming
+Svar til brugeren: Hi Flemming Your monitor cable was faulty. We have replaced it."
+INC308665,Hardware,Pc'en bipper 3 gange,"Problem: Når jeg tænder min pc bipper den 3 gange og skærmen forbliver sort. Det startede efter jeg flyttede skrivebord i går.
+Løsning (IT): RAM-modul løsnet ved flytning. Genmonteret.
+Svar til brugeren: En af hukommelsesklodserne inde i din pc var rystet løs under flytningen. Vi har sat den på plads, og pc'en starter normalt igen."
+INC308774,Teams & Møder,Teams starter ikke,"Problem: IGEN!! teams loader bare og loader Det koster os penge hver time.
+Løsning (IT): Ryddet Teams-cache og geninstalleret."
+INC308998,Telefoni & Mobil,Roaming,"Problem: Skal til USA i næste uge. Virker min telefon derovre? Det haster ikke.
+Løsning (IT): Dataroaming slået til på telefon. Abonnement OK.
+Svar til brugeren: Dataroaming var slået fra på telefonen: Indstillinger > Mobildata > Dataroaming. Inden for EU er det inkluderet."
+INC309373,Adgang & Rettigheder,Rettigheder til mappe,"Problem: Det er sikkert noget dumt, men ny i afdelingen og mangler adgang til vores fællesmappe S:\Lager\Optælling. Malene Ali har sagt OK.
+Løsning (IT): Tilføjet til sikkerhedsgruppe for S:\Lager\Optælling efter godkendelse fra Malene Ali. Bruger skal logge af/på."
+INC309427,Andet,kaffemaskine,"Problem: kaffemaskinen i kantinen er død igen
+Svar til brugeren: Kaffemaskinen hører under Facility, så vi har sendt din besked videre til dem. Du kan også skrive direkte til facility@firma.dk."
+INC309599,Sikkerhed,Is this phishing?,"Problem: Got an email from 'Microsoft' saying my mailbox will be deleted. Looks fake?
+Svar til brugeren: Hi Ahmed Good catch – it is phishing. Delete it and don't click anything. We have removed it from all other inboxes. Kind regards Julie, IT"
+INC309712,Sikkerhed,Underlig app i Teams,"Problem: Der er en app der hedder 'Quick Scheduler' der beder om adgang til min kalender og mails. Skal jeg godkende?
+Løsning (IT): Ikke-godkendt tredjepartsapp. Afvist og blokeret i Entra ID (user consent slået fra for ukendte udgivere).
+Svar til brugeren: Nej, godkend den ikke. Appen er ikke godkendt af os, og den ville få adgang til alle dine mails. Vi har blokeret den. Godt du spurgte!"
+INC309762,Hardware,Mus scroller selv,"Problem: Min mus scroller helt af sig selv op og ned
+Løsning (IT): Defekt scrollhjul. Ny mus."
+INC309839,Software,Kan ikke åbne hjemmeside,"Problem: Det her er tredje gang jeg skriver: jeg kan ikke åbne wetransfer.com, der står at siden er blokeret. Det er en leverandør vi bruger. Det koster os penge hver time.
+Løsning (IT): Side korrekt blokeret (kategori: fildeling). Afvist."
+INC309888,Ny medarbejder,Vikar starter,"Problem: Vikar i Kvalitet fra 1. februar til udgangen af måneden. Navn: Louise Jensen
+Løsning (IT): Bruger oprettet med udløbsdato. Lånepc klargjort."

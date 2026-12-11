@@ -159,3 +159,81 @@ create table if not exists indlaesninger (
     ms_ialt      int,
     fejl         text
 );
+
+---------------------------------------------------------------------------------------------------
+-- GENNEMGANG: kandidater til golden dataset (trin 3)
+-- 1. evals/kandidater.py vælger frasorterede help desk-sager og kører dem gennem systemet
+-- 2. Du læser svaret og skriver en note (fejlanalyse), og mærker søgetræffene relevant / ikke relevant
+-- 3. De godkendte bliver til datasættet helpdesk-v0.1
+---------------------------------------------------------------------------------------------------
+
+create table if not exists kandidater (
+    id                  text primary key,         -- fx "kand-001"
+    tid                 timestamptz not null default now(),
+    kilde_sagsid        text not null,            -- den frasorterede sag, spørgsmålet kommer fra
+    kategori            text,
+    emne                text,
+    frasorteret_aarsag  text,                     -- hvorfor sagen ikke kom i indekset
+    spoergsmaal         text not null,            -- det, der blev sendt til systemet
+    original_loesning   text,                     -- sagens egen løsning og svar (ofte tomme), kun til orientering
+    trace_id            text,                     -- systemets svar (se traces)
+    vurdering           text,                     -- bestaaet | ikke_bestaaet (binært: var svaret godt nok?)
+    note                text,                     -- din frie note: hvad gik godt eller galt? (open coding)
+    gennemgaaet         timestamptz               -- sat, når du har gemt en vurdering
+);
+
+-- Pooling: de bedste træf fra flere søgemetoder samlet, så facit bliver (næsten) komplet.
+-- Du mærker hver sag relevant eller ikke relevant. De relevante bliver relevant_doc_ids i datasættet.
+create table if not exists kandidat_pool (
+    kandidat_id  text not null references kandidater(id) on delete cascade,
+    sagsid       text not null,
+    vektor_rang  int,          -- plads i vektorsøgning på spørgsmålet (bge-m3), hvis i top 5
+    ord_rang     int,          -- plads i ordsøgning (Postgres fuldtekst), hvis i top 5
+    model_rang   int,          -- bedste plads i modellens egne søgninger, hvis i top 5
+    relevant     boolean,      -- null = ikke mærket endnu
+    maerket      timestamptz,
+    primary key (kandidat_id, sagsid)
+);
+
+-- Claudes forslag (Claude Cowork, se evals/claude/prompt.md). Ligger adskilt fra dine egne mærker,
+-- så vi kan måle, hvor ofte du er enig med Claude. Indlæses med evals/importer_claude.py
+alter table kandidater add column if not exists claude_behavior   text;         -- answer | refuse
+alter table kandidater add column if not exists claude_note       text;         -- fx et hul i videnbasen
+alter table kandidater add column if not exists claude_importeret timestamptz;
+alter table kandidat_pool add column if not exists claude_relevant    boolean;  -- Claudes forslag. null = Claude har ikke set den
+alter table kandidat_pool add column if not exists claude_rang        int;      -- Claudes rækkefølge (1 = mest brugbar)
+alter table kandidat_pool add column if not exists claude_begrundelse text;
+
+---------------------------------------------------------------------------------------------------
+-- HYBRID SEARCH OG RERANKER
+-- Ordsøgning: Postgres' indbyggede fuldtekstsøgning med dansk ordstamme ("printeren" og "printer" bliver ens).
+-- fts udregnes automatisk af Postgres, når en række indsættes (generated column), og GIN-indekset gør den hurtig.
+---------------------------------------------------------------------------------------------------
+alter table helpdesk_sager add column if not exists fts tsvector
+    generated always as (to_tsvector('danish', coalesce(emne, '') || ' ' || content)) stored;
+create index if not exists helpdesk_sager_fts_idx on helpdesk_sager using gin (fts);
+alter table iso_procedure add column if not exists fts tsvector
+    generated always as (to_tsvector('danish', coalesce(overskrift, '') || ' ' || content)) stored;
+create index if not exists iso_procedure_fts_idx on iso_procedure using gin (fts);
+
+-- Hvilken søgning et spørgsmål brugte
+alter table traces add column if not exists soegemetode text;   -- vektor | hybrid
+alter table traces add column if not exists reranker    text;   -- null = ingen, ellers modellens navn
+
+alter table soegninger add column if not exists soegemetode     text;
+alter table soegninger add column if not exists reranker        text;
+alter table soegninger add column if not exists hentet          int;               -- kandidater hentet før fusion/reranking
+alter table soegninger add column if not exists ms_rerank       int;
+alter table soegninger add column if not exists rerank_pris_usd double precision;
+
+-- Hvert træf kan nu vise, hvordan det kom frem. Alle kandidater logges; kun rang <= soegninger.antal gik til modellen
+alter table soege_traef add column if not exists vektor_rang  int;               -- plads i vektorsøgningen
+alter table soege_traef add column if not exists ord_rang     int;               -- plads i ordsøgningen (kun hybrid)
+alter table soege_traef add column if not exists rrf_score    double precision;  -- sum af 1/(60 + plads) (kun hybrid)
+alter table soege_traef add column if not exists foer_rang    int;               -- plads før reranking
+alter table soege_traef add column if not exists rerank_score double precision;  -- rerankerens score 0-1
+
+-- Søgninger fra en eval-kørsel (evals/koer_soegning.py) har intet trace, men peger på kørslen og testcasen
+alter table soegninger add column if not exists eval_koersel_id int references eval_koersler(id) on delete cascade;
+alter table soegninger add column if not exists testcase_id     text;
+create index if not exists soegninger_eval_idx on soegninger (eval_koersel_id, testcase_id);
