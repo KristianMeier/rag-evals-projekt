@@ -1,0 +1,38 @@
+# Start:   docker compose up --build        og åbn http://localhost:7864
+# Stop:    Ctrl+C  (eller docker compose down)
+# Hemmeligheder står i .env (OPENROUTER_API_KEY, MCP_TOKEN, PG_BRUGER, PG_KODE)
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: rag
+      POSTGRES_USER: ${PG_BRUGER:-rag}
+      POSTGRES_PASSWORD: ${PG_KODE:-rag}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"  # så du også kan kigge i databasen fra Windows (fx DBeaver)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d rag"]
+      interval: 2s
+      retries: 30
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      PG_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "7862:7862"  # MCP-server
+      - "7864:7864"  # chatbot-frontend (siden)
+      - "7865:7865"  # chatbot-backend (API)
+    volumes:
+      - ./log:/app/log  # logfilerne havner i log\ i projektmappen som før
+
+volumes:
+  pgdata:

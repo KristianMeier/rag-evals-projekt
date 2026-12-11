@@ -1,0 +1,15 @@
+[project]
+name = "iso-procedure"
+version = "0.1.0"
+description = "ISO 42001 og help desk: indlæsning, MCP-server og web-chat (bge-m3 + pgvector + qwen 4 via OpenRouter)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "httpx",
+    "mcp>=2,<3",
+    "openai",
+    "psycopg2-binary",
+    "python-docx>=1.2.0",
+    "uvicorn",
+]

@@ -1,0 +1,9 @@
+.env
+.git
+.venv
+log
+**/__pycache__
+indlaesning/help_desk/udtraek
+indlaesning/help_desk/arkiv
+indlaesning/iso/iso_files/**/*.docx
+docs

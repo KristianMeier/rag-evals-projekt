@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DST-assistenten – præsentation</title>
+<style>
+  :root { --blaa: #0b5cad; --moerk: #1d2330; --graa: #5a6375; --lys: #eef3f9; --groen: #1f8a4c; --gul: #b7791f; --roed: #b83232; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: "Segoe UI", system-ui, sans-serif; color: var(--moerk); background: #dfe4ea; }
+  .dias { display: none; position: absolute; inset: 0; margin: auto; width: min(96vw, 170vh); height: min(54vw, 94vh);
+          background: white; box-shadow: 0 6px 30px rgba(0,0,0,.15); padding: 5% 6%; overflow: hidden; font-size: min(1.9vw, 3.3vh); line-height: 1.45; }
+  .dias.aktiv { display: flex; flex-direction: column; }
+  h1 { font-size: 2.4em; margin: 0 0 .3em; color: var(--blaa); }
+  h2 { font-size: 1.6em; margin: 0 0 .7em; color: var(--blaa); border-bottom: 3px solid var(--lys); padding-bottom: .2em; }
+  p, li { margin: .3em 0; }
+  ul { padding-left: 1.2em; }
+  .under { color: var(--graa); font-size: 1.1em; }
+  .forside { justify-content: center; background: linear-gradient(135deg, var(--blaa), #073b70); color: white; }
+  .forside h1 { color: white; font-size: 3em; }
+  .forside .under { color: #cfe0f3; }
+  .kolonner { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 1.2em; }
+  .kort { background: var(--lys); border-radius: 10px; padding: .8em 1em; }
+  .kort h3 { margin: 0 0 .3em; font-size: 1.05em; color: var(--blaa); }
+  .kort p { font-size: .9em; }
+  table { border-collapse: collapse; width: 100%; font-size: .85em; }
+  th, td { text-align: left; padding: .35em .6em; border-bottom: 1px solid #dde3ea; vertical-align: top; }
+  th { background: var(--lys); }
+  .ok { color: var(--groen); font-weight: 600; } .delvis { color: var(--gul); font-weight: 600; } .mangler { color: var(--roed); font-weight: 600; }
+  .flow { display: flex; align-items: center; justify-content: space-between; gap: .5em; margin: .6em 0 1em; }
+  .boks { flex: 1; text-align: center; background: var(--lys); border: 2px solid var(--blaa); border-radius: 10px; padding: .6em .3em; font-size: .85em; }
+  .boks b { display: block; color: var(--blaa); }
+  .pil { color: var(--blaa); font-size: 1.6em; }
+  .tal { font-size: 2.2em; font-weight: 700; color: var(--blaa); line-height: 1.1; }
+  .note { margin-top: auto; font-size: .75em; color: var(--graa); }
+  #nav { position: fixed; bottom: 10px; right: 16px; font-size: 14px; color: var(--graa); }
+  #nav button { font: inherit; border: 1px solid #b9c2cf; background: white; border-radius: 4px; padding: 2px 10px; cursor: pointer; }
+  @media print { body { background: white; } .dias { display: flex !important; position: relative; page-break-after: always; box-shadow: none; } #nav { display: none; } }
+</style>
+</head>
+<body>
+
+<section class="dias forside">
+  <h1>DST-assistenten</h1>
+  <p class="under">En intern AI-assistent, der svarer ud fra vores egne dokumenter og tidligere help desk-sager</p>
+  <p class="under" style="margin-top:2em">Servicedesk · december 2026</p>
+</section>
+
+<section class="dias">
+  <h2>Hvad er problemet?</h2>
+  <div class="kolonner">
+    <div class="kort"><h3>Regler er svære at finde</h3><p>Politikker og procedurer om AI og sikkerhed fylder hundredvis af sider. Medarbejdere ved ikke, hvor svaret står.</p></div>
+    <div class="kort"><h3>Help desk løser det samme igen og igen</h3><p>Mange henvendelser ligner sager, der allerede er løst. Løsningen findes, men er svær at genfinde.</p></div>
+    <div class="kort"><h3>Almindelig AI gætter</h3><p>En sprogmodel uden adgang til vores dokumenter opfinder svar, der lyder rigtige, men ikke er DST's regler.</p></div>
+  </div>
+  <p style="margin-top:1.2em"><b>Idéen:</b> Lad AI'en først <b>slå op</b> i vores egne kilder og kun svare ud fra dem, med henvisning til kilden.</p>
+</section>
+
+<section class="dias">
+  <h2>Hvad kan den?</h2>
+  <p>Brugeren skriver et spørgsmål og vælger en af tre tilstande:</p>
+  <div class="kolonner" style="margin-top:.6em">
+    <div class="kort"><h3>Normal model</h3><p>Almindelig chat med sprogmodellen. Ingen opslag.</p></div>
+    <div class="kort"><h3>ISO 42001 (AI)</h3><p>Svarer på spørgsmål om reglerne for AI ud fra AI-ledelsessystemets dokumenter.<br><i>"Må jeg bruge ChatGPT til fortrolige data?"</i></p></div>
+    <div class="kort"><h3>Help desk</h3><p>Finder lignende, løste sager og foreslår trin, brugeren selv kan tage.<br><i>"Word siger, at produktet ikke er aktiveret"</i></p></div>
+  </div>
+  <p style="margin-top:1em">Hvert svar har <b>kildehenvisninger</b> ([1], [2] …), så man kan tjekke, hvor svaret kommer fra.</p>
+</section>
+
+<section class="dias">
+  <h2>Sådan virker det (RAG: "slå op, før du svarer")</h2>
+  <div class="flow">
+    <div class="boks"><b>1. Spørgsmål</b>fra brugeren</div><span class="pil">→</span>
+    <div class="boks"><b>2. Sprogmodel</b>beslutter at søge</div><span class="pil">→</span>
+    <div class="boks"><b>3. Søgning</b>finder de 5 mest relevante afsnit</div><span class="pil">→</span>
+    <div class="boks"><b>4. Sprogmodel</b>læser afsnittene og svarer</div><span class="pil">→</span>
+    <div class="boks"><b>5. Svar</b>med kilder</div>
+  </div>
+  <ul>
+    <li>Søgningen sker på <b>betydning</b>, ikke kun ord. "Bortskaffe harddisk" finder også "destruktion af medier".</li>
+    <li>Modellen er <b>ikke trænet</b> på vores data. Den får de relevante afsnit med, hver gang den svarer. Nye dokumenter virker, så snart de er indlæst.</li>
+    <li>Kildelisten laves af systemet, ikke af modellen, så kilder kan ikke opfindes.</li>
+  </ul>
+</section>
+
+<section class="dias">
+  <h2>Opbygning: alt kører internt</h2>
+  <table>
+    <tr><th>Del</th><th>Hvad den gør</th><th>Hvor</th></tr>
+    <tr><td>Webside</td><td>Feltet, hvor brugeren spørger</td><td>SRVPYTHON3</td></tr>
+    <tr><td>Chat-backend</td><td>Styrer samtalen mellem sprogmodel og søgning</td><td>SRVPYTHON3</td></tr>
+    <tr><td>MCP-server</td><td>Den <b>eneste</b> vej til data. Kan også bruges fra OpenWebUI ("DST AI")</td><td>SRVPYTHON3</td></tr>
+    <tr><td>Database</td><td>Tekstafsnit og deres "betydnings-fingeraftryk" (PostgreSQL + pgvector)</td><td>srvpostgres10</td></tr>
+    <tr><td>Sprogmodeller</td><td>llama-3.3-70b (svar) og bge-m3 (søgning)</td><td>srvllm (2× H100)</td></tr>
+  </table>
+  <p style="margin-top:1em"><b>Ingen data forlader DST.</b> Systemet er air-gapped. Pakker hentes fra vores interne Nexus.</p>
+  <p class="note">MCP (Model Context Protocol) er en åben standard for at give AI-værktøjer adgang til data. Samme søgning kan derfor genbruges i OpenWebUI.</p>
+</section>
+
+<section class="dias">
+  <h2>Data i dag</h2>
+  <div class="kolonner">
+    <div class="kort"><div class="tal">40</div><p>ISO 42001-dokumenter (AI-ledelsessystem: politik, roller, risikovurdering, livscyklus, leverandører …)</p><p><b>880</b> søgbare afsnit · indlæst på 43 sek.</p></div>
+    <div class="kort"><div class="tal">706</div><p>help desk-sager ud af 2.000</p><p>1.294 frasorteret automatisk: tomme løsninger, uløste, dubletter</p></div>
+  </div>
+  <p style="margin-top:1em"><b>Vigtigt:</b> Begge datasæt er <b>syntetiske testdata</b>. ISO-dokumenterne er skrevet på engelsk, som om de var fra Statistics Netherlands. Assistenten svarer alligevel på dansk.</p>
+  <p class="note">Word-dokumenter konverteres automatisk til tekst. Der kan ses præcis, hvad der sendes til søgningen, før noget indlæses.</p>
+</section>
+
+<section class="dias">
+  <h2>Eksempel: hvor godt er det?</h2>
+  <p><b>Spørgsmål:</b> "Hvem skal godkende et nyt AI-system?"</p>
+  <ul>
+    <li><span class="ok">Godt:</span> Alle fakta og tal i svaret stod i kilderne. Intet var opfundet.</li>
+    <li><span class="delvis">Mindre godt:</span> Svaret blandede "godkendelse af et system" sammen med "accept af en risiko", fordi den vigtigste procedure ikke kom med blandt søgeresultaterne.</li>
+  </ul>
+  <p><b>Help desk:</b> "Mit Word er crashet": Modellen søgte to gange og gav et tyndt svar. <span class="ok">Rettet:</span> gentagne søgninger køres ikke længere.</p>
+  <p style="margin-top:.8em"><b>Konklusion:</b> Svarene er pålidelige, når søgningen rammer rigtigt. Kvaliteten afhænger mest af søgningen og af datakvaliteten, og den skal måles systematisk.</p>
+</section>
+
+<section class="dias">
+  <h2>Sikkerhed og kontrol</h2>
+  <div class="kolonner">
+    <div class="kort"><h3>Sporbarhed</h3><p>Hvert svar får et id. Hele forløbet logges: spørgsmål, hvad modellen søgte efter, hvad den fandt, hvor godt det passede og det endelige svar.</p></div>
+    <div class="kort"><h3>Adgang til data</h3><p>Kun læseadgang. MCP-serveren kræver en adgangsnøgle. Sprogmodellen kan kun søge, ikke ændre noget.</p></div>
+    <div class="kort"><h3>Åbne punkter</h3><p>Chatten har endnu intet login. Logs indeholder spørgsmål i klartekst. Rigtige help desk-sager skal anonymiseres.</p></div>
+  </div>
+  <p class="note" style="margin-top:1.2em">Projektet passer selv ind under ISO 42001: dokumenteret formål, menneskelig kontrol af kilder, logning og kildehenvisninger.</p>
+</section>
+
+<section class="dias">
+  <h2>Status</h2>
+  <table>
+    <tr><th>Del</th><th>Status</th></tr>
+    <tr><td>Indlæsning af ISO 42001 og help desk</td><td class="ok">Kører</td></tr>
+    <tr><td>Webchat med tre tilstande og kilder</td><td class="ok">Kører, testet i browser</td></tr>
+    <tr><td>Detaljeret logning med id pr. svar</td><td class="delvis">Lavet, testes nu</td></tr>
+    <tr><td>Systematisk kvalitetstest (20–30 spørgsmål pr. tilstand)</td><td class="mangler">Mangler</td></tr>
+    <tr><td>Kobling til OpenWebUI ("DST AI")</td><td class="mangler">Mangler</td></tr>
+    <tr><td>Fast drift (starter selv, firewall, login)</td><td class="mangler">Mangler</td></tr>
+  </table>
+</section>
+
+<section class="dias">
+  <h2>Næste skridt og beslutninger</h2>
+  <p><b>Næste skridt</b></p>
+  <ol>
+    <li>Kvalitetstest med rigtige spørgsmål og forbedring af søgningen</li>
+    <li>Kobling til OpenWebUI, så alle kan bruge det fra "DST AI"</li>
+    <li>Fast drift på SRVPYTHON3</li>
+  </ol>
+  <p style="margin-top:.8em"><b>Det har vi brug for at få besluttet</b></p>
+  <ul>
+    <li>Skal den bygge på <b>rigtige</b> DST-dokumenter og -sager i stedet for testdata, og hvem ejer dem?</li>
+    <li>Hvem må bruge den: servicedesk først eller alle medarbejdere?</li>
+    <li>Hvor længe må logs med spørgsmål gemmes?</li>
+  </ul>
+</section>
+
+<div id="nav"><button onclick="gaa(-1)">‹</button> <span id="nr"></span> <button onclick="gaa(1)">›</button></div>
+
+<script>
+  // Piletaster, mellemrum eller klik på knapperne skifter dias. Udskriv (Ctrl+P) giver ét dias pr. side.
+  const dias = document.querySelectorAll(".dias");
+  let i = 0;
+  function vis() {
+    dias.forEach((d, n) => d.classList.toggle("aktiv", n === i));
+    document.getElementById("nr").textContent = `${i + 1} / ${dias.length}`;
+  }
+  function gaa(retning) { i = Math.max(0, Math.min(dias.length - 1, i + retning)); vis(); }
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) gaa(1);
+    if (["ArrowLeft", "PageUp"].includes(e.key)) gaa(-1);
+  });
+  vis();
+</script>
+</body>
+</html>
