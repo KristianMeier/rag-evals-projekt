@@ -22,10 +22,10 @@ import { score, scoreFarve, tid } from '../format';
         en ændring kan sammenlignes. Alle svar fra en kørsel ligger også i Log med kilde "eval".
       </p>
       <ul>
-        <li><strong>recall_at_5</strong>: hvor stor en andel af de relevante sager er i top 5? Har et spørgsmål flere end 5 relevante sager, kan den ikke nå 1.</li>
+        <li><strong>recall_at_5</strong>: hvor stor en andel af kernesagerne er i top 5? Har et spørgsmål flere end 5 kernesager, kan den ikke nå 1.</li>
         <li><strong>recall_loft_at_5</strong>: det samme, men delt med højst 5, så 1 altid er det bedst mulige.</li>
-        <li><strong>hit_at_5</strong>: er mindst én relevant sag i top 5? 1 eller 0.</li>
-        <li><strong>recall_at_20</strong>: andelen af de relevante, der blev hentet i første trin. En reranker kan ikke redde det, der mangler her.</li>
+        <li><strong>hit_at_5</strong>: er mindst én kernesag i top 5? 1 eller 0.</li>
+        <li><strong>recall_at_20</strong>: andelen af kernesagerne, der blev hentet i første trin. En reranker kan ikke redde det, der mangler her.</li>
         <li><strong>mrr</strong>: 1 / rangen af den første rigtige sag (1 = øverst, 0,5 = nr. 2 …). Måles med kode.</li>
         <li><strong>faithfulness</strong>: holder svaret sig til de fundne tekster? Bedømmes af en LLM-dommer (gemma 4).</li>
         <li><strong>answer_relevance</strong>: svarer det på spørgsmålet? LLM-dommer.</li>
@@ -69,7 +69,9 @@ import { score, scoreFarve, tid } from '../format';
           } @empty {
             <tr>
               <td [attr.colspan]="5 + scorere().length" class="tom">
-                Ingen eval-kørsler endnu. Kør <span class="mono">docker compose run --rm app python -m evals.koer_soegning helpdesk-udkast</span>
+                @if (koersler.isLoading()) { Henter kørsler … } @else if (!koersler.error()) {
+                  Ingen eval-kørsler endnu. Kør <span class="mono">docker compose run --rm app python -m evals.koer_soegning helpdesk-udkast2</span>
+                }
               </td>
             </tr>
           }
@@ -134,12 +136,12 @@ export class EvalsSide {
     return [...navne].sort();
   });
 
-  // Standard: den nyeste kørsel (B) mod den nyeste baseline "vektor" på samme datasæt (A)
+  // Standard: den nyeste kørsel (B) mod den nyeste rene vektorsøgning på samme datasæt (A)
   b = linkedSignal(() => this.koersler.value()?.[0]?.id ?? null);
   a = linkedSignal(() => {
     const liste = this.koersler.value() ?? [];
     const ny = liste[0];
-    return (liste.find((k) => k.id !== ny.id && k.navn === 'vektor' && this.facit(k) === this.facit(ny)) ?? liste[1])?.id ?? null;
+    return (liste.find((k) => k.id !== ny.id && k.konfiguration?.['soegemetode'] === 'vektor' && !k.konfiguration?.['reranker'] && this.facit(k) === this.facit(ny)) ?? liste[1])?.id ?? null;
   });
   sammenligning = httpResource<Sammenligning[]>(() =>
     this.a() && this.b() ? `/api/eval/sammenlign?a=${this.a()}&b=${this.b()}` : undefined,

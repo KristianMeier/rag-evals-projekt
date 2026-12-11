@@ -35,11 +35,26 @@ TOMME_LOESNINGER = re.compile(
     r"|(løst )?se kb\d+|(koblet til )?(mi \d+ \d+|phishing sag)"
     r"|det (burde|skulle) virke nu( sig til hvis ikke)?|det virker nu"
     r"|som aftalt i telefonen er det løst nu"
+    r"|(lukket som )?dublet( af| se)? inc\d+"
+    r"|(lukket |bruger(en)? meldte tilbage at det )?virker efter genstart"
 )
 MIN_ORD = 3
 
 # Problemet blev ikke løst. Så sorteres hele sagen fra, også selvom beskedteksten er brugbar
-ULOESTE = re.compile(r"ingen svar fra bruger(en)?( lukket)?|kunne ikke genskabe fejlen( lukket)?|afventer\b.*")
+ULOESTE = re.compile(r"ingen svar fra bruger(en)?( lukket.*)?|kunne ikke genskabe fejlen( lukket.*)?|afventer\b.*")
+
+# Beskeder til brugeren, der ikke er en løsning
+TOMME_BESKEDER = re.compile(
+    r"vi har allerede din sag inc\d+ og arbejder på den vi lukker denne så du ikke får to svar"
+    r"|kan du prøve at genstarte og skrive hvis det fortsætter"
+)
+# Kun et opklarende spørgsmål: "Sker det på alle filer, eller kun på én bestemt?"
+KUN_SPOERGSMAAL = re.compile(r"[^.!?]*\?( Så ringer jeg dig op\.)?")
+# Indledning og afslutning, der ikke siger noget om løsningen. Fjernes kun, når beskeden vurderes
+STANDARDTEKST = re.compile(
+    r"^(Kære|Hi|Hej)\s+\S+[,!]?\s+|Tak for din henvendelse\.\s*"
+    r"|\s*Hvis du har spørgsmål, eller hvis problemet opstår igen.*$"
+)
 
 # Beskrivelser uden indhold. Så bruges Emne som problem
 TOM_BESKRIVELSE = re.compile(r"som emnet siger|se emne")
@@ -80,6 +95,12 @@ def brugbar(tekst):
     return len(n.split()) >= MIN_ORD and not TOMME_LOESNINGER.fullmatch(n) and not ULOESTE.fullmatch(n)
 
 
+def brugbar_besked(besked):
+    """Som brugbar(), men et opklarende spørgsmål eller "vi har allerede din sag" er heller ikke en løsning."""
+    kerne = STANDARDTEKST.sub("", besked).strip()
+    return brugbar(besked) and not KUN_SPOERGSMAAL.fullmatch(kerne) and not TOMME_BESKEDER.fullmatch(normaliser(kerne))
+
+
 def kort(tekst):
     """Til årsagen i frasorteret.csv."""
     tekst = re.sub(r"\s+", " ", (tekst or "").strip())
@@ -95,7 +116,7 @@ def sorter(sager):
         problem = rens(s["Beskrivelse"])
         loesning = rens(s["Løsning"])
         besked = rens(s["Beskedtekst"])
-        ok_loesning, ok_besked = brugbar(loesning), brugbar(besked)
+        ok_loesning, ok_besked = brugbar(loesning), brugbar_besked(besked)
         basis = {"SagsID": s["SagsID"], "Kategori": s["Kategori"], "Emne": s["Emne"]}
 
         if ULOESTE.fullmatch(normaliser(loesning)):

@@ -778,17 +778,11 @@ Løsning (IT): Gendannet fra backup (Veeam) pr. i går kl. 22.
 Svar til brugeren: Du kan selv hente en tidligere version: Højreklik på filen i Teams eller OneDrive > Versionshistorik > vælg versionen fra i går > Gendan. Vi har gjort det for dig denne gang."
 INC280997,Password & Login,Nulstil adgangskode,"Problem: kan ikke logge ind har glemt min kode Sendt fra Outlook til Android
 Svar til brugeren: Din konto er låst op, og du har fået en midlertidig adgangskode via SMS. Du bliver bedt om at vælge en ny, når du logger på."
-INC281227,Bestilling,USB-C til HDMI (igen),"Problem: Har ikke hørt noget, så jeg opretter den igen: Beklager hvis det er et dumt spørgsmål. har brug for en USB-C til HDMI adapter til at præsentere hos kunder.
-Løsning (IT): Dublet af INC281226"
-INC281324,Netværk & VPN,Pc finder ikke wifi,"Problem: Min pc kan ikke finde firmaets wifi, men mobilen kan godt.
-Løsning (IT): Lukket – virker efter genstart"
 INC281447,Hardware,Langsom opstart,"Problem: alt går rigtig langsomt på min computer Sendt fra min iPhone
 Løsning (IT): Startprogrammer ryddet, OneDrive synk-loop rettet. Genstartet."
 INC281477,Netværk & VPN,Lagerets wifi falder ud i reolerne,"Problem: Scannerne mister forbindelsen nede ved reol 40-55 hele tiden
 Løsning (IT): Wifi-dækningsmåling viste hul. Ekstra AP monteret ved reol 48.
 Svar til brugeren: Vi har målt wifi på lageret og fundet et hul ved reol 40-55. Der er sat et ekstra access point op, så dækningen burde være fin nu. Sig til, hvis scannerne stadig falder ud."
-INC281478,Netværk & VPN,Re: Pc finder ikke wifi,"Problem: Min pc kan ikke finde firmaets wifi, men mobilen kan godt.
-Løsning (IT): Dublet af INC281324"
 INC281787,Software,Kan ikke installere printer driver til plotter,"Problem: Vi har fået en ny HP DesignJet plotter i Produktion og den er ikke på listen over printere
 Løsning (IT): Driver pakket og tilføjet printserver. Plotter oprettet som PR-PROD-PLOT."
 INC281864,Software,Adobe beder om betaling,"Problem: Adobe Acrobat siger min prøveperiode er udløbet og jeg skal betale. Jeg har aldrig startet en prøveperiode?
@@ -833,9 +827,6 @@ Svar til brugeren: Du er tilføjet til teamet igen."
 INC283130,Fratrædelse,Medarbejder død,"Problem: Vores kollega Zeynep Kowalski er desværre gået bort i weekenden. Hvad gør vi med hendes konto, telefon osv.? Familien vil gerne have billeder fra hendes telefon.
 Løsning (IT): Konto spærret for login men bevaret. Autosvar aftalt med leder. Telefon ikke fjernslettet - afventer aftale med HR om udlevering af private billeder til familie.
 Svar til brugeren: Vi er kede af at høre det. Vi har spærret kontoen for login, men intet er slettet. Telefonen sletter vi ikke – vi venter på, at HR aftaler med familien, hvordan de private billeder bedst kan udleveres. Sig til, hvis vi kan hjælpe med noget."
-INC283348,Hardware,Skærm blinker,"Problem: Min venstre skærm flimrer og har en grøn streg Flere kolleger har samme problem.
-Løsning (IT): Ingen svar fra bruger. Lukket efter 5 dage.
-Svar til brugeren: Hvilket nummer står der på klistermærket under din pc?"
 INC283402,Adgang & Rettigheder,Skal bruge admin-adgang,"Problem: Jeg skal installere en driver til en måler, men den beder om administrator. Kan jeg få admin-rettigheder?
 Løsning (IT): Admin-rettigheder ikke givet jf. politik. Driver installeret via fjernsupport."
 INC283436,Software,Windows 11 problemer,"Problem: Den nye Windows er meget langsommere end før
@@ -873,9 +864,6 @@ INC283731,Telefoni & Mobil,Arbejdsmail på ny iPhone,"Problem: jeg skal have arb
 Svar til brugeren: Tak for din henvendelse. Installer Outlook-appen fra App Store og log ind med din arbejdsmail. Du bliver bedt om at installere 'Company Portal' – følg trinene på skærmen. Det tager ca. 10 minutter. Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
 INC284018,Teams & Møder,Kan ikke dele skærm,"Problem: Kan ikke dele min skærm i Teams. Knappen er grå. Er det noget I kan kigge på i dag?
 Løsning (IT): Skærmdeling blokeret af mødepolitik. Ændret til standardpolitik."
-INC284073,Netværk & VPN,Re: Skal bruge admin-adgang,"Problem: Hej, undskyld at jeg spørger igen. der er intet wifi i mødelokale Kløveren.
-Løsning (IT): Lukket som dublet af INC283879
-Svar til brugeren: Vi har allerede din sag INC283879 og arbejder på den. Vi lukker denne, så du ikke får to svar."
 INC284115,Sikkerhed,Mail om ukendt login,"Problem: Hejsa Jeg fik en MFA-godkendelse på telefonen, men jeg var ikke ved at logge ind
 Løsning (IT): MFA-træthedsangreb. Password nulstillet, number matching tjekket. Ingen adgang opnået."
 INC284155,Hardware,Scanner på lager,"Problem: scanner 7 på lageret vil ikke lade
@@ -977,9 +965,6 @@ Løsning (IT): Forklaret number matching jf. projekt PRJ-MFA-NUMMER."
 INC288477,Password & Login,Authenticator spørger om tal,"Problem: Hvad er det for et nummer jeg skal taste i appen?
 Løsning (IT): Authenticator opdateret på telefon.
 Svar til brugeren: Kære Freja Vi har slået 'number matching' til for at gøre login mere sikkert. Når du logger på, står der et tal på din computerskærm. Skriv det tal ind i Authenticator på din telefon og godkend. Kan du ikke se noget felt i appen, så opdatér Authenticator i App Store/Google Play."
-INC288511,Teams & Møder,Status i Teams,"Problem: min stauts i teams står altid som 'væk' selvom jeg sidder ved pc'en Sendt fra min iPhone
-Løsning (IT): Bruger meldte tilbage at det virker efter genstart
-Svar til brugeren: Kan du prøve at genstarte og skrive hvis det fortsætter?"
 INC288537,Adgang & Rettigheder,Kan ikke komme ind ad døren,"Problem: Kortet virker ikke til 3. sal mere
 Svar til brugeren: Dit kort var udløbet i systemet. Det er forlænget nu og virker igen."
 INC288569,Hardware,Hvem skal jeg kontakte?,"Problem: ved ikke om det er jer, men vores fælles kalender i kantinen er forkert
@@ -987,8 +972,6 @@ Svar til brugeren: Det er ikke IT, men Løn, der kan hjælpe med det. Du kan skr
 INC288850,Password & Login,Kan ikke logge på med ansigtsgenkendelse,"Problem: Windows Hello genkender ikke mit ansigt efter jeg har fået briller
 Løsning (IT): Windows Hello ansigt genregistreret ('Forbedre genkendelse').
 Svar til brugeren: Gå til Indstillinger > Konti > Logonindstillinger > Ansigtsgenkendelse > Forbedre genkendelse, og scan dit ansigt med brillerne på."
-INC288947,Andet,Kaffemaskine,"Problem: Sender lige igen: Hej support, Kaffemaskinen på 2. sal siger 'Fejl 12' og der kommer ikke noget kaffe Haster lidt, har kundemøde kl. 10.
-Løsning (IT): Dublet - se INC288946"
 INC289065,Hardware,Pc'en vil ikke vågne,"Problem: Når jeg lukker låget og åbner igen er skærmen sort, og jeg skal holde tænd-knappen inde
 Løsning (IT): BIOS opdateret, Modern Standby-driver (Intel) opdateret."
 INC289284,Fagsystemer,Data mangler i Visma Løn,"Problem: Ordrer fra webshoppen er ikke kommet over i e-conomic siden i går
@@ -998,8 +981,6 @@ Løsning (IT): Konto bevares. Autosvar sat, pc tilbageleveret til opbevaring."
 INC289336,E-mail & Outlook,Tilbagekald mail,"Problem: Det er sikkert noget dumt, men jeg har sendt en mail til den forkerte Ana Kristensen. Kan den trækkes tilbage?
 Løsning (IT): Ekstern modtager - kan ikke trækkes tilbage. Henvist til DPO jf. procedure for brud på persondatasikkerhed.
 Svar til brugeren: Kære Dorthe Det lykkedes at fjerne mailen, fordi modtageren var intern. Til næste gang: I Outlook kan du gå til 'Sendt post', åbne mailen og vælge 'Tilbagekald meddelelsen' – det virker dog kun inden for firmaet."
-INC289439,E-mail & Outlook,Outlook offline,"Problem: Hej IT-support Outlook står på 'Forsøger at oprette forbindelse' hele tiden.
-Svar til brugeren: Sker det på alle filer, eller kun på én bestemt?"
 INC289491,Adgang & Rettigheder,Adgang til fællesmail,"Problem: Hej, undskyld at jeg spørger igen. jeg skal kunne læse og sende fra salg@firma.dk. Kan I give mig adgang?
 Løsning (IT): Givet fuld adgang + send som til delt postkasse. Den dukker automatisk op i Outlook efter ca. 30 min."
 INC289520,Hardware,Pc-udskiftning,"Problem: Planlagt udskiftning: Pc PC-1478 er 5 år gammel og skal udskiftes. Bruger kontaktes for aftale.
@@ -1044,11 +1025,6 @@ INC290364,Sikkerhed,Phishing?,"Problem: Hej support, jeg klikkede på DocuSign-l
 Svar til brugeren: Tak fordi du sagde det! Det er en phishing-mail, som mange har fået i dag. Vi har fjernet den fra alle indbakker og blokeret afsenderen. Har du tastet din kode ind på siden, så ring til os med det samme på 7070 1234."
 INC290752,Password & Login,Skal skifte password,"Problem: Undskyld jeg forstyrrer igen, min kode er udløbet og jeg er på hjemmearbejde, så jeg kan ikke skifte den på pc'en
 Svar til brugeren: Din adgangskode skal være mindst 14 tegn og må ikke ligne de sidste 5, du har brugt. Et godt trick er at bruge en sætning, fx 'Kaffen-er-varm-kl-8'."
-INC290833,Sikkerhed,VS: Navneskift,"Problem: Har ikke hørt noget, så jeg opretter den igen: Den vil ikke tage min kode
-Løsning (IT): Dublet - se INC290832"
-INC290890,Fratrædelse,Re: Orlov - hvad med kontoen?,"Problem: Er min sag blevet glemt? freja pedersne går på barsel fra 15. feburar. skal der gøres noget med hendes konto?
-Løsning (IT): Lukket som dublet af INC290778
-Svar til brugeren: Vi har allerede din sag INC290778 og arbejder på den. Vi lukker denne, så du ikke får to svar."
 INC290977,Hardware,Ny pc vil ikke starte op første gang,"Problem: Jeg har fået min nye pc, men den står bare og drejer med 'Gør klar til dig' i over en time
 Løsning (IT): Autopilot ESP hang på app-installation. Genstartet, gennemført."
 INC291183,Fratrædelse,Adgang til OneDrive for Birgitte Poulsen,"Problem: birgitte poulsen er stoppet, og vi skal bruge nogle filer fra hendes onedrive
@@ -1089,15 +1065,10 @@ Svar til brugeren: Navision var langsomt pga. et rapportjob, der kørte løbsk. 
 INC291617,Fagsystemer,Power BI tal passer ikke,"Problem: Salgsrapporten i Power BI viser 2,1 mio for november, men Navision siger 2,4 mio
 Løsning (IT): Rapportens dataset ikke opdateret siden 18/11 pga. udløbet gateway-login. Opdateret, credentials fornyet, overvågning sat op.
 Svar til brugeren: Rapporten havde ikke hentet nye data siden 18. november, fordi forbindelsen til Navision var udløbet. Den er opdateret nu, og tallene burde passe. Vi har sat en alarm op, så vi opdager det næste gang."
-INC291744,Password & Login,mfa virker ikke,"Problem: har skiftet telefon i weekenden og kan ikke logge på outlook
-Løsning (IT): Bruger meldte tilbage at det virker efter genstart
-Svar til brugeren: Kan du prøve at genstarte og skrive hvis det fortsætter?"
 INC291908,Software,Excel åbner filer i skrivebeskyttet,"Problem: Alle Excel-filer fra S-drevet åbner som 'Skrivebeskyttet'. Det har de ikke gjort før. Kollegerne kan godt redigere.
 Løsning (IT): Filen var åben hos anden bruger (låsefil ~$). Slettet forældet låsefil efter kontrol."
 INC291962,Telefoni & Mobil,mobiltelefon ødelagt,"Problem: Skærmen på min firmatelefon er revnet. Kan den repareres?
 Løsning (IT): Bestilt skærmreparation via leverandør. Lånetelefon udleveret."
-INC291963,Netværk & VPN,Wifi virker ikke,"Problem: Har ikke hørt noget, så jeg opretter den igen: Undskyld jeg forstyrrer igen, min pc kan ikke finde firmaets wifi, men mobilen kan godt.
-Løsning (IT): Dublet - se INC291850"
 INC291987,Printer,Printer,"Problem: How do I print on the printers here? I'm new.
 Svar til brugeren: Hi Flemming All printers use Follow-Me print. Print to 'FollowMe' and collect your printout at any printer by holding your access card to the reader. Kind regards Julie, IT"
 INC292182,Ny medarbejder,Sommerferieafløsere,"Problem: Det er sikkert noget dumt, men vi har 4 sommerferieafløsere på lageret i uge 27-32. De skal kun bruge scannerne og WMS.
@@ -1124,12 +1095,8 @@ INC292991,Telefoni & Mobil,Hovednummer,"Problem: kunderne kan ikke komme igennem
 Løsning (IT): Fejl i kø-regel efter ændring af åbningstider. Rettet."
 INC293028,Bestilling,Sag,"Problem: Beklager hvis det er et dumt spørgsmål. kan jeg få et tastatur med numerisk tastatur? Jeg taster mange tal.
 Svar til brugeren: Du kan hente en vertikal mus i IT. God bedring med håndleddet."
-INC293122,Fratrædelse,HASTER: Barsel (igen),"Problem: Sender lige igen: Beklager hvis det er et dumt spørgsmål. piotr Nguyen går på barsel fra 1. marts. Skal der gøres noget med hans konto?
-Svar til brugeren: Vi har allerede din sag INC293075 og arbejder på den. Vi lukker denne, så du ikke får to svar."
 INC293176,Sikkerhed,Klikkede i phishing-test,"Problem: Hej, undskyld at jeg spørger igen. var den mail om pakkelevering en test fra jer?
 Svar til brugeren: Ja, det var en af vores tests. Der sker ikke noget – det er for at vi alle bliver bedre. Du får tilsendt et kort kursus på 5 minutter. Næste gang: hold musen over linket og tjek adressen, før du klikker."
-INC293247,Hardware,Lader ikke via USB-C,"Problem: Min computer driller
-Løsning (IT): Lukket – virker efter genstart"
 INC293284,Bestilling,Ny telefon - hvilken?,"Problem: Min telefon er 4 år gammel. Kan jeg vælge mellem iPhone og Samsung?
 Svar til brugeren: Du kan vælge mellem iPhone 16 og Samsung Galaxy S25. Skriv hvilken du vil have, så bestiller vi."
 INC293571,Software,Ctrl+C virker ikke,"Problem: Kopier/indsæt virker pludselig ikke i nogen programmer. Hverken Ctrl+C eller højreklik.
@@ -1189,8 +1156,6 @@ INC295928,Sikkerhed,Microsoft siger jeg skal ringe,"Problem: Pop-up med alarm-ly
 Svar til brugeren: Det er svindel – Microsoft ringer aldrig og beder dig aldrig ringe. Bare luk browseren (Ctrl+Shift+Esc > afslut Edge). Din pc er ikke inficeret. Godt du ikke ringede!"
 INC296134,Netværk & VPN,SSL-certifikat,"Problem: Certifikat på VPN-gateway udløber om 30 dage Kan I ringe mig op på 52 40 47 72?
 Løsning (IT): Certifikat fornyet og installeret."
-INC296375,Netværk & VPN,Gæst kan ikke komme med i Teams-møde (igen),"Problem: Er min sag blevet glemt? Ekstern deltager får fejl når han klikker på mødelinket Jeg har prøvet: - genstarte pc'en - logge af og på - tjekke kabler Intet hjælper.
-Løsning (IT): Dublet - se INC296282"
 INC296429,Hardware,Batteri hævet,"Problem: Bunden af min bærbare buler ud og touchpad'en er svær at trykke på
 Løsning (IT): Opsvulmet batteri - brandfare. Pc taget ud af drift med det samme, batteri bortskaffet som farligt affald. Ny pc udleveret.
 Svar til brugeren: Dit batteri var svulmet op, hvilket kan være farligt. Det var godt, du sagde til. Vi har taget pc'en ud af drift, og du har fået en ny med dine filer på."
@@ -1217,14 +1182,10 @@ Løsning (IT): Defekt switch på 3. sal udskiftet."
 INC297377,Software,Fil væk fra Teams,"Problem: Hej, undskyld at jeg spørger igen. jeg har ved en fejl slettet en mappe i vores Teams-kanal. Kan den gendannes?
 Løsning (IT): Gendannet mappe fra SharePoint-papirkurv.
 Svar til brugeren: Vi har gendannet mappen. Til næste gang: Du kan selv gendanne slettede filer fra SharePoint i 93 dage. Gå til kanalen i Teams > Filer > Åbn i SharePoint > Papirkurv (i venstre menu). Markér filen og tryk 'Gendan'."
-INC297422,E-mail & Outlook,Kunde modtager ikke mails,"Problem: en kunde siger at mine mails ikke kommer frem til dem
-Svar til brugeren: Er du på kontoret eller hjemme? Så ringer jeg dig op."
 INC297542,Teams & Møder,Nyt Teams-team til projekt,"Problem: Kan I oprette et Team til projekt Ny hjemmeside? Medlemmer: mig, Flemming Kjær og William Madsen. Sig til hvis I mangler noget.
 Svar til brugeren: Teamet 'Ny hjemmeside' er oprettet, og du er sat som ejer. Du kan selv tilføje flere medlemmer under Administrer team."
 INC297585,Hardware,Skærme i forkert rækkefølge,"Problem: mine skærme står forkert Sendt fra min iPhone
 Svar til brugeren: Højreklik på skrivebordet > Skærmindstillinger. Træk de to firkanter (1 og 2), så de står ligesom dine skærme på bordet, og tryk Anvend."
-INC297660,E-mail & Outlook,Re: fraværsmeddelelse på kollegas mail,"Problem: Beklager hvis det er et dumt spørgsmål. jonas Madsen er sygemeldt længe. Kan I sætte autosvar på hans mail? Jeg er hans leder.
-Løsning (IT): Dublet - se INC297633"
 INC297808,Fagsystemer,eksport fra visma løn,"Problem: Eksport-knappen i Visma Løn giver fejl Det sker kun når jeg sidder i docken, ikke når jeg arbejder hjemme. Har vedhæftet screenshot.
 Løsning (IT): Kendt fejl hos leverandør. Workaround: eksportér som CSV."
 INC297980,Software,OneNote synkroniserer ikke,"Problem: Min OneNote-notesbog siger 'Synkroniseringsfejl' med en gul trekant
@@ -1236,17 +1197,11 @@ Løsning (IT): Fokus/Forstyr ikke slået til med tidsplan. Slået fra.
 Svar til brugeren: Din telefon stod på 'Forstyr ikke', som slog til automatisk hver dag. Vi har slået det fra. Du finder det under Indstillinger > Fokus."
 INC298361,E-mail & Outlook,Spørgsmål,"Problem: Hej igen Der står stadig min gamle titel i min signatur. Jeg er nu teamleder.
 Løsning (IT): Titel opdateret i AD. Signatur (Exclaimer) opdateres automatisk."
-INC298492,Password & Login,Re: Mistet telefon - kan ikke logge på,"Problem: Hejsa Har mistet min telefon i weekenden. Kan ikke logge på noget der kræver MFA. Hvad gør jeg?
-Løsning (IT): Dublet - se INC298491
-Svar til brugeren: Vi har allerede din sag INC298491 og arbejder på den. Vi lukker denne, så du ikke får to svar."
 INC298888,Bestilling,Vertikal mus,"Problem: Hej med jer Kan jeg få et tastatur med numerisk tastatur? Jeg taster mange tal.
 Svar til brugeren: Du kan hente en vertikal mus i IT. God bedring med håndleddet."
 INC299147,E-mail & Outlook,Kalenderinvitationer kommer i forkert tid,"Problem: Når kunder i England sender mødeindkaldelser står de en time forkert i min kalender
 Løsning (IT): Brugers Outlook-tidszone stod på UTC. Ændret til København.
 Svar til brugeren: Din Outlook stod på en forkert tidszone. Den er sat til København nu, så møder fra udlandet bliver vist korrekt."
-INC299292,Printer,Hjemmeprinter (igen),"Problem: Er min sag blevet glemt? Kan jeg få min printer derhjemme til at virke med arbejdscomputeren?
-Løsning (IT): Lukket som dublet af INC299291
-Svar til brugeren: Vi har allerede din sag INC299291 og arbejder på den. Vi lukker denne, så du ikke får to svar."
 INC299315,Netværk & VPN,Kode til gæste wifi,"Problem: Internettet er gået i stykker
 Løsning (IT): Gæstenettets kode var skiftet. Ny kode hængt op i receptionen."
 INC299353,Fagsystemer,OneDrive synkroniserer ikke,"Problem: onderive sger 'synkronisering sat på pause' og jeg kan ikke starte den Sendt fra Outlook til Android
@@ -1264,8 +1219,6 @@ INC299405,Printer,IT,"Problem: Hej mine print kommer ikke ud ved FollowMe
 Svar til brugeren: Vores printserver hang efter en opdatering i nat. Den er genstartet, og print virker igen. Udskrifter sendt i formiddag skal desværre sendes igen."
 INC299664,E-mail & Outlook,HASTER: Ingen signatur på telefonen,"Problem: har ikke nogen signatur på mobilen
 Svar til brugeren: Signaturen tilføjes automatisk på serveren, når mailen sendes – også fra mobilen. Du ser den bare ikke selv, mens du skriver. Modtageren får den med."
-INC299773,Adgang & Rettigheder,Adgang til WMS (lager) (igen),"Problem: Er min sag blevet glemt? Skal have WMS (lager) - min leder er Ida Thomsen
-Løsning (IT): Dublet - se INC299609"
 INC299934,Telefoni & Mobil,Problem,"Problem: Jeg skal have arbejdsmail på min nye iPhone. Hvordan gør jeg?
 Svar til brugeren: Installer Outlook-appen fra App Store og log ind med din arbejdsmail. Du bliver bedt om at installere 'Company Portal' – følg trinene på skærmen. Det tager ca. 10 minutter."
 INC299938,Netværk & VPN,VPN,"Problem: Hej IT-support globalProtect forbinder ikke
@@ -1302,8 +1255,6 @@ Løsning (IT): Givet midlertidig sendetilladelse til alle@firma.dk.
 Svar til brugeren: Kun udvalgte kan sende til alle@firma.dk. Vi har givet dig tilladelse til og med fredag. Husk at bruge Bcc, hvis du vedhæfter en tilmeldingsliste."
 INC300455,Software,kan ikke redigere i word,"Problem: Der står 'Produktet er ikke aktiveret' øverst i Word og jeg kan ikke redigere
 Løsning (IT): Licens manglede efter afdelingsskift. Tildelt M365 E3. Logget ud og ind af Office."
-INC300498,Password & Login,Nyt efternavn,"Problem: jeg er blevet gift og har skiftet eftermavn til sørensen. kan i ædre min mail og mit brugernavn? Sendt fra min iPhone
-Løsning (IT): Dublet af INC300424"
 INC300527,E-mail & Outlook,Fraværsbesked,"Problem: Kan ikke finde hvor man laver autosvar i det nye Outlook
 Svar til brugeren: Kære Flemming I det nye Outlook: Klik på tandhjulet øverst til højre > Konti > Automatiske svar. Slå 'Automatiske svar' til, skriv din besked og vælg evt. start- og slutdato. Husk at udfylde både til personer i og uden for organisationen."
 INC300785,Teams & Møder,Baggrund i Teams,"Problem: Kan vi få firmaets baggrundsbillede i Teams? Marketing har lavet et.
@@ -1318,15 +1269,11 @@ INC301068,Fagsystemer,Kan ikke se kunder i Salesforce efter afdelingsskift,"Prob
 Løsning (IT): Rolle i Salesforce-hierarki ændret til Salg Vest. Delingsregler genberegnet."
 INC301098,Bestilling,Bestilling af headsets,"Problem: Det er sikkert noget dumt, men vi skal bruge 3 nye headsets til nye folk i Marketing
 Løsning (IT): Bestilt hos leverandør, levering 2-3 dage."
-INC301130,Netværk & VPN,Kan ikke se S-drev hjemme (igen),"Problem: Har ikke hørt noget, så jeg opretter den igen: Hej IT Kan ikke se S-drevet hjemmefra. Internet virker fint.
-Løsning (IT): Lukket som dublet af INC301037"
 INC301319,Software,Billeder i mail vises ikke,"Problem: Når jeg modtager nyhedsbreve er der kun små kasser med røde kryds hvor billederne skal være
 Løsning (IT): Forklaret: eksterne billeder downloades ikke automatisk af sikkerhedshensyn."
 INC301400,Software,Word går ned med tracked changes,"Problem: Word lukker ned hver gang jeg prøver at acceptere ændringer i en kontrakt på 80 sider
 Løsning (IT): Dokument med 2.400 korrupte kommentarer. Gemt som .rtf og tilbage til .docx. Fungerer.
 Svar til brugeren: Dokumentet var beskadiget et sted i kommentarerne. Vi har reddet det ved at konvertere det frem og tilbage – du finder den rettede udgave i samme mappe med '_rettet' i navnet."
-INC301452,Software,IT,"Problem: Beklager hvis det er et dumt spørgsmål. vores budgetfil kan ikke åbnes længere. Siger filen er beskadiget
-Svar til brugeren: Sker det på alle filer, eller kun på én bestemt?"
 INC301524,Printer,Hjemmeprinter,"Problem: Kan jeg få min printer derhjemme til at virke med arbejdscomputeren?
 Løsning (IT): Forklaret: private printere supporteres ikke, men kan tilføjes af bruger."
 INC301599,Andet,Lys i mødelokale,"Problem: Godmorgen Aircondition i Solsikken larmer Kan I ringe mig op på 84 24 29 81?
@@ -1389,17 +1336,12 @@ Løsning (IT): Konto var låst pga. gammel kode gemt på mobil (mail-app). Låst
 INC303873,Teams & Møder,Roaming,"Problem: Jeg er i Tyskland på messe og har ikke mobildata på firmatelefonen
 Løsning (IT): Bestilt rejsepakke hos teleudbyder for USA.
 Svar til brugeren: Dataroaming var slået fra på telefonen: Indstillinger > Mobildata > Dataroaming. Inden for EU er det inkluderet."
-INC303965,Netværk & VPN,Intet wifi i Fjorden,"Problem: Der er intet wifi i mødelokale Fjorden. Har prøvet at logge af og på.
-Løsning (IT): Bruger meldte tilbage at det virker efter genstart
-Svar til brugeren: Kan du prøve at genstarte og skrive hvis det fortsætter?"
 INC304009,Ny medarbejder,Elev starter,"Problem: vi har en ny elev der starter 18
 Svar til brugeren: Bjarne Holm er oprettet, og pc'en er klar. Den kan hentes i IT på første dag."
 INC304092,Printer,Printer derhjemme,"Problem: kan jeg få min printer derhjemme til at virke med arbejdscomputeren? Sendt fra Outlook til Android
 Svar til brugeren: Kære Camilla Vi supporterer ikke private printere, men du kan selv prøve at tilføje den under Indstillinger > Bluetooth og enheder > Printere og scannere. Virker det ikke, kan du printe på kontoret."
 INC304134,Printer,Printer derhjemme,"Problem: kan jeg få min printer derhjemme til at virke med arbejdscomputeren?
 Svar til brugeren: Kære Maria Vi supporterer ikke private printere, men du kan selv prøve at tilføje den under Indstillinger > Bluetooth og enheder > Printere og scannere. Virker det ikke, kan du printe på kontoret."
-INC304406,Hardware,Storskærm i mødelokale,"Problem: kan ikke få billede på storksærmen i mødelokale 1.04 når jeg sætter kablet i Sendt fra min iPhone
-Svar til brugeren: Kære Ida Er du på kontoret eller hjemme? Så ringer jeg dig op."
 INC304443,Netværk & VPN,Hjemmearbejde - ingen adgang til drev,"Problem: Den der VPN-ting virker ikke
 Løsning (IT): Bruger var ikke forbundet til VPN. Vejledning givet.
 Svar til brugeren: Drevet kræver, at du er forbundet til VPN. Klik på GlobalProtect-ikonet nede ved uret og vælg 'Connect'. Derefter kan du se S-drevet som normalt."
@@ -1496,8 +1438,6 @@ Løsning (IT): Ikke IT. Videresendt til Facility."
 INC307422,Sikkerhed,Mistanke om falsk faktura,"Problem: Vi har fået en faktura fra vores rengøringsfirma med nyt kontonummer i Litauen. Beløb 48.750 kr.
 Løsning (IT): Bekræftet falsk ved opringning til rengøringsfirma (kendt nr.). Leverandørs mailkonto kompromitteret. Økonomi og leverandør orienteret.
 Svar til brugeren: Godt fanget. Vi har ringet til rengøringsfirmaet, og fakturaen er falsk – deres mail er blevet hacket. Betal den ikke. Økonomi og rengøringsfirmaet er orienteret."
-INC307477,Hardware,HASTER: Oplader virker ikke,"Problem: Der står 'Langsom oplader' og batteriet falder alligevel
-Svar til brugeren: Tak for din henvendelse. Sker det på alle filer, eller kun på én bestemt? Hvis du har spørgsmål, eller hvis problemet opstår igen, er du altid velkommen til at skrive eller ringe på 7070 1234. Med venlig hilsen Nikolaj IT Helpdesk"
 INC307517,Andet,Gammel telefon,"Problem: Hvad skal jeg gøre med min gamle firmatelefon nu jeg har fået en ny?
 Løsning (IT): Aflever i IT. Nulstilles og sendes til certificeret genbrug.
 Svar til brugeren: Aflever den i IT, så sletter vi den og sender den til genbrug."

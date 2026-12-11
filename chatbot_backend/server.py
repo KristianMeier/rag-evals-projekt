@@ -31,6 +31,7 @@ import re
 import time
 import traceback
 import uuid
+from typing import Literal
 
 import httpx
 import uvicorn
@@ -40,7 +41,7 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from openai import AsyncOpenAI
 from psycopg2.extras import RealDictCursor
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from chatbot_backend.tilstande import STANDARD, TILSTANDE
 from evals.statistik import bootstrap_ki, parret
@@ -465,8 +466,12 @@ class Vurdering(BaseModel):
     note: str | None = None
 
 
-class Relevans(BaseModel):
-    relevant: bool | None = None  # null = fortryd mærkningen
+class Grad(BaseModel):
+    grad: int | None = Field(None, ge=0, le=2)  # 2 = kernesag, 1 = nær variant/delvis, 0 = nej, null = fortryd
+
+
+class Adfaerd(BaseModel):
+    behavior: Literal["refuse", "clarify"] | None = None  # når ingen sag løser spørgsmålet. null = fortryd
 
 
 class NySag(BaseModel):
@@ -477,20 +482,18 @@ class NySag(BaseModel):
 def gennemgang():
     return hent(
         "select k.id, k.kategori, k.emne, k.spoergsmaal, k.vurdering, k.note, k.gennemgaaet, k.trace_id, "
-        "k.claude_behavior, k.claude_note, t.status as trace_status, p.* "
+        "k.behavior, k.claude_behavior, k.claude_note, t.status as trace_status, p.*, e.par "
         "from kandidater k left join traces t on t.id = k.trace_id "
         "left join lateral (select "
         "  count(*) as pool, "
-        "  count(*) filter (where relevant is not null) as maerket, "
-        "  count(*) filter (where relevant) as relevante, "
-        "  count(*) filter (where claude_relevant) as claude_relevante, "
-        # Enighed tælles kun, hvor både du og Claude har en mening
-        "  count(*) filter (where relevant is not null and claude_relevant is not null) as sammenlignet, "
-        "  count(*) filter (where relevant and claude_relevant) as begge_ja, "
-        "  count(*) filter (where relevant = false and claude_relevant = false) as begge_nej, "
-        "  count(*) filter (where relevant = false and claude_relevant) as claude_ja_du_nej, "
-        "  count(*) filter (where relevant and claude_relevant = false) as claude_nej_du_ja "
+        "  count(*) filter (where grad is not null) as maerket, "
+        "  count(*) filter (where claude_grad = 2) as claude_kerne, "
+        "  count(*) filter (where claude_grad = 1) as claude_variant "
         "  from kandidat_pool where kandidat_id = k.id) p on true "
+        # par: hvor mange gange Claude gav grad c, og du gav grad d. Kun hvor begge har en mening
+        "left join lateral (select coalesce(json_agg(x), '[]') as par from ("
+        "  select claude_grad as c, grad as d, count(*) as n from kandidat_pool "
+        "  where kandidat_id = k.id and grad is not null and claude_grad is not null group by 1, 2) x) e on true "
         "order by k.id"
     )
 
@@ -517,7 +520,7 @@ def gennemgang_kandidat(kandidat_id: str):
             "select p.*, s.kategori, s.emne, s.content from kandidat_pool p "
             "left join helpdesk_sager s on s.sagsid = p.sagsid where p.kandidat_id = %s "
             # Claudes relevante først i Claudes rækkefølge, så resten efter bedste søgeplads
-            "order by p.claude_relevant desc nulls last, p.claude_rang, "
+            "order by p.claude_grad desc nulls last, p.claude_rang, "
             "least(coalesce(p.vektor_rang, 99), coalesce(p.ord_rang, 99), coalesce(p.model_rang, 99)), "
             "p.sagsid",
             (kandidat_id,),
@@ -538,12 +541,18 @@ def gem_vurdering(kandidat_id: str, data: Vurdering):
 
 
 @app.put("/api/gennemgang/{kandidat_id}/pool/{sagsid}")
-def gem_relevans(kandidat_id: str, sagsid: str, data: Relevans):
+def gem_grad(kandidat_id: str, sagsid: str, data: Grad):
     skriv(
-        "update kandidat_pool set relevant = %s, maerket = case when %s::boolean is null then null else now() end "
+        "update kandidat_pool set grad = %s, maerket = case when %s::int is null then null else now() end "
         "where kandidat_id = %s and sagsid = %s",
-        (data.relevant, data.relevant, kandidat_id, sagsid),
+        (data.grad, data.grad, kandidat_id, sagsid),
     )
+    return {"ok": True}
+
+
+@app.put("/api/gennemgang/{kandidat_id}/adfaerd")
+def gem_adfaerd(kandidat_id: str, data: Adfaerd):
+    skriv("update kandidater set behavior = %s where id = %s", (data.behavior, kandidat_id))
     return {"ok": True}
 
 
@@ -551,8 +560,8 @@ def gem_relevans(kandidat_id: str, sagsid: str, data: Relevans):
 def bekraeft_resten(kandidat_id: str):
     """Bekræfter Claudes forslag for alle sager til kandidaten, som du ikke har taget stilling til endnu."""
     antal = skriv(
-        "update kandidat_pool set relevant = claude_relevant, maerket = now() "
-        "where kandidat_id = %s and relevant is null and claude_relevant is not null",
+        "update kandidat_pool set grad = claude_grad, maerket = now() "
+        "where kandidat_id = %s and grad is null and claude_grad is not null",
         (kandidat_id,),
     )
     return {"ok": True, "antal": antal}
@@ -560,13 +569,13 @@ def bekraeft_resten(kandidat_id: str):
 
 @app.post("/api/gennemgang/{kandidat_id}/pool")
 def tilfoej_til_pool(kandidat_id: str, data: NySag):
-    """En relevant sag, som ingen søgemetode fandt. Den kommer i poolen uden plads og mærkes relevant."""
+    """En relevant sag, som ingen søgemetode fandt. Den kommer i poolen uden plads og mærkes som kernesag."""
     sagsid = data.sagsid.strip().upper()
     if not hent("select 1 from helpdesk_sager where sagsid = %s", (sagsid,)):
         raise HTTPException(404, f"{sagsid} findes ikke blandt de indekserede sager")
     skriv(
-        "insert into kandidat_pool (kandidat_id, sagsid, relevant, maerket) values (%s, %s, true, now()) "
-        "on conflict (kandidat_id, sagsid) do update set relevant = true, maerket = now()",
+        "insert into kandidat_pool (kandidat_id, sagsid, grad, maerket) values (%s, %s, 2, now()) "
+        "on conflict (kandidat_id, sagsid) do update set grad = 2, maerket = now()",
         (kandidat_id, sagsid),
     )
     return {"ok": True}

@@ -180,8 +180,12 @@ export class Api {
     return this.http.put('/api/gennemgang/' + id, { vurdering, note });
   }
 
-  gemRelevans(id: string, sagsid: string, relevant: boolean | null) {
-    return this.http.put(`/api/gennemgang/${id}/pool/${sagsid}`, { relevant });
+  gemGrad(id: string, sagsid: string, grad: Grad | null) {
+    return this.http.put(`/api/gennemgang/${id}/pool/${sagsid}`, { grad });
+  }
+
+  gemAdfaerd(id: string, behavior: Adfaerd | null) {
+    return this.http.put(`/api/gennemgang/${id}/adfaerd`, { behavior });
   }
 
   bekraeftResten(id: string) {
@@ -199,6 +203,10 @@ export class Api {
 
 // ---- Gennemgang af kandidater til golden dataset (trin 3) ----
 
+/** 2 = kernesag (løser samme problem), 1 = nær variant eller delvis løsning, 0 = ikke relevant */
+export type Grad = 0 | 1 | 2;
+/** Når ingen sag løser spørgsmålet: sig fra (hul i videnbasen) eller spørg ind (for vagt) */
+export type Adfaerd = 'refuse' | 'clarify';
 export type VurderingTekst = 'bestaaet' | 'ikke_bestaaet' | null;
 
 export interface KandidatKort {
@@ -211,17 +219,14 @@ export interface KandidatKort {
   gennemgaaet: string | null;
   trace_id: string | null;
   trace_status: string | null;
-  claude_behavior: 'answer' | 'refuse' | null;
+  behavior: Adfaerd | null;
+  claude_behavior: 'answer' | Adfaerd | null;
   claude_note: string | null;
   pool: number;
   maerket: number;
-  relevante: number;
-  claude_relevante: number;
-  sammenlignet: number;
-  begge_ja: number;
-  begge_nej: number;
-  claude_ja_du_nej: number;
-  claude_nej_du_ja: number;
+  claude_kerne: number;
+  claude_variant: number;
+  par: { c: Grad; d: Grad; n: number }[]; // Claude gav grad c, og du gav grad d, n gange
 }
 
 export interface PoolSag {
@@ -229,8 +234,8 @@ export interface PoolSag {
   vektor_rang: number | null;
   ord_rang: number | null;
   model_rang: number | null;
-  relevant: boolean | null;
-  claude_relevant: boolean | null;
+  grad: Grad | null;
+  claude_grad: Grad | null;
   claude_rang: number | null;
   claude_begrundelse: string | null;
   kategori: string | null;
@@ -250,7 +255,8 @@ export interface Kandidat {
   vurdering: VurderingTekst;
   note: string | null;
   gennemgaaet: string | null;
-  claude_behavior: 'answer' | 'refuse' | null;
+  behavior: Adfaerd | null;
+  claude_behavior: 'answer' | Adfaerd | null;
   claude_note: string | null;
   claude_importeret: string | null;
   forrige: string | null;

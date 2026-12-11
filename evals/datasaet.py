@@ -3,11 +3,16 @@
     docker compose run --rm app python -m evals.datasaet --udkast         # Claudes forslag, hvor du ikke har taget stilling
     docker compose run --rm app python -m evals.datasaet --version v0.1   # kræver, at du har gennemgået alt
 
-Udkastet hedder helpdesk-udkast og er kun til at prøve eval-scriptet med. En version overskrives aldrig:
-er der rettet i facit, laves en ny version, så gamle scorer stadig kan forklares.
+Udkast hedder helpdesk-udkast2, -udkast3 ... og er kun til foreløbige målinger. En fil overskrives aldrig:
+er der rettet i facit, laves en ny, så gamle scorer stadig kan forklares.
+
+Facit: relevant_doc_ids er kun kernesagerne (grad 2), og det er dem, scorerne regnes på. Nære varianter og
+delvise løsninger (grad 1) står i relevance_grades. Uden kernesager er den rigtige adfærd enten
+refuse (klart spørgsmål, men et hul i videnbasen) eller clarify (for vagt, så systemet skal spørge ind).
 
 Opdeling: hver kategori deles ligeligt mellem dev (bruges til at justere) og test (gemmes til sidst). Næsten
-ens spørgsmål holdes på samme side, så testsættet ikke lækker ind i justeringen.
+ens spørgsmål og spørgsmål med fælles kernesager holdes på samme side, så testsættet ikke lækker ind i
+justeringen. Siden gemmes i databasen (kandidater.split), så et spørgsmål aldrig skifter side senere.
 """
 
 import argparse
@@ -33,11 +38,12 @@ def hent_kandidater():
     con = forbind()
     try:
         with con, con.cursor() as cur:
-            cur.execute("select id, kilde_sagsid, kategori, spoergsmaal, trace_id, claude_note, note "
-                        "from kandidater order by id")
-            kandidater = [dict(zip(("id", "kilde", "kategori", "spoergsmaal", "trace_id", "claude_note", "note"), r))
+            cur.execute("select id, kilde_sagsid, kategori, spoergsmaal, trace_id, claude_note, note, "
+                        "behavior, claude_behavior, split from kandidater order by id")
+            kandidater = [dict(zip(("id", "kilde", "kategori", "spoergsmaal", "trace_id", "claude_note", "note",
+                                    "behavior", "claude_behavior", "split"), r))
                           for r in cur.fetchall()]
-            cur.execute("select kandidat_id, sagsid, relevant, claude_relevant from kandidat_pool "
+            cur.execute("select kandidat_id, sagsid, grad, claude_grad from kandidat_pool "
                         "order by kandidat_id, claude_rang nulls last, sagsid")
             pool = defaultdict(list)
             for kid, sagsid, dig, claude in cur.fetchall():
@@ -46,19 +52,24 @@ def hent_kandidater():
         con.close()
     for k in kandidater:
         k["pool"] = pool[k["id"]]
+        # Dit mærke vinder altid over Claudes
+        k["grader"] = {s: dig if dig is not None else claude for s, dig, claude in k["pool"]}
+        k["kerne"] = [s for s, g in k["grader"].items() if g == 2]
     return kandidater
 
 
 def grupper(kandidater):
-    """Næsten ens spørgsmål får samme gruppe (union-find over par med høj lighed)."""
+    """Spørgsmål, der ligner hinanden eller deler en kernesag, får samme gruppe."""
     v = np.array(embed([k["spoergsmaal"] for k in kandidater]))
     v /= np.linalg.norm(v, axis=1, keepdims=True)
     lighed = v @ v.T
     gruppe = list(range(len(kandidater)))
     for i in range(len(kandidater)):
         for j in range(i):
-            if lighed[i, j] >= NAESTEN_ENS:
-                logning(f"  Næsten ens ({lighed[i, j]:.2f}), holdes sammen: {kandidater[j]['id']} og {kandidater[i]['id']}")
+            faelles = set(kandidater[i]["kerne"]) & set(kandidater[j]["kerne"])
+            if lighed[i, j] >= NAESTEN_ENS or faelles:
+                logning(f"  Holdes sammen: {kandidater[j]['id']} og {kandidater[i]['id']} "
+                        f"(lighed {lighed[i, j]:.2f}, {len(faelles)} fælles kernesager)")
                 gammel, ny = gruppe[i], gruppe[j]
                 gruppe = [ny if g == gammel else g for g in gruppe]
     return gruppe
@@ -72,16 +83,33 @@ def del_op(kandidater):
     raekkefoelge = list(samlet.values())
     random.Random(SEED).shuffle(raekkefoelge)
     raekkefoelge.sort(key=len, reverse=True)  # store grupper først; de er sværest at placere
-    antal, split = Counter(), {}
+    split = {k["id"]: k["split"] for k in kandidater if k["split"]}
+    antal = Counter(split.values())
+    antal.update((k["split"], k["kategori"]) for k in kandidater if k["split"])
     for medlemmer in raekkefoelge:
+        sider = {split[k["id"]] for k in medlemmer if k["id"] in split}
+        if len(sider) > 1:  # facit er ændret, efter siderne blev valgt. At flytte et testspørgsmål ville være værre
+            logning(f"  ADVARSEL: {', '.join(k['id'] for k in medlemmer)} hører sammen, men ligger på hver sin side")
+
         def fyldt(side):
             return sum(antal[side, k["kategori"]] for k in medlemmer), antal[side]
-        side = min(("dev", "test"), key=fyldt)
+        side = sider.pop() if sider else min(("dev", "test"), key=fyldt)
         for k in medlemmer:
-            split[k["id"]] = side
-            antal[side, k["kategori"]] += 1
-            antal[side] += 1
+            if k["id"] not in split:
+                split[k["id"]] = side
+                antal[side, k["kategori"]] += 1
+                antal[side] += 1
     return split
+
+
+def gem_split(split):
+    con = forbind()
+    try:
+        with con, con.cursor() as cur:
+            for kid, side in split.items():
+                cur.execute("update kandidater set split = %s where id = %s and split is null", (side, kid))
+    finally:
+        con.close()
 
 
 def main():
@@ -101,42 +129,52 @@ def main():
     if args.version and mangler:
         raise SystemExit(f"Du mangler at gennemgå sager i {len(mangler)} kandidater: {', '.join(mangler)}")
 
-    navn = "helpdesk-udkast" if args.udkast else f"helpdesk-{args.version}"
-    sti = MAPPE / f"{navn}.jsonl"
-    if args.version and sti.exists():
+    # Uden kernesager skal det være afgjort, om systemet skal sige fra eller spørge ind
+    for k in kandidater:
+        k["adfaerd"] = "answer" if k["kerne"] else (k["behavior"] or k["claude_behavior"])
+    uafklaret = [k["id"] for k in kandidater if k["adfaerd"] not in (("answer",) if k["kerne"] else ("refuse", "clarify"))
+                 or (args.version and not k["kerne"] and not k["behavior"])]
+    if uafklaret:
+        raise SystemExit("Ingen kernesager, så vælg 'Sig fra' eller 'Spørg ind' på Gennemgang-siden for: " + ", ".join(uafklaret))
+
+    nr = 2
+    while args.udkast and (MAPPE / f"helpdesk-udkast{nr}.jsonl").exists():
+        nr += 1
+    sti = MAPPE / (f"helpdesk-udkast{nr}.jsonl" if args.udkast else f"helpdesk-{args.version}.jsonl")
+    if sti.exists():
         raise SystemExit(f"{sti.name} findes allerede. Vælg et nyt versionsnummer i stedet for at overskrive.")
 
     split = del_op(kandidater)
     linjer = []
     for k in kandidater:
-        # Dit mærke vinder altid over Claudes
-        relevante = [s for s, dig, claude in k["pool"] if (dig if dig is not None else claude)]
+        relevante, adfaerd = k["kerne"], k["adfaerd"]
+        grader = {s: g for s, g in k["grader"].items() if g}
         linjer.append({
             "id": f"helpdesk-{k['id']}",
             # Foreløbig inddeling, indtil taksonomien er lavet ud fra noterne
             "category": "happy_path" if relevante else "edge_case",
-            "subcategory": k["kategori"] if relevante else "unanswerable",
+            "subcategory": {"answer": k["kategori"], "refuse": "unanswerable", "clarify": "ambiguous"}[adfaerd],
             "input": {"question": k["spoergsmaal"]},
-            "expected": {"behavior": "answer" if relevante else "refuse", "relevant_doc_ids": relevante},
-            "scorers": SCORERE if relevante else ["refusal"],
+            "expected": {"behavior": adfaerd, "relevant_doc_ids": relevante, "relevance_grades": grader},
+            "scorers": {"answer": SCORERE, "refuse": ["refusal"], "clarify": ["clarification"]}[adfaerd],
             "source": "production",
             "reviewed": k["id"] not in mangler,
             "severity": "medium",
             "split": split[k["id"]],
             "status": "active",
-            "depends_on": relevante,
+            "depends_on": list(grader),
             "added": date.today().isoformat(),
             "trace_id": k["trace_id"] or "",
             "notes": k["note"] or k["claude_note"] or f"Frasorteret sag {k['kilde']} ({k['kategori']}).",
         })
+    gem_split(split)
     MAPPE.mkdir(exist_ok=True)
     sti.write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in linjer), encoding="utf-8", newline="\n")
 
     logning(f"{len(linjer)} cases skrevet til evals/datasaet/{sti.name}")
     for side in ("dev", "test"):
         cases = [c for c in linjer if c["split"] == side]
-        refuse = sum(c["expected"]["behavior"] == "refuse" for c in cases)
-        logning(f"  {side}: {len(cases)} cases ({len(cases) - refuse} med facit til søgning, {refuse} uden svar)")
+        logning(f"  {side}: {len(cases)} cases {dict(Counter(c['expected']['behavior'] for c in cases))}")
     if mangler:
         logning(f"  UDKAST: {len(mangler)} af {len(linjer)} cases bygger helt eller delvist på Claudes forslag, som du ikke har bekræftet")
 

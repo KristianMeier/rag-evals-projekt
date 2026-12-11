@@ -163,7 +163,7 @@ create table if not exists indlaesninger (
 ---------------------------------------------------------------------------------------------------
 -- GENNEMGANG: kandidater til golden dataset (trin 3)
 -- 1. evals/kandidater.py vælger frasorterede help desk-sager og kører dem gennem systemet
--- 2. Du læser svaret og skriver en note (fejlanalyse), og mærker søgetræffene relevant / ikke relevant
+-- 2. Du læser svaret og skriver en note (fejlanalyse), og bekræfter eller retter Claudes forslag til facit
 -- 3. De godkendte bliver til datasættet helpdesk-v0.1
 ---------------------------------------------------------------------------------------------------
 
@@ -183,24 +183,27 @@ create table if not exists kandidater (
 );
 
 -- Pooling: de bedste træf fra flere søgemetoder samlet, så facit bliver (næsten) komplet.
--- Du mærker hver sag relevant eller ikke relevant. De relevante bliver relevant_doc_ids i datasættet.
+-- Hver sag får en grad:  2 = kernesag (løser samme problem)  1 = nær variant eller delvis løsning  0 = ikke relevant
+-- Kernesagerne bliver relevant_doc_ids i datasættet; 1 og 2 står i relevance_grades.
 create table if not exists kandidat_pool (
     kandidat_id  text not null references kandidater(id) on delete cascade,
     sagsid       text not null,
     vektor_rang  int,          -- plads i vektorsøgning på spørgsmålet (bge-m3), hvis i top 5
     ord_rang     int,          -- plads i ordsøgning (Postgres fuldtekst), hvis i top 5
     model_rang   int,          -- bedste plads i modellens egne søgninger, hvis i top 5
-    relevant     boolean,      -- null = ikke mærket endnu
+    grad         smallint check (grad between 0 and 2),  -- dit mærke. null = ikke mærket endnu
     maerket      timestamptz,
     primary key (kandidat_id, sagsid)
 );
 
 -- Claudes forslag (Claude Cowork, se evals/claude/prompt.md). Ligger adskilt fra dine egne mærker,
 -- så vi kan måle, hvor ofte du er enig med Claude. Indlæses med evals/importer_claude.py
-alter table kandidater add column if not exists claude_behavior   text;         -- answer | refuse
+alter table kandidater add column if not exists claude_behavior   text;         -- answer | refuse | clarify
 alter table kandidater add column if not exists claude_note       text;         -- fx et hul i videnbasen
 alter table kandidater add column if not exists claude_importeret timestamptz;
-alter table kandidat_pool add column if not exists claude_relevant    boolean;  -- Claudes forslag. null = Claude har ikke set den
+alter table kandidater add column if not exists behavior          text;         -- dit valg, når ingen sag løser det: refuse | clarify
+alter table kandidat_pool add column if not exists grad               smallint check (grad between 0 and 2);
+alter table kandidat_pool add column if not exists claude_grad        smallint;  -- Claudes forslag 0-2. null = Claude har ikke set den
 alter table kandidat_pool add column if not exists claude_rang        int;      -- Claudes rækkefølge (1 = mest brugbar)
 alter table kandidat_pool add column if not exists claude_begrundelse text;
 
@@ -237,3 +240,6 @@ alter table soege_traef add column if not exists rerank_score double precision; 
 alter table soegninger add column if not exists eval_koersel_id int references eval_koersler(id) on delete cascade;
 alter table soegninger add column if not exists testcase_id     text;
 create index if not exists soegninger_eval_idx on soegninger (eval_koersel_id, testcase_id);
+
+-- Spørgsmålets side (dev | test) ligger fast, når den først er valgt, så intet flytter sig mellem to versioner
+alter table kandidater add column if not exists split text;

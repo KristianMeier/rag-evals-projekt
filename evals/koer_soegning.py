@@ -3,7 +3,7 @@
 Hvert testspørgsmål sendes direkte til søgningen, som det står. (I chatten omformulerer modellen det først. Det
 måles ikke her, så en ændring i scoren kan kun komme fra søgningen.)
 
-    docker compose run --rm app python -m evals.koer_soegning helpdesk-udkast                   # alle fire, udviklingssættet
+    docker compose run --rm app python -m evals.koer_soegning helpdesk-udkast2                  # alle fire, udviklingssættet
     docker compose run --rm app python -m evals.koer_soegning helpdesk-v0.1 --split test        # kun til sidst!
     docker compose run --rm app python -m evals.koer_soegning helpdesk-v0.1 --kun hybrid
 
@@ -15,7 +15,8 @@ Scorere (0 til 1, regnet pr. spørgsmål):
     mrr               1 / pladsen for den første relevante sag blandt de 20 hentede (0, hvis ingen)
     recall_at_20      andel af de relevante, der overhovedet blev hentet. Loftet for, hvad en reranker kan redde
 
-Spørgsmål, der ikke kan besvares (refuse), har intet at finde og måles ikke her.
+"Relevant" er kernesagerne (relevant_doc_ids). Nære varianter tæller hverken for eller imod, men vises i forklaringen.
+Spørgsmål uden kernesager (refuse og clarify) har intet at finde og måles ikke her.
 """
 
 import argparse
@@ -62,9 +63,9 @@ def scor(fundet, relevante):
     }
 
 
-def forklar(fundet, relevante):
+def forklar(fundet, relevante, grader):
     """Vises, når man klikker på en score i Angular."""
-    linjer = [f"{i}. {s} {'✓ relevant' if s in relevante else '✗'}" for i, s in enumerate(fundet[:K], start=1)]
+    linjer = [f"{i}. {s} {'✓ kernesag' if s in relevante else '~ nær variant' if s in grader else '✗'}" for i, s in enumerate(fundet[:K], start=1)]
     for s in relevante:
         if s not in fundet[:K]:
             linjer.append(f"Ikke i top {K}: {s} " + (f"(plads {fundet.index(s) + 1})" if s in fundet else "(slet ikke hentet)"))
@@ -97,7 +98,7 @@ def koer_case(case, metode, reranker, koersel_id):
         return [k["raekke"][0] for k in kandidater], None
 
 
-def koer(con, navn, cases, datasaet, split, filhash, antal_indekseret):
+def koer(con, navn, maerkat, cases, datasaet, split, filhash, antal_indekseret):
     metode, reranker = KOMBINATIONER[navn]
     konfiguration = {
         "type": "soegning alene", "split": split, "soegemetode": metode, "reranker": soegning.RERANKERE.get(reranker),
@@ -107,7 +108,7 @@ def koer(con, navn, cases, datasaet, split, filhash, antal_indekseret):
     with con, con.cursor() as cur:
         cur.execute(
             "insert into eval_koersler (navn, beskrivelse, dataset_version, konfiguration) values (%s, %s, %s, %s) returning id",
-            (navn, f"Søgning alene, {split}-sættet ({len(cases)} cases med facit)", datasaet, Json(konfiguration)),
+            (f"{navn} · {maerkat}" if maerkat else navn, f"Søgning alene, {split}-sættet ({len(cases)} cases med facit)", datasaet, Json(konfiguration)),
         )
         koersel_id = cur.fetchone()[0]
     try:
@@ -119,7 +120,7 @@ def koer(con, navn, cases, datasaet, split, filhash, antal_indekseret):
                 relevante = case["expected"]["relevant_doc_ids"]
                 # En fejlet søgning får score null, ikke 0: den siger noget om netværket, ikke om søgemetoden
                 scorer = scor(fundet, relevante) if fejl is None else dict.fromkeys(scor([], relevante))
-                tekst = forklar(fundet, relevante) if fejl is None else f"Søgningen fejlede: {fejl}"
+                tekst = forklar(fundet, relevante, case["expected"].get("relevance_grades", {})) if fejl is None else f"Søgningen fejlede: {fejl}"
                 for s, v in scorer.items():
                     cur.execute("insert into eval_resultater (koersel_id, testcase_id, scorer, score, begrundelse) "
                                 "values (%s, %s, %s, %s, %s)", (koersel_id, case["id"], s, v, tekst))
@@ -142,6 +143,7 @@ def main():
     parser.add_argument("datasaet", help="Navnet på filen i evals/datasaet uden .jsonl, fx helpdesk-v0.1")
     parser.add_argument("--split", choices=["dev", "test", "alle"], default="dev")
     parser.add_argument("--kun", choices=list(KOMBINATIONER), nargs="+", help="Kør kun nogle af kombinationerne")
+    parser.add_argument("--maerkat", help="Føjes til kørslens navn, fx '706 sager', når andet end søgemetoden er ændret")
     args = parser.parse_args()
 
     indhold = (MAPPE / f"{args.datasaet}.jsonl").read_bytes()
@@ -157,7 +159,7 @@ def main():
             cur.execute(f"select sagsid from {TABEL}")
             indekserede = {r[0] for r in cur.fetchall()}
         # Peger facit på en sag, der er forsvundet ved en genindlæsning, ville søgningen blive straffet uretfærdigt
-        vaek = {s for c in cases for s in c["expected"]["relevant_doc_ids"]} - indekserede
+        vaek = {s for c in cases for s in c["depends_on"]} - indekserede
         if vaek:
             raise SystemExit(f"Facit peger på sager, der ikke er i indekset længere: {', '.join(sorted(vaek))}")
 
@@ -167,7 +169,7 @@ def main():
         resultater = {}
         for navn in args.kun or KOMBINATIONER:
             logning(f"Kører {navn} ...")
-            resultater[navn] = koer(con, navn, cases, args.datasaet, args.split,
+            resultater[navn] = koer(con, navn, args.maerkat, cases, args.datasaet, args.split,
                                     hashlib.sha256(indhold).hexdigest()[:12], len(indekserede))
     finally:
         con.close()

@@ -14,7 +14,7 @@ Hvad scriptet gør:
 Kør (backenden skal køre):
     docker compose run --rm app python -m evals.kandidater                # 60 kandidater
     docker compose run --rm app python -m evals.kandidater --antal 30
-    docker compose run --rm app python -m evals.kandidater --forfra       # sletter tidligere kandidater og mærkning
+    docker compose run --rm app python -m evals.kandidater --forfra       # nye kandidater; stopper, hvis du har mærket noget
     docker compose run --rm app python -m evals.kandidater --kun-fejlede  # spørg igen, hvor svaret fejlede
 """
 
@@ -26,6 +26,7 @@ import re
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import httpx
 
@@ -169,10 +170,24 @@ def koer_fejlede_igen(con):
             logning(f"  {kandidat_id}: {status}")
 
 
+def arkiver_svar():
+    """Flytter Claudes gamle svarfiler væk. kand-001 bliver et nyt spørgsmål, men importen matcher kun på id, så
+    ellers ville de gamle svar lydløst blive lagt på de nye spørgsmål."""
+    mappe = Path(__file__).resolve().parent / "claude"
+    svar = sorted(mappe.glob("svar*.jsonl"))
+    if svar:
+        arkiv = mappe / "arkiv" / time.strftime("%Y%m%d-%H%M%S")
+        arkiv.mkdir(parents=True)
+        for fil in svar:
+            fil.rename(arkiv / fil.name)
+        logning(f"{len(svar)} gamle svarfiler flyttet til evals/claude/arkiv/{arkiv.name}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--antal", type=int, default=60)
     parser.add_argument("--forfra", action="store_true", help="Slet tidligere kandidater og al mærkning af dem")
+    parser.add_argument("--slet-mine-maerker", action="store_true", help="Sammen med --forfra: slet også dine egne mærker")
     parser.add_argument("--kun-fejlede", action="store_true",
                         help="Spørg kun igen for kandidater, hvis svar fejlede. Mærkningen bevares")
     args = parser.parse_args()
@@ -192,6 +207,13 @@ def main():
             findes = cur.fetchone()[0]
             if findes and not args.forfra:
                 raise SystemExit(f"Der er allerede {findes} kandidater. Brug --forfra for at slette dem og starte igen.")
+            cur.execute("select (select count(*) from kandidat_pool where grad is not null) + (select count(*) "
+                        "from kandidater where vurdering is not null or note is not null or behavior is not null)")
+            mine = cur.fetchone()[0]
+            if mine and not args.slet_mine_maerker:
+                raise SystemExit(f"Du har sat {mine} mærker og noter, som ville blive slettet. De ligger kun i databasen. "
+                                 "Er du sikker, så tilføj --slet-mine-maerker.")
+            arkiver_svar()
             cur.execute("delete from kandidater")
 
         valgte = vaelg(args.antal)
