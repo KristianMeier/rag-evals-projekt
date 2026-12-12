@@ -35,9 +35,7 @@ def _skriv(sti, kolonner, raekker):
 def _hent(sql):
     con = forbind()
     try:
-        with con, con.cursor() as cur:
-            cur.execute(sql)
-            return cur.fetchall()
+        return con.execute(sql).fetchall()
     finally:
         con.close()
 

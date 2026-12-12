@@ -26,11 +26,9 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from psycopg2.extras import Json
-
 from evals.statistik import bootstrap_ki, parret
 from faelles import soegning
-from faelles.db import forbind
+from faelles.db import forbind, til_json
 from faelles.llm import EMBED_MODEL
 from faelles.logning import log_soegning, logning
 
@@ -105,33 +103,32 @@ def koer(con, navn, maerkat, cases, datasaet, split, filhash, antal_indekseret):
         "embed_model": EMBED_MODEL, "k": K, "hentet": soegning.HENT, "rrf_k": soegning.RRF_K if metode == "hybrid" else None,
         "indekserede_sager": antal_indekseret, "datasaet_sha256": filhash,
     }
-    with con, con.cursor() as cur:
-        cur.execute(
-            "insert into eval_koersler (navn, beskrivelse, dataset_version, konfiguration) values (%s, %s, %s, %s) returning id",
-            (f"{navn} · {maerkat}" if maerkat else navn, f"Søgning alene, {split}-sættet ({len(cases)} cases med facit)", datasaet, Json(konfiguration)),
-        )
-        koersel_id = cur.fetchone()[0]
+    with con:
+        koersel_id = con.execute(
+            "insert into eval_koersler (navn, beskrivelse, dataset_version, konfiguration) values (?, ?, ?, ?)",
+            (f"{navn} · {maerkat}" if maerkat else navn, f"Søgning alene, {split}-sættet ({len(cases)} cases med facit)", datasaet, til_json(konfiguration)),
+        ).lastrowid
     try:
         with ThreadPoolExecutor(SAMTIDIGE) as pulje:
             svar = list(pulje.map(lambda c: koer_case(c, metode, reranker, koersel_id), cases))
         resultater = {}
-        with con, con.cursor() as cur:
+        with con:
             for case, (fundet, fejl) in zip(cases, svar):
                 relevante = case["expected"]["relevant_doc_ids"]
                 # En fejlet søgning får score null, ikke 0: den siger noget om netværket, ikke om søgemetoden
                 scorer = scor(fundet, relevante) if fejl is None else dict.fromkeys(scor([], relevante))
                 tekst = forklar(fundet, relevante, case["expected"].get("relevance_grades", {})) if fejl is None else f"Søgningen fejlede: {fejl}"
                 for s, v in scorer.items():
-                    cur.execute("insert into eval_resultater (koersel_id, testcase_id, scorer, score, begrundelse) "
-                                "values (%s, %s, %s, %s, %s)", (koersel_id, case["id"], s, v, tekst))
+                    con.execute("insert into eval_resultater (koersel_id, testcase_id, scorer, score, begrundelse) "
+                                "values (?, ?, ?, ?, ?)", (koersel_id, case["id"], s, v, tekst))
                 if fejl is None:
                     resultater[case["id"]] = scorer
             fejlede = len(cases) - len(resultater)
-            cur.execute("update eval_koersler set status = %s, faerdig = now() where id = %s",
+            con.execute("update eval_koersler set status = ?, faerdig = nu() where id = ?",
                         ("fejl" if fejlede else "faerdig", koersel_id))
     except BaseException:
-        with con, con.cursor() as cur:
-            cur.execute("update eval_koersler set status = 'fejl', faerdig = now() where id = %s", (koersel_id,))
+        with con:
+            con.execute("update eval_koersler set status = 'fejl', faerdig = nu() where id = ?", (koersel_id,))
         raise
     if fejlede:
         logning(f"  ADVARSEL: {fejlede} af {len(cases)} søgninger fejlede i '{navn}'. Kørslen er markeret som fejl")
@@ -155,9 +152,8 @@ def main():
 
     con = forbind()
     try:
-        with con, con.cursor() as cur:
-            cur.execute(f"select sagsid from {TABEL}")
-            indekserede = {r[0] for r in cur.fetchall()}
+        with con:
+            indekserede = {r[0] for r in con.execute(f"select sagsid from {TABEL}")}
         # Peger facit på en sag, der er forsvundet ved en genindlæsning, ville søgningen blive straffet uretfærdigt
         vaek = {s for c in cases for s in c["depends_on"]} - indekserede
         if vaek:

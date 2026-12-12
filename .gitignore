@@ -1,5 +1,6 @@
 .env
-log/
 .venv/
 __pycache__/
 indlaesning/help_desk/udtraek/
+# SQLites midlertidige fil, mens der skrives. Selve databasen (data/rag.db) skal med i git
+data/*.db-*

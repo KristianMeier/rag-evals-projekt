@@ -34,7 +34,7 @@ interface Samtale {
       </p>
       <p>
         <strong>Søgning:</strong> <em>Vektor</em> finder tekster med samme betydning (bge-m3).
-        <em>Hybrid</em> kører også en ordsøgning (Postgres fuldtekst) og smelter de to lister sammen med RRF,
+        <em>Hybrid</em> kører også en ordsøgning (BM25) og smelter de to lister sammen med RRF,
         så eksakte ord som printernavne og fejlkoder også bliver fundet.
         <strong>Reranker:</strong> Søgningen henter {{ valg.value()?.hent ?? 20 }} kandidater, og rerankeren læser spørgsmålet
         og hver kandidat sammen og sorterer dem igen. Modellen får de 5 bedste.

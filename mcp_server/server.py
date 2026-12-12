@@ -1,7 +1,7 @@
 """MCP-server, der giver OpenWebUI (og andre MCP-klienter) værktøjer til at søge i
 ISO 42001-dokumenterne (soeg_iso_procedurer) og i løste help desk-sager (soeg_helpdesk_sager).
 
-Start fra projektmappen:  uv run python -m mcp_server.server
+Startes af start_alle.py i containeren app (docker compose up)
 Transport: Streamable HTTP på http://localhost:7862/mcp
 Adgang:    Authorization: Bearer <MCP_TOKEN fra .env>
 """

@@ -1,6 +1,6 @@
 """Konverterer Word-filer (.docx) i indlaesning/iso/iso_files til markdown-filer ved siden af dem.
 
-Start fra projektmappen:  uv run python -m indlaesning.iso.konverter_docx
+Start: se README ("Data"). Word-filerne er ikke i imaget, så mappen skal deles med containeren
 Se markdown-filerne igennem, og kør derefter indlæsningen (indlaesning.iso.indlaes), som kun læser .md.
 """
 

@@ -1,4 +1,4 @@
-"""Indlæser help desk-sager fra CSV-filer i pgvector med bge-m3.
+"""Indlæser help desk-sager fra CSV-filer i databasen med bge-m3.
 
 Ubrugelige sager sorteres fra (se reglerne nedenfor). Før der embeddes, skrives to filer til udtraek\\:
     til_embedding.csv   præcis de tekster, der embeddes (embed_tekst) og gemmes (content)
@@ -15,7 +15,8 @@ import time
 import traceback
 from pathlib import Path
 
-from faelles import llm
+from faelles import llm, soegning
+from faelles.db import forbind
 from faelles.logning import log_indlaesning, logning
 
 MAPPE = Path(__file__).resolve().parent
@@ -191,37 +192,17 @@ def main(kun_udtraek=False):
         return
 
     llm.tjek_model()
-    con = llm.forbind()
+    # Alle vektorer hentes først, så databasen kun er låst et øjeblik, og der kan søges imens
+    vektorer = []
+    for i in range(0, len(beholdte), BATCH):
+        batch = beholdte[i : i + BATCH]
+        vektorer += llm.embed([s["embed_tekst"] for s in batch])
+        print(f"  {min(i + BATCH, len(beholdte))}/{len(beholdte)}")  # kun i konsollen
+    con = forbind()
     try:
-        with con.cursor() as cur:
-            cur.execute(
-                f"""
-                create table if not exists {TABEL} (
-                    id serial primary key,
-                    sagsid text not null,
-                    kategori text,
-                    emne text,
-                    content text not null,
-                    embedding vector({llm.DIMENSION})
-                )
-                """
-            )
-            cur.execute(f"truncate table {TABEL}")
-            for i in range(0, len(beholdte), BATCH):
-                batch = beholdte[i : i + BATCH]
-                vektorer = llm.embed([s["embed_tekst"] for s in batch])
-                for s, vektor in zip(batch, vektorer):
-                    cur.execute(
-                        f"insert into {TABEL} (sagsid, kategori, emne, content, embedding)"
-                        " values (%s, %s, %s, %s, %s::vector)",
-                        (s["SagsID"], s["Kategori"], s["Emne"], s["content"], vektor),
-                    )
-                print(f"  {min(i + BATCH, len(beholdte))}/{len(beholdte)}")  # kun i konsollen
-        con.commit()
-    except Exception:
-        con.rollback()  # truncate rulles også tilbage, så de gamle data bevares
-        logning("Fejl under indsættelse. Ændringerne er rullet tilbage, og tabellen er uændret.")
-        raise
+        with con:  # én transaktion: går noget galt, bevares de gamle data
+            soegning.gem_raekker(con, TABEL, ("sagsid", "kategori", "emne", "content"),
+                                 zip([(s["SagsID"], s["Kategori"], s["Emne"], s["content"]) for s in beholdte], vektorer, strict=True))
     finally:
         con.close()
     logning(f"Help desk-indlæsning færdig: {len(beholdte)} sager indsat på {time.time() - start_tid:.0f} sekunder.")

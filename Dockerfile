@@ -13,6 +13,6 @@ RUN uv sync --locked --no-install-project --no-dev
 
 COPY . .
 
-# MCP-server, chatbot-frontend og chatbot-backend
-EXPOSE 7862 7864 7865
+# MCP-server og chatbot-backend (siden kører i containeren web)
+EXPOSE 7862 7865
 CMD ["python", "start_alle.py"]

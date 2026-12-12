@@ -40,7 +40,6 @@ from fastapi.responses import JSONResponse
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from openai import AsyncOpenAI
-from psycopg2.extras import RealDictCursor
 from pydantic import BaseModel, Field
 
 from chatbot_backend.tilstande import STANDARD, TILSTANDE
@@ -296,25 +295,50 @@ async def spoerg(data: Spoergsmaal):
 # en tråd, så de ikke blokerer spørgsmål, der er i gang.
 # -------------------------------------------------------------------------------------------------
 
-SOEGNINGER_MED_TRAEF = """
-    select s.*, coalesce(json_agg(t order by t.rang) filter (where t.rang is not null), '[]') as traef
-    from soegninger s left join soege_traef t on t.soegning_id = s.id
+SOEGNINGER = """
+    select * from soegninger
     {hvor}
-    group by s.id
-    order by s.tid {orden}
-    limit %s
+    order by tid {orden}, id {orden}
+    limit ?
 """
+
+
+# SQLite har ikke egne typer til JSON og ja/nej, så de to slags kolonner oversættes her
+JSON_KOLONNER = {"kilder", "konfiguration", "vaerktoejskald", "argumenter"}
+JA_NEJ_KOLONNER = {"tilladt", "dublet"}
 
 
 def hent(sql, parametre=()):
     """Kører en select og returnerer rækkerne som dicts."""
     con = forbind()
     try:
-        with con.cursor(cursor_factory=RealDictCursor) as cur:
-            cur.execute(sql, parametre)
-            return cur.fetchall()
+        svar = con.execute(sql, parametre)
+        kolonner = [k[0] for k in svar.description]
+        raekker = [dict(zip(kolonner, r)) for r in svar.fetchall()]
     finally:
         con.close()
+    for r in raekker:
+        for k, v in r.items():
+            if v is not None and k in JSON_KOLONNER:
+                r[k] = json.loads(v)
+            elif v is not None and k in JA_NEJ_KOLONNER:
+                r[k] = bool(v)
+    return raekker
+
+
+def liste(vaerdier):
+    """En Python-liste til SQL: where x in (select value from json_each(?))"""
+    return json.dumps(list(vaerdier))
+
+
+def hent_soegninger(hvor, orden, parametre):
+    """Søgninger, hver med sine træf i rækkefølge."""
+    raekker = hent(SOEGNINGER.format(hvor=hvor, orden=orden), parametre)
+    traef = {s["id"]: [] for s in raekker}
+    for t in hent("select * from soege_traef where soegning_id in (select value from json_each(?)) "
+                  "order by soegning_id, rang", (liste(traef),)):
+        traef[t["soegning_id"]].append(t)
+    return [{**s, "traef": traef[s["id"]]} for s in raekker]
 
 
 @app.get("/api/tilstande")
@@ -343,8 +367,8 @@ def oversigt():
         )[0],
         "soegninger": hent("select count(*) as antal from soegninger")[0]["antal"],
         "indlaesninger": hent(
-            "select distinct on (tabel) tabel, tid, antal, frasorteret, embed_model from indlaesninger "
-            "where fejl is null order by tabel, tid desc"
+            "select tabel, tid, antal, frasorteret, embed_model from indlaesninger where id in "
+            "(select max(id) from indlaesninger where fejl is null group by tabel) order by tabel"
         ),
         "data": hent(
             "select 'iso_procedure' as tabel, count(*) as antal from iso_procedure "
@@ -359,28 +383,27 @@ def traces(limit: int = 200, kilde: str | None = None, tilstand: str | None = No
         "select id, tid, kilde, tilstand, spoergsmaal, status, ms_ialt, antal_modelkald, antal_vaerktoejskald, "
         "tokens_ind, tokens_ud, pris_usd, chat_model, prompt_hash, eval_koersel_id, testcase_id, "
         "soegemetode, reranker "
-        "from traces where (%s::text is null or kilde = %s) and (%s::text is null or tilstand = %s) "
-        "order by tid desc limit %s",
+        "from traces where (? is null or kilde = ?) and (? is null or tilstand = ?) "
+        "order by tid desc limit ?",
         (kilde, kilde, tilstand, tilstand, min(limit, 1000)),
     )
 
 
 @app.get("/api/traces/{trace_id}")
 def trace(trace_id: str):
-    raekker = hent("select * from traces where id = %s", (trace_id,))
+    raekker = hent("select * from traces where id = ?", (trace_id,))
     if not raekker:
         raise HTTPException(404, f"Intet trace med id {trace_id}")
     return {
         **raekker[0],
-        "trin": hent("select * from trace_trin where trace_id = %s order by nr", (trace_id,)),
-        "soegninger": hent(SOEGNINGER_MED_TRAEF.format(hvor="where s.trace_id = %s", orden="asc"),
-                           (trace_id, 100)),
+        "trin": hent("select * from trace_trin where trace_id = ? order by nr", (trace_id,)),
+        "soegninger": hent_soegninger("where trace_id = ?", "asc", (trace_id, 100)),
     }
 
 
 @app.get("/api/soegninger")
 def soegninger(limit: int = 200):
-    return hent(SOEGNINGER_MED_TRAEF.format(hvor="", orden="desc"), (min(limit, 1000),))
+    return hent_soegninger("", "desc", (min(limit, 1000),))
 
 
 @app.get("/api/indlaesninger")
@@ -392,7 +415,7 @@ def scores_pr_koersel(koersel_ids):
     """{kørsel-id: {scorer: {testcase-id: score}}}. Fejlede søgninger (score null) er ikke med."""
     ud = {}
     for r in hent("select koersel_id, scorer, testcase_id, score from eval_resultater "
-                  "where koersel_id = any(%s) and score is not null", (koersel_ids,)):
+                  "where koersel_id in (select value from json_each(?)) and score is not null", (liste(koersel_ids),)):
         ud.setdefault(r["koersel_id"], {}).setdefault(r["scorer"], {})[r["testcase_id"]] = r["score"]
     return ud
 
@@ -414,22 +437,20 @@ def eval_sammenlign(a: int, b: int):
 def eval_koersler():
     koersler = hent(
         "select k.*, (select count(distinct testcase_id) from eval_resultater r where r.koersel_id = k.id) "
-        "as antal_testcases, (select json_object_agg(scorer, json_build_object('gennemsnit', gns, 'antal', n)) "
-        "from (select scorer, avg(score) as gns, count(score) as n from eval_resultater r "
-        "where r.koersel_id = k.id group by scorer) x) as scores "
-        "from eval_koersler k order by k.tid desc"
+        "as antal_testcases from eval_koersler k order by k.tid desc"
     )
     pr_koersel = scores_pr_koersel([k["id"] for k in koersler])
     for k in koersler:
+        k["scores"] = {}
         for scorer, cases in pr_koersel.get(k["id"], {}).items():
-            _, nedre, oevre = bootstrap_ki(list(cases.values()))
-            k["scores"][scorer].update(nedre=nedre, oevre=oevre)
+            gennemsnit, nedre, oevre = bootstrap_ki(list(cases.values()))
+            k["scores"][scorer] = {"gennemsnit": gennemsnit, "antal": len(cases), "nedre": nedre, "oevre": oevre}
     return koersler
 
 
 @app.get("/api/eval/koersler/{koersel_id}")
 def eval_koersel(koersel_id: int):
-    raekker = hent("select * from eval_koersler where id = %s", (koersel_id,))
+    raekker = hent("select * from eval_koersler where id = ?", (koersel_id,))
     if not raekker:
         raise HTTPException(404, f"Ingen eval-kørsel med id {koersel_id}")
     return {
@@ -439,7 +460,7 @@ def eval_koersel(koersel_id: int):
             "select r.*, coalesce(t.spoergsmaal, (select s.soegetekst from soegninger s "
             "where s.eval_koersel_id = r.koersel_id and s.testcase_id = r.testcase_id limit 1)) as spoergsmaal, t.svar "
             "from eval_resultater r left join traces t on t.id = r.trace_id "
-            "where r.koersel_id = %s order by r.testcase_id, r.scorer",
+            "where r.koersel_id = ? order by r.testcase_id, r.scorer",
             (koersel_id,),
         ),
     }
@@ -454,9 +475,8 @@ def skriv(sql, parametre=()):
     """Kører en insert/update og returnerer antal berørte rækker."""
     con = forbind()
     try:
-        with con, con.cursor() as cur:
-            cur.execute(sql, parametre)
-            return cur.rowcount
+        with con:
+            return con.execute(sql, parametre).rowcount
     finally:
         con.close()
 
@@ -480,48 +500,47 @@ class NySag(BaseModel):
 
 @app.get("/api/gennemgang")
 def gennemgang():
-    return hent(
+    kandidater = hent(
         "select k.id, k.kategori, k.emne, k.spoergsmaal, k.vurdering, k.note, k.gennemgaaet, k.trace_id, "
-        "k.behavior, k.claude_behavior, k.claude_note, t.status as trace_status, p.*, e.par "
+        "k.behavior, k.claude_behavior, k.claude_note, t.status as trace_status, "
+        "count(p.sagsid) as pool, count(p.grad) as maerket, "
+        "count(*) filter (where p.claude_grad = 2) as claude_kerne, "
+        "count(*) filter (where p.claude_grad = 1) as claude_variant "
         "from kandidater k left join traces t on t.id = k.trace_id "
-        "left join lateral (select "
-        "  count(*) as pool, "
-        "  count(*) filter (where grad is not null) as maerket, "
-        "  count(*) filter (where claude_grad = 2) as claude_kerne, "
-        "  count(*) filter (where claude_grad = 1) as claude_variant "
-        "  from kandidat_pool where kandidat_id = k.id) p on true "
-        # par: hvor mange gange Claude gav grad c, og du gav grad d. Kun hvor begge har en mening
-        "left join lateral (select coalesce(json_agg(x), '[]') as par from ("
-        "  select claude_grad as c, grad as d, count(*) as n from kandidat_pool "
-        "  where kandidat_id = k.id and grad is not null and claude_grad is not null group by 1, 2) x) e on true "
-        "order by k.id"
+        "left join kandidat_pool p on p.kandidat_id = k.id group by k.id order by k.id"
     )
+    # par: hvor mange gange Claude gav grad c, og du gav grad d. Kun hvor begge har en mening
+    par = {k["id"]: [] for k in kandidater}
+    for r in hent("select kandidat_id, claude_grad as c, grad as d, count(*) as n from kandidat_pool "
+                  "where grad is not null and claude_grad is not null group by 1, 2, 3"):
+        par[r.pop("kandidat_id")].append(r)
+    return [{**k, "par": par[k["id"]]} for k in kandidater]
 
 
 @app.get("/api/gennemgang/{kandidat_id}")
 def gennemgang_kandidat(kandidat_id: str):
-    raekker = hent("select * from kandidater where id = %s", (kandidat_id,))
+    raekker = hent("select * from kandidater where id = ?", (kandidat_id,))
     if not raekker:
         raise HTTPException(404, f"Ingen kandidat med id {kandidat_id}")
     k = raekker[0]
     ids = [r["id"] for r in hent("select id from kandidater order by id")]
     i = ids.index(kandidat_id)
-    trace = hent("select id, status, svar, kilder, ms_ialt, fejl from traces where id = %s", (k["trace_id"],))
+    trace = hent("select id, status, svar, kilder, ms_ialt, fejl from traces where id = ?", (k["trace_id"],))
     return {
         **k,
         "forrige": ids[i - 1] if i > 0 else None,
         "naeste": ids[i + 1] if i + 1 < len(ids) else None,
         "trace": trace[0] if trace else None,
         "modellens_soegninger": hent(
-            "select soegetekst, vaerktoej from soegninger where trace_id = %s order by id", (k["trace_id"],)
+            "select soegetekst, vaerktoej from soegninger where trace_id = ? order by id", (k["trace_id"],)
         ),
         # Bedste plads på tværs af metoderne først
         "pool": hent(
             "select p.*, s.kategori, s.emne, s.content from kandidat_pool p "
-            "left join helpdesk_sager s on s.sagsid = p.sagsid where p.kandidat_id = %s "
+            "left join helpdesk_sager s on s.sagsid = p.sagsid where p.kandidat_id = ? "
             # Claudes relevante først i Claudes rækkefølge, så resten efter bedste søgeplads
             "order by p.claude_grad desc nulls last, p.claude_rang, "
-            "least(coalesce(p.vektor_rang, 99), coalesce(p.ord_rang, 99), coalesce(p.model_rang, 99)), "
+            "min(coalesce(p.vektor_rang, 99), coalesce(p.ord_rang, 99), coalesce(p.model_rang, 99)), "
             "p.sagsid",
             (kandidat_id,),
         ),
@@ -533,8 +552,8 @@ def gem_vurdering(kandidat_id: str, data: Vurdering):
     if data.vurdering not in (None, "bestaaet", "ikke_bestaaet"):
         raise HTTPException(400, "vurdering skal være bestaaet, ikke_bestaaet eller tom")
     skriv(
-        "update kandidater set vurdering = %s, note = %s, "
-        "gennemgaaet = case when %s::text is null and %s::text is null then null else now() end where id = %s",
+        "update kandidater set vurdering = ?, note = ?, "
+        "gennemgaaet = case when ? is null and ? is null then null else nu() end where id = ?",
         (data.vurdering, data.note, data.vurdering, data.note, kandidat_id),
     )
     return {"ok": True}
@@ -543,8 +562,8 @@ def gem_vurdering(kandidat_id: str, data: Vurdering):
 @app.put("/api/gennemgang/{kandidat_id}/pool/{sagsid}")
 def gem_grad(kandidat_id: str, sagsid: str, data: Grad):
     skriv(
-        "update kandidat_pool set grad = %s, maerket = case when %s::int is null then null else now() end "
-        "where kandidat_id = %s and sagsid = %s",
+        "update kandidat_pool set grad = ?, maerket = case when ? is null then null else nu() end "
+        "where kandidat_id = ? and sagsid = ?",
         (data.grad, data.grad, kandidat_id, sagsid),
     )
     return {"ok": True}
@@ -552,7 +571,7 @@ def gem_grad(kandidat_id: str, sagsid: str, data: Grad):
 
 @app.put("/api/gennemgang/{kandidat_id}/adfaerd")
 def gem_adfaerd(kandidat_id: str, data: Adfaerd):
-    skriv("update kandidater set behavior = %s where id = %s", (data.behavior, kandidat_id))
+    skriv("update kandidater set behavior = ? where id = ?", (data.behavior, kandidat_id))
     return {"ok": True}
 
 
@@ -560,8 +579,8 @@ def gem_adfaerd(kandidat_id: str, data: Adfaerd):
 def bekraeft_resten(kandidat_id: str):
     """Bekræfter Claudes forslag for alle sager til kandidaten, som du ikke har taget stilling til endnu."""
     antal = skriv(
-        "update kandidat_pool set grad = claude_grad, maerket = now() "
-        "where kandidat_id = %s and grad is null and claude_grad is not null",
+        "update kandidat_pool set grad = claude_grad, maerket = nu() "
+        "where kandidat_id = ? and grad is null and claude_grad is not null",
         (kandidat_id,),
     )
     return {"ok": True, "antal": antal}
@@ -571,11 +590,11 @@ def bekraeft_resten(kandidat_id: str):
 def tilfoej_til_pool(kandidat_id: str, data: NySag):
     """En relevant sag, som ingen søgemetode fandt. Den kommer i poolen uden plads og mærkes som kernesag."""
     sagsid = data.sagsid.strip().upper()
-    if not hent("select 1 from helpdesk_sager where sagsid = %s", (sagsid,)):
+    if not hent("select 1 from helpdesk_sager where sagsid = ?", (sagsid,)):
         raise HTTPException(404, f"{sagsid} findes ikke blandt de indekserede sager")
     skriv(
-        "insert into kandidat_pool (kandidat_id, sagsid, grad, maerket) values (%s, %s, 2, now()) "
-        "on conflict (kandidat_id, sagsid) do update set grad = 2, maerket = now()",
+        "insert into kandidat_pool (kandidat_id, sagsid, grad, maerket) values (?, ?, 2, nu()) "
+        "on conflict (kandidat_id, sagsid) do update set grad = 2, maerket = nu()",
         (kandidat_id, sagsid),
     )
     return {"ok": True}

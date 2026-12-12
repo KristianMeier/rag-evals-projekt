@@ -1,4 +1,4 @@
-"""Indlæser markdown-filer fra indlaesning/iso/iso_files i pgvector med bge-m3 (via OpenRouter).
+"""Indlæser markdown-filer fra indlaesning/iso/iso_files i databasen med bge-m3 (via OpenRouter).
 
 Start fra projektmappen:  docker compose run --rm app python -m indlaesning.iso.indlaes
 """
@@ -9,7 +9,8 @@ import time
 import traceback
 from pathlib import Path
 
-from faelles import llm
+from faelles import llm, soegning
+from faelles.db import forbind
 from faelles.logning import log_indlaesning, logning
 
 MAPPE = Path(__file__).resolve().parent / "iso_files"  # markdown-filerne ligger ved siden af dette script
@@ -84,37 +85,17 @@ def main():
 
     logning(f"{len(filer)} filer, {len(rækker)} chunks i alt.")
 
-    con = llm.forbind()
+    # Alle vektorer hentes først, så databasen kun er låst et øjeblik, og der kan søges imens
+    vektorer = []
+    for i in range(0, len(rækker), BATCH):
+        batch = rækker[i : i + BATCH]
+        vektorer += llm.embed([r[4] for r in batch])
+        print(f"  {min(i + BATCH, len(rækker))}/{len(rækker)}")  # kun i konsollen
+    con = forbind()
     try:
-        with con.cursor() as cur:
-            cur.execute(
-                f"""
-                create table if not exists {TABEL} (
-                    id serial primary key,
-                    filnavn text not null,
-                    overskrift text,
-                    chunk_nr int,
-                    content text not null,
-                    embedding vector({llm.DIMENSION})
-                )
-                """
-            )
-            cur.execute(f"truncate table {TABEL}")
-            for i in range(0, len(rækker), BATCH):
-                batch = rækker[i : i + BATCH]
-                vektorer = llm.embed([r[4] for r in batch])
-                for (filnavn, overskrift, nr, chunk, _), vektor in zip(batch, vektorer):
-                    cur.execute(
-                        f"insert into {TABEL} (filnavn, overskrift, chunk_nr, content, embedding)"
-                        " values (%s, %s, %s, %s, %s::vector)",
-                        (filnavn, overskrift, nr, chunk, vektor),
-                    )
-                print(f"  {min(i + BATCH, len(rækker))}/{len(rækker)}")  # kun i konsollen
-        con.commit()
-    except Exception:
-        con.rollback()  # truncate rulles også tilbage, så de gamle data bevares
-        logning("Fejl under indsættelse. Ændringerne er rullet tilbage, og tabellen er uændret.")
-        raise
+        with con:  # én transaktion: går noget galt, bevares de gamle data
+            soegning.gem_raekker(con, TABEL, ("filnavn", "chunk_nr", "overskrift", "content"),
+                                 zip([(filnavn, nr, overskrift, chunk) for filnavn, overskrift, nr, chunk, _ in rækker], vektorer, strict=True))
     finally:
         con.close()
     logning(f"Indlæsning færdig: {len(rækker)} chunks indsat på {time.time() - start_tid:.0f} sekunder.")

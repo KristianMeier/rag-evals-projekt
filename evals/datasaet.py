@@ -37,17 +37,14 @@ NAESTEN_ENS = 0.85  # cosinus-lighed mellem to spørgsmål, før de holdes på s
 def hent_kandidater():
     con = forbind()
     try:
-        with con, con.cursor() as cur:
-            cur.execute("select id, kilde_sagsid, kategori, spoergsmaal, trace_id, claude_note, note, "
-                        "behavior, claude_behavior, split from kandidater order by id")
-            kandidater = [dict(zip(("id", "kilde", "kategori", "spoergsmaal", "trace_id", "claude_note", "note",
-                                    "behavior", "claude_behavior", "split"), r))
-                          for r in cur.fetchall()]
-            cur.execute("select kandidat_id, sagsid, grad, claude_grad from kandidat_pool "
-                        "order by kandidat_id, claude_rang nulls last, sagsid")
-            pool = defaultdict(list)
-            for kid, sagsid, dig, claude in cur.fetchall():
-                pool[kid].append((sagsid, dig, claude))
+        kandidater = [dict(zip(("id", "kilde", "kategori", "spoergsmaal", "trace_id", "claude_note", "note",
+                                "behavior", "claude_behavior", "split"), r))
+                      for r in con.execute("select id, kilde_sagsid, kategori, spoergsmaal, trace_id, claude_note, "
+                                           "note, behavior, claude_behavior, split from kandidater order by id")]
+        pool = defaultdict(list)
+        for kid, sagsid, dig, claude in con.execute("select kandidat_id, sagsid, grad, claude_grad from kandidat_pool "
+                                                    "order by kandidat_id, claude_rang nulls last, sagsid"):
+            pool[kid].append((sagsid, dig, claude))
     finally:
         con.close()
     for k in kandidater:
@@ -105,9 +102,9 @@ def del_op(kandidater):
 def gem_split(split):
     con = forbind()
     try:
-        with con, con.cursor() as cur:
+        with con:
             for kid, side in split.items():
-                cur.execute("update kandidater set split = %s where id = %s and split is null", (side, kid))
+                con.execute("update kandidater set split = ? where id = ? and split is null", (side, kid))
     finally:
         con.close()
 

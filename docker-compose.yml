@@ -1,50 +1,32 @@
 # Start:   docker compose up --build        og åbn http://localhost:7864
 # Stop:    Ctrl+C  (eller docker compose down)
-# Hemmeligheder står i .env (OPENROUTER_API_KEY, MCP_TOKEN, PG_BRUGER, PG_KODE)
+# Hemmeligheder står i .env (OPENROUTER_API_KEY, MCP_TOKEN). Se .env.example
 #
 #   web  (7864)  Angular-siden (nginx). Sender /api/... videre til app
 #   app  (7865)  chatbot-backend + MCP-server (7862)
-#   db   (5432)  Postgres med pgvector: data, log og eval-resultater
+#
+# Databasen er filen data/rag.db (SQLite) i projektmappen. Derfor kan alt i Docker slettes, uden at data går tabt
 
 services:
-  db:
-    image: pgvector/pgvector:pg17
-    environment:
-      POSTGRES_DB: rag
-      POSTGRES_USER: ${PG_BRUGER:-rag}
-      POSTGRES_PASSWORD: ${PG_KODE:-rag}
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
-    ports:
-      - "5432:5432"  # så du også kan kigge i databasen fra Windows (fx DBeaver)
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d rag"]
-      interval: 2s
-      retries: 30
-
   app:
     build: .
+    restart: unless-stopped  # starter igen sammen med Docker, medmindre du selv har stoppet den
     env_file: .env
-    environment:
-      PG_HOST: db
     volumes:
+      - ./data:/app/data    # databasen
       # evals-mappen deles med Windows: scripts kan rettes uden ny build, og filer, som
       # containeren skriver (fx evals/claude/*.csv), havner direkte i projektmappen
       - ./evals:/app/evals
-    depends_on:
-      db:
-        condition: service_healthy
+      # Her skriver indlæsningen, hvilke sager den tog med og sorterede fra (til_embedding.csv og frasorteret.csv)
+      - ./indlaesning/help_desk/udtraek:/app/indlaesning/help_desk/udtraek
     ports:
       - "7862:7862"  # MCP-server
       - "7865:7865"  # chatbot-backend (API)
 
   web:
     build: ./frontend
+    restart: unless-stopped  # starter igen sammen med Docker, medmindre du selv har stoppet den
     depends_on:
       - app
     ports:
       - "7864:80"    # Angular-siden
-
-volumes:
-  pgdata:

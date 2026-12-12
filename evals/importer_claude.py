@@ -66,11 +66,11 @@ def main(filer):
 
     con = forbind()
     try:
-        with con, con.cursor() as cur:
-            cur.execute("select id from kandidater")
-            kandidater = {r[0] for r in cur.fetchall()}
-            cur.execute("select sagsid from helpdesk_sager")
-            sager = {r[0] for r in cur.fetchall()}
+        with con:
+            kandidater = {r[0] for r in con.execute("select id from kandidater")}
+            sager = {r[0] for r in con.execute("select sagsid from helpdesk_sager")}
+
+            i_pool = set(con.execute("select kandidat_id, sagsid from kandidat_pool"))
 
             opfundne, tilfoejet, antal_grad, antal_adfaerd, advarsler = [], 0, Counter(), Counter(), []
             for kid, d in sorted(svar.items()):
@@ -100,26 +100,26 @@ def main(filer):
                 if behavior == "refuse" and (d.get("note") or "").startswith(("For vagt", "Tvetydigt")):
                     behavior = "clarify"
 
-                cur.execute(
-                    "update kandidater set claude_behavior = %s, claude_note = %s, claude_importeret = now() "
-                    "where id = %s",
+                con.execute(
+                    "update kandidater set claude_behavior = ?, claude_note = ?, claude_importeret = nu() "
+                    "where id = ?",
                     (behavior, (d.get("note") or "").strip() or None, kid),
                 )
                 # Alt, Claude ikke nævner, er ikke relevant ifølge Claude
-                cur.execute(
+                con.execute(
                     "update kandidat_pool set claude_grad = 0, claude_rang = null, claude_begrundelse = null "
-                    "where kandidat_id = %s",
+                    "where kandidat_id = ?",
                     (kid,),
                 )
                 for sagsid, rang, begrundelse, grad in gyldige:
-                    cur.execute(
+                    tilfoejet += (kid, sagsid) not in i_pool
+                    con.execute(
                         "insert into kandidat_pool (kandidat_id, sagsid, claude_grad, claude_rang, claude_begrundelse) "
-                        "values (%s, %s, %s, %s, %s) on conflict (kandidat_id, sagsid) do update set "
+                        "values (?, ?, ?, ?, ?) on conflict (kandidat_id, sagsid) do update set "
                         "claude_grad = excluded.claude_grad, claude_rang = excluded.claude_rang, "
-                        "claude_begrundelse = excluded.claude_begrundelse returning (xmax = 0)",
+                        "claude_begrundelse = excluded.claude_begrundelse",
                         (kid, sagsid, grad, rang, begrundelse),
                     )
-                    tilfoejet += cur.fetchone()[0]  # xmax = 0 betyder, at rækken er ny
                 antal_grad.update(g[3] for g in gyldige)
                 antal_adfaerd[behavior] += 1
     finally:

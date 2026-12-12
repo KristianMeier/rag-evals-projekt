@@ -3,8 +3,8 @@
 Pipeline:
     spørgsmål -> [vektor | hybrid] henter HENT kandidater -> [ingen | reranker] sorterer -> de 'antal' bedste
 
-    vektor   bge-m3 + pgvector, cosinus-afstand (det, systemet altid har brugt)
-    hybrid   vektorsøgning OG ordsøgning (Postgres fuldtekst, dansk ordstamme) smeltet sammen med RRF:
+    vektor   bge-m3, cosinus-afstand (det, systemet altid har brugt)
+    hybrid   vektorsøgning OG ordsøgning (SQLite FTS5 med BM25, dansk ordstamme) smeltet sammen med RRF:
              hver sag får 1/(60 + plads) fra hver liste, og tallene lægges sammen. RRF bruger kun pladserne,
              så det gør ikke noget, at en vektorafstand og en ordscore ikke kan sammenlignes.
     reranker en model, der læser spørgsmålet og hver kandidat SAMMEN og giver en score for, hvor godt de passer
@@ -16,6 +16,8 @@ import re
 import time
 
 import httpx
+import numpy as np
+import snowballstemmer
 
 from faelles.db import forbind
 from faelles.konfiguration import hemmeligheder
@@ -30,6 +32,8 @@ HENT = 20       # kandidater fra første trin
 RRF_K = 60      # standardværdien fra den oprindelige RRF-artikel (Cormack m.fl., 2009)
 
 # Pr. tabel: kolonnerne, der returneres (indholdet sidst), og teksten, rerankeren skal læse
+# Databasen er lille (under 2.000 rækker), så vektorsøgningen sammenligner bare med alle rækker. Det er præcist, i
+# modsætning til et vektorindeks (fx hnsw i pgvector), som er hurtigere på millioner af rækker, men kan overse noget
 TABELLER = {
     "helpdesk_sager": {
         "kolonner": "sagsid, kategori, emne, content",
@@ -42,34 +46,67 @@ TABELLER = {
 }
 
 
-def ord_forespoergsel(spoergsmaal):
-    """Ordene som en ELLER-forespørgsel til to_tsquery: 'printer | virker | ikke'.
+STEMMER = snowballstemmer.stemmer("danish")
+# Ord, der står i næsten alle tekster og ikke siger noget om emnet (listen fra Snowball, den samme som Postgres bruger)
+FYLDORD = set(
+    "og i jeg det at en den til er som på de med han af for ikke der var mig sig men et har om vi min havde ham hun nu "
+    "over da fra du ud sin dem os op man hans hvor eller hvad skal selv her alle vil blev kunne ind når være dog noget "
+    "ville jo deres efter ned skulle denne end dette mit også under have dig anden hende mine alt meget sit sine vor mod "
+    "disse hvis din nogle hos blive mange ad bliver hendes været thi jer sådan".split()
+)
 
-    ELLER, fordi et spørgsmål sjældent har alle ord til fælles med en sag. ts_rank giver alligevel flest point
-    til sager med flest (og sjældne) ord. Små ord og fyldord fjernes af den danske ordliste i Postgres.
+
+def ordstammer(tekst):
+    """Teksten som danske ordstammer uden fyldord: "Printeren virker ikke" -> ["print", "virk"]."""
+    return STEMMER.stemWords([o for o in re.findall(r"\w+", tekst.lower()) if o not in FYLDORD])
+
+
+def til_blob(vektor):
+    """Vektoren som bytes (float32) til kolonnen embedding."""
+    return np.asarray(vektor, dtype=np.float32).tobytes()
+
+
+def gem_raekker(con, tabel, kolonner, raekker):
+    """Erstatter hele tabellen og dens ordindeks. raekker: (værdier i samme rækkefølge som kolonner, vektor).
+
+    Kaldes inde i en transaktion, så de gamle data bevares, hvis noget fejler. Den sidste kolonne er indholdet og den
+    næstsidste overskriften/emnet; de to kan findes med ordsøgning.
     """
-    ord_ = sorted({o for o in re.findall(r"\w{3,}", spoergsmaal.lower()) if not o.isdigit() or len(o) > 3})
-    return " | ".join(ord_)
+    con.execute(f"delete from {tabel}")
+    con.execute(f"delete from {tabel}_ord")
+    for vaerdier, vektor in raekker:
+        ny = con.execute(
+            f"insert into {tabel} ({', '.join(kolonner)}, embedding) values ({', '.join('?' * len(kolonner))}, ?)",
+            (*vaerdier, til_blob(vektor)),
+        )
+        con.execute(f"insert into {tabel}_ord (rowid, tekst) values (?, ?)",
+                    (ny.lastrowid, " ".join(ordstammer(f"{vaerdier[-2] or ''} {vaerdier[-1]}"))))
 
 
-def _vektor(cur, tabel, embedding, n):
-    cur.execute(
-        f"select id from {tabel} order by embedding <=> %s::vector limit %s",
-        (embedding, n),
-    )
-    return [r[0] for r in cur.fetchall()]
-
-
-def _ord(cur, tabel, spoergsmaal, n):
-    forespoergsel = ord_forespoergsel(spoergsmaal)
-    if not forespoergsel:
+def vektorsoegning(con, tabel, embedding):
+    """Alle rækker som [(id, cosinus-afstand)], nærmeste først. 0 = ens, 1 = intet til fælles."""
+    raekker = con.execute(f"select id, embedding from {tabel}").fetchall()
+    if not raekker:
         return []
-    cur.execute(
-        f"select id from {tabel}, to_tsquery('danish', %s) q where fts @@ q "
-        "order by ts_rank(fts, q) desc, id limit %s",
-        (forespoergsel, n),
-    )
-    return [r[0] for r in cur.fetchall()]
+    matrix = np.frombuffer(b"".join(r[1] for r in raekker), dtype=np.float32).reshape(len(raekker), -1)
+    v = np.asarray(embedding, dtype=np.float32)
+    afstand = 1 - matrix @ v / (np.linalg.norm(matrix, axis=1) * np.linalg.norm(v))
+    return [(raekker[i][0], float(afstand[i])) for i in np.argsort(afstand, kind="stable")]
+
+
+def ordsoegning(con, tabel, spoergsmaal, n):
+    """Id'erne på de n bedste rækker efter BM25.
+
+    Ordene kombineres med ELLER, fordi et spørgsmål sjældent har alle ord til fælles med en sag. BM25 giver alligevel
+    flest point til sager med flest fælles ord, og sjældne ord tæller mest.
+    """
+    ord_ = sorted(set(ordstammer(spoergsmaal)))
+    if not ord_:
+        return []
+    return [r[0] for r in con.execute(
+        f"select rowid from {tabel}_ord where {tabel}_ord match ? order by rank, rowid limit ?",
+        (" OR ".join(f'"{o}"' for o in ord_), n),
+    )]
 
 
 def rerank(spoergsmaal, dokumenter, model):
@@ -111,29 +148,29 @@ def soeg(tabel, spoergsmaal, antal, metode=STANDARD_METODE, reranker=None, hent=
     start = time.perf_counter()
     con = forbind()
     try:
-        with con.cursor() as cur:
-            vektor_ids = _vektor(cur, tabel, embedding, hent)
-            ord_ids = _ord(cur, tabel, spoergsmaal, hent) if metode == "hybrid" else []
+        afstande = vektorsoegning(con, tabel, embedding)
+        afstand = dict(afstande)
+        vektor_ids = [i for i, _ in afstande[:hent]]
+        ord_ids = ordsoegning(con, tabel, spoergsmaal, hent) if metode == "hybrid" else []
 
-            vektor_rang = {i: r for r, i in enumerate(vektor_ids, start=1)}
-            ord_rang = {i: r for r, i in enumerate(ord_ids, start=1)}
-            if metode == "hybrid":
-                rrf = {
-                    i: sum(1 / (RRF_K + rang[i]) for rang in (vektor_rang, ord_rang) if i in rang)
-                    for i in vektor_rang.keys() | ord_rang.keys()
-                }
-                # Højeste RRF først. Ved lige score vinder den bedste vektorplads
-                ids = sorted(rrf, key=lambda i: (-rrf[i], vektor_rang.get(i, 999)))[:hent]
-            else:
-                rrf = {}
-                ids = vektor_ids
+        vektor_rang = {i: r for r, i in enumerate(vektor_ids, start=1)}
+        ord_rang = {i: r for r, i in enumerate(ord_ids, start=1)}
+        if metode == "hybrid":
+            rrf = {
+                i: sum(1 / (RRF_K + rang[i]) for rang in (vektor_rang, ord_rang) if i in rang)
+                for i in vektor_rang.keys() | ord_rang.keys()
+            }
+            # Højeste RRF først. Ved lige score vinder den bedste vektorplads
+            ids = sorted(rrf, key=lambda i: (-rrf[i], vektor_rang.get(i, 999)))[:hent]
+        else:
+            rrf = {}
+            ids = vektor_ids
 
-            # Hent rækkerne og deres vektorafstand (også for sager, kun ordsøgningen fandt)
-            cur.execute(
-                f"select id, {opsaetning['kolonner']}, embedding <=> %s::vector from {tabel} where id = any(%s)",
-                (embedding, ids),
-            )
-            efter_id = {r[0]: r[1:] for r in cur.fetchall()}
+        efter_id = {
+            r[0]: (*r[1:], afstand[r[0]])
+            for r in con.execute(f"select id, {opsaetning['kolonner']} from {tabel} "
+                                 f"where id in ({', '.join('?' * len(ids))})", ids)
+        }
     finally:
         con.close()
     maalinger["ms_db"] = round((time.perf_counter() - start) * 1000)
@@ -141,7 +178,7 @@ def soeg(tabel, spoergsmaal, antal, metode=STANDARD_METODE, reranker=None, hent=
     kandidater = [
         {
             "raekke": efter_id[i],
-            "afstand": float(efter_id[i][-1]),
+            "afstand": afstand[i],
             "vektor_rang": vektor_rang.get(i),
             "ord_rang": ord_rang.get(i),
             "rrf_score": round(rrf[i], 5) if i in rrf else None,

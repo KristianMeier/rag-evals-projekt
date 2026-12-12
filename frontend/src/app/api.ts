@@ -1,4 +1,4 @@
-// Typerne svarer til tabellerne i db/init.sql og til endpoints i chatbot_backend/server.py.
+// Typerne svarer til tabellerne i faelles/skema.sql og til endpoints i chatbot_backend/server.py.
 // Alle kald går til /api/... på samme adresse som siden. nginx (og ng serve) sender dem videre til backenden.
 
 import { HttpClient } from '@angular/common/http';

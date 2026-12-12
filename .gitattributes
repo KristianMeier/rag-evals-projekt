@@ -1,2 +1,4 @@
 # Datasættets sha256 gemmes på hver eval-kørsel, så Git må ikke ændre linjeskiftene
 evals/datasaet/*.jsonl text eol=lf
+# Databasen er en binær fil. Git må hverken ændre linjeskift eller prøve at flette to udgaver
+data/rag.db binary
