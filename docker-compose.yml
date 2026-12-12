@@ -11,6 +11,7 @@ services:
   app:
     build: .
     restart: unless-stopped  # starter igen sammen med Docker, medmindre du selv har stoppet den
+    stop_signal: SIGINT  # som Ctrl+C: start_alle.py lukker serverne pænt, så databasefilen er hel, når den gemmes i git
     env_file: .env
     volumes:
       - ./data:/app/data    # databasen
