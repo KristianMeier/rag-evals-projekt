@@ -1,17 +1,17 @@
 """Samme spørgsmål og værktøj til en eller flere modeller hos OpenRouter.
 
-Kør fra projektmappen (nøglen kommer fra .env):
+Kør fra projektmappen (nøglen kommer fra .env eller Key Vault, se settings.py):
     docker compose run --rm app python test-openrouter.py
 """
-import os
 import time
 
 import httpx
 from openai import OpenAI
 
 from chatbot_backend.tilstande import TILSTANDE
+from faelles.konfiguration import hent
 
-# (adresse, model, miljøvariabel med nøglen)
+# (adresse, model, navnet på nøglen)
 MODELLER = {
     "openrouter qwen4": ("https://openrouter.ai/api/v1", "qwen/qwen4-35b-a3b", "OPENROUTER_API_KEY"),
 }
@@ -40,10 +40,7 @@ beskeder = [
 http = httpx.Client(timeout=600)
 
 for navn, (url, model, noegle) in MODELLER.items():
-    if not os.environ.get(noegle):
-        print(f"\n===== {navn}: springes over, {noegle} er ikke sat i sessionen")
-        continue
-    klient = OpenAI(base_url=url, api_key=os.environ[noegle], http_client=http)
+    klient = OpenAI(base_url=url, api_key=hent(noegle), http_client=http)
     start = time.time()
     try:
         svar = klient.chat.completions.create(model=model, messages=beskeder, tools=VAERKTOEJ, temperature=0.1)

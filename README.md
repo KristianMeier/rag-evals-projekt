@@ -9,11 +9,24 @@ Baggrund, status og beslutninger står i [UDVIKLERNOTER.md](UDVIKLERNOTER.md). M
 Du skal have Docker Desktop og git.
 
 1. Hent projektet: `git clone https://github.com/KristianMeier/rag-evals-projekt.git`
-2. Kopiér `.env.example` til `.env`, og udfyld `OPENROUTER_API_KEY` og `MCP_TOKEN`. Filen `.env` kommer aldrig i git, så det skal gøres på hver computer.
+2. Kopiér `.env.example` til `.env`, og udfyld `OPENROUTER_API_KEY` og `MCP_TOKEN` (eller brug Azure Key Vault, se nedenfor). Filen `.env` kommer aldrig i git, så det skal gøres på hver computer.
 3. Start: `docker compose up -d --build`
 4. Åbn http://localhost:7864
 
 Data følger med i `data/rag.db`, så der skal ikke indlæses noget.
+
+## Lokal eller Azure
+
+[settings.py](settings.py) bestemmer for hver del, om den kører lokalt eller i Azure. Ret værdien, og kør `docker compose restart app`. Indtil videre er kun secrets bygget i Azure, og den står på "azure". Har du ikke adgang til vaulten, så sæt den til "lokal" og brug `.env`.
+
+**Nøgler fra Azure Key Vault** (`"secrets": "azure"`):
+
+1. Læg de to nøgler i vaulten som `OPENROUTER-API-KEY` og `MCP-TOKEN`. Key Vault tillader ikke understreg i navne.
+2. Dit login skal have rollen **Key Vault Secrets User** på vaulten.
+3. Skriv vaultens navn og dit tenant-id i `.env` (`AZURE_KEY_VAULT_NAVN` og `AZURE_TENANT_ID`).
+4. Kør `.\azure-login.cmd`, og log ind i browseren.
+
+Containeren kan ikke bruge et `az login` fra Windows, fordi det ligger krypteret til din Windows-bruger. Derfor gemmer scriptet et separat login i `%USERPROFILE%\.azure-rag-projekt`, som deles med containeren. Det er **ikke krypteret**, så del aldrig mappen. Slet den, når projektet er slut. Login med kode (`--use-device-code`) virker ikke, fordi Azures "security defaults" blokerer det.
 
 ## Skift mellem computere
 
@@ -53,7 +66,9 @@ docker compose up -d --build
 | Importér Claudes forslag til facit | `docker compose run --rm app python -m evals.importer_claude` |
 | Lav et udkast til datasæt | `docker compose run --rm app python -m evals.datasaet --udkast` |
 | Lav en godkendt version | `docker compose run --rm app python -m evals.datasaet --version v0.1` |
-| Kør eval af søgningen | `docker compose run --rm app python -m evals.koer_soegning helpdesk-udkast2` |
+| Godkend Claudes forslag samlet i en version | `docker compose run --rm app python -m evals.datasaet --version v0.2 --godkend-samlet` |
+| Kør eval af søgningen | `docker compose run --rm app python -m evals.koer_soegning helpdesk-v0.1` |
+| Kør eval af svarene (serverne skal køre) | `docker compose run --rm app python -m evals.koer_svar helpdesk-v0.1` |
 | Test modellen hos OpenRouter | `docker compose run --rm app python test-openrouter.py` |
 
 Koden kopieres ind i imaget, så brug `--build` efter ændringer. Undtagelsen er `evals/`, som containeren læser direkte fra mappen.
@@ -115,6 +130,8 @@ Vil du se direkte i tabellerne, så åbn `data/rag.db` med en SQLite-udvidelse i
 | Siden kan ikke åbnes | Er Docker Desktop startet? Kør `docker compose up -d`. Containerne starter selv sammen med Docker, medmindre du har stoppet dem |
 | Siden viser fejl lige efter start | Vent cirka 10 sekunder. Backenden er længere om at starte end siden |
 | `Miljøvariablen ... mangler` | `.env` mangler eller er ikke udfyldt. Se `.env.example` |
+| `Ikke logget ind i Azure` | Kør `.\azure-login.cmd`. Appen starter selv igen bagefter |
+| `Ingen adgang til ... i Key Vault` | Dit login mangler rollen Key Vault Secrets User. En ny rolle kan være nogle minutter om at virke |
 | `402` fra OpenRouter | Kontoen mangler penge |
 | `database is locked` | Et andet program har åbnet `data/rag.db` og skriver i den. Luk det |
 | Git melder konflikt i `data/rag.db` | Behold din egen med `git checkout --ours data/rag.db` eller den hentede med `git checkout --theirs data/rag.db`, og commit |

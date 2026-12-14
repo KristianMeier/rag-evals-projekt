@@ -2,6 +2,10 @@
 
     docker compose run --rm app python -m evals.datasaet --udkast         # Claudes forslag, hvor du ikke har taget stilling
     docker compose run --rm app python -m evals.datasaet --version v0.1   # kræver, at du har gennemgået alt
+    docker compose run --rm app python -m evals.datasaet --version v0.1 --godkend-samlet   # godkend Claudes forslag under ét
+
+Feltet "approved" viser, hvordan en case er godkendt: "enkeltvis" (hver sag set af dig) eller "samlet" (Claudes forslag
+accepteret uden enkeltgennemgang). "reviewed" er kun sandt for de første, så man altid kan se, hvad facit bygger på.
 
 Udkast hedder helpdesk-udkast2, -udkast3 ... og er kun til foreløbige målinger. En fil overskrives aldrig:
 er der rettet i facit, laves en ny, så gamle scorer stadig kan forklares.
@@ -114,7 +118,10 @@ def main():
     valg = parser.add_mutually_exclusive_group(required=True)
     valg.add_argument("--version", help="Fx v0.1. Kræver, at alle sager i poolen er bekræftet eller rettet af dig")
     valg.add_argument("--udkast", action="store_true", help="Brug Claudes forslag, hvor du ikke har taget stilling")
+    parser.add_argument("--godkend-samlet", action="store_true", help="Sammen med --version: godkend Claudes forslag under ét, hvor du ikke selv har taget stilling")
     args = parser.parse_args()
+    if args.godkend_samlet and not args.version:
+        parser.error("--godkend-samlet bruges sammen med --version")
 
     kandidater = hent_kandidater()
     if not kandidater:
@@ -123,14 +130,14 @@ def main():
     if uden_claude:
         raise SystemExit(f"Hverken du eller Claude har vurderet alle sager for: {', '.join(uden_claude)}")
     mangler = [k["id"] for k in kandidater if any(dig is None for _, dig, _ in k["pool"])]
-    if args.version and mangler:
+    if args.version and mangler and not args.godkend_samlet:
         raise SystemExit(f"Du mangler at gennemgå sager i {len(mangler)} kandidater: {', '.join(mangler)}")
 
     # Uden kernesager skal det være afgjort, om systemet skal sige fra eller spørge ind
     for k in kandidater:
         k["adfaerd"] = "answer" if k["kerne"] else (k["behavior"] or k["claude_behavior"])
     uafklaret = [k["id"] for k in kandidater if k["adfaerd"] not in (("answer",) if k["kerne"] else ("refuse", "clarify"))
-                 or (args.version and not k["kerne"] and not k["behavior"])]
+                 or (args.version and not args.godkend_samlet and not k["kerne"] and not k["behavior"])]
     if uafklaret:
         raise SystemExit("Ingen kernesager, så vælg 'Sig fra' eller 'Spørg ind' på Gennemgang-siden for: " + ", ".join(uafklaret))
 
@@ -156,6 +163,7 @@ def main():
             "scorers": {"answer": SCORERE, "refuse": ["refusal"], "clarify": ["clarification"]}[adfaerd],
             "source": "production",
             "reviewed": k["id"] not in mangler,
+            "approved": "enkeltvis" if k["id"] not in mangler else "samlet" if args.godkend_samlet else None,
             "severity": "medium",
             "split": split[k["id"]],
             "status": "active",
@@ -172,7 +180,9 @@ def main():
     for side in ("dev", "test"):
         cases = [c for c in linjer if c["split"] == side]
         logning(f"  {side}: {len(cases)} cases {dict(Counter(c['expected']['behavior'] for c in cases))}")
-    if mangler:
+    if args.godkend_samlet:
+        logning(f"  {len(mangler)} af {len(linjer)} cases er godkendt samlet")
+    elif mangler:
         logning(f"  UDKAST: {len(mangler)} af {len(linjer)} cases bygger helt eller delvist på Claudes forslag, som du ikke har bekræftet")
 
 

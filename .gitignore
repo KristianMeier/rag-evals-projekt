@@ -4,3 +4,7 @@ __pycache__/
 indlaesning/help_desk/udtraek/
 # SQLites midlertidige fil, mens der skrives. Selve databasen (data/rag.db) skal med i git
 data/*.db-*
+# Private noter. Repoet er offentligt, så de må ikke uploades (gælder også, når guiden flyttes til docs/)
+Prompt_Azure_laeringsprojekt.md
+studieguide_lokal_vs_azure_jobsamtale.html
+docs/Til_samtalen_bites.md

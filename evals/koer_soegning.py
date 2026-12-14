@@ -3,7 +3,7 @@
 Hvert testspørgsmål sendes direkte til søgningen, som det står. (I chatten omformulerer modellen det først. Det
 måles ikke her, så en ændring i scoren kan kun komme fra søgningen.)
 
-    docker compose run --rm app python -m evals.koer_soegning helpdesk-udkast2                  # alle fire, udviklingssættet
+    docker compose run --rm app python -m evals.koer_soegning helpdesk-v0.1                     # alle fire, udviklingssættet
     docker compose run --rm app python -m evals.koer_soegning helpdesk-v0.1 --split test        # kun til sidst!
     docker compose run --rm app python -m evals.koer_soegning helpdesk-v0.1 --kun hybrid
 
@@ -159,9 +159,9 @@ def main():
         if vaek:
             raise SystemExit(f"Facit peger på sager, der ikke er i indekset længere: {', '.join(sorted(vaek))}")
 
-        ikke_godkendt = sum(not c["reviewed"] for c in cases)
+        ikke_godkendt = sum(not (c["reviewed"] or c.get("approved")) for c in cases)
         logning(f"{args.datasaet}, {args.split}: {len(cases)} cases"
-                + (f". FORELØBIGT FACIT: {ikke_godkendt} cases er ikke godkendt af et menneske" if ikke_godkendt else ""))
+                + (f". FORELØBIGT FACIT: {ikke_godkendt} cases er ikke godkendt" if ikke_godkendt else ""))
         resultater = {}
         for navn in args.kun or KOMBINATIONER:
             logning(f"Kører {navn} ...")

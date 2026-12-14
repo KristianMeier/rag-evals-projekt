@@ -2,7 +2,7 @@
 
 Til den, der udvikler videre (menneske eller AI-assistent): hvor projektet står, hvorfor det ser ud, som det gør, og hvad der mangler. Hvordan det køres, står i [README.md](README.md).
 
-Sidst opdateret: 12-12-2026.
+Sidst opdateret: 14-12-2026.
 
 Projektet begyndte på arbejdet og blev i december 2026 flyttet til Docker og OpenRouter. Beskrivelsen af den gamle opsætning ligger i git-historikken (før commit "Skift fra Postgres til SQLite").
 
@@ -13,20 +13,20 @@ Målet er at lære, hvordan professionelle laver evals af et RAG-system, trin fo
 | Trin | Status |
 |---|---|
 | Chat, log, MCP-server, hybrid search og reranker | ✅ |
-| 3. Golden dataset | ⏳ 60 spørgsmål. Claude har foreslået facit (232 kernesager, 56 nære varianter). Mangler gennemgang på siden Gennemgang |
-| 4. Eval af søgningen alene | ✅ Kører på udkastet. Skal køres igen, når facit er godkendt |
-| 5. Dommer (LLM) til svarene | ❌ Planlagt: gemma 4 |
+| 3. Golden dataset | ✅ `helpdesk-v0.1`: 60 spørgsmål, 232 kernesager og 56 nære varianter. Facit er foreslået af Claude og godkendt samlet af projektejeren 14-12-2026, ikke sag for sag (`approved: samlet`) |
+| 4. Eval af søgningen alene | ✅ Kørt på `helpdesk-v0.1` |
+| 5. Dommer (LLM) til svarene | ✅ `evals/koer_svar.py` med gemma 4 |
 | 6. Kalibrering af dommeren | ❌ |
 | 7. Eksperimenter | ❌ |
 
 **Næste skridt:**
-1. Gennemgå Claudes forslag, og lav `helpdesk-v0.1`.
+1. Azure-versionen, ét trin ad gangen: Key Vault ✅ (14-12-2026), Microsoft Graph, Azure AI Search og Application Insights. Skiftes i `settings.py`.
 2. Skriv flere spørgsmål, hvor systemet skal sige fra eller spørge ind. Der er kun 4, og 2 af dem er næsten ens.
-3. Byg dommeren.
+3. Kalibrér dommeren: bedøm 30-40 svar selv, og sammenlign. Indtil da siger tallene kun noget om forskellen mellem to opsætninger.
 
 ## Resultater indtil nu
 
-Recall@5 på udviklingssættet (27 spørgsmål, foreløbigt facit):
+Recall@5 på udviklingssættet (27 spørgsmål, `helpdesk-v0.1`; samme facit som det tidligere udkast):
 
 | Søgning | 706 sager, Postgres | 680 sager, Postgres | 680 sager, SQLite |
 |---|---|---|---|
@@ -35,7 +35,29 @@ Recall@5 på udviklingssættet (27 spørgsmål, foreløbigt facit):
 | vektor + reranker | 0,86 | 0,86 | 0,86 |
 | hybrid + reranker | 0,83 | 0,83 | 0,83 |
 
-Ingen af forskellene mellem metoderne er statistisk sikre. Kørslerne med Postgres gik tabt, da Docker blev tømt 12-12-2026. Tallene her er skrevet af fra dengang.
+Svarene før eksperimentet nedenfor, lokal opsætning med hybrid + reranker (14-12-2026, samme 27 spørgsmål):
+
+| Måling | Resultat | 95 %-interval |
+|---|---|---|
+| Faithfulness (ikke-kalibreret dommer) | 0,56 | 0,48-0,63 |
+| Korrekte kildehenvisninger | 0,79 | 0,69-0,89 |
+| Svartid, median | 7,5 sek. | |
+| Pris pr. svar | $0,0015 | |
+
+**Eksperiment: højere faithfulness** (14-12-2026). Én ændring ad gangen, samme 27 dev-spørgsmål. Udgangspunktet er kørt to gange for at se, hvor meget tallene svinger af sig selv.
+
+| Ændring | Faithfulness | Korrekte kilder | Støttede / ikke støttede påstande pr. svar |
+|---|---|---|---|
+| Udgangspunkt (to kørsler) | 0,56 og 0,58 | 0,79 og 0,81 | 4,5 / 3,3 (anden kørsel) |
+| Temperatur 0 | 0,61 (p=0,36) | 0,81 | 4,5 / 2,9 |
+| **Strengere prompt (valgt)** | **0,73** (p=0,002) | **0,90** (p=0,005) | 4,1 / 1,5 |
+| Kilde på hver påstand | 0,69 (p=0,002) | 0,74 (p=0,26) | 5,2 / 2,3 |
+| Strengere prompt + temperatur 0 | 0,68 | 0,92 | 3,6 / 1,7 |
+| Strengere prompt + kilde på hver påstand | 0,78 (p=0,21 mod strengere prompt alene) | 0,87 | 3,6 / 1,0 |
+
+Prompten er skrevet ud fra fejl i dev-sættet, så gevinsten kan være mindre på nye spørgsmål. Testsættet er ikke brugt endnu. Prompten for ISO er ikke ændret, for den har ingen testspørgsmål.
+
+Ingen af forskellene mellem søgemetoderne er statistisk sikre. Kørslerne med Postgres gik tabt, da Docker blev tømt 12-12-2026. Tallene her er skrevet af fra dengang.
 
 ## Beslutninger og hvorfor
 
@@ -56,9 +78,15 @@ Ingen af forskellene mellem metoderne er statistisk sikre. Kørslerne med Postgr
 
 **Evals**
 - **Spørgsmålene kommer fra frasorterede sager**, så et spørgsmål ikke bare finder sig selv.
+- **Facit er bygget på sager, som den lokale søgning fandt, og sager, Claude selv slog op.** En ny søgemotor kan finde relevante sager, ingen har vurderet. De tæller som forkerte, så nye træf skal vurderes, før to motorer sammenlignes.
 - **Claude foreslår facit, og et menneske godkender.** Forslag og egne mærker ligger i hver sin kolonne, så enigheden kan måles.
 - **Grader:** 2 = kernesag, 1 = nær variant, 0 = nej. Kun kernesager tæller i scorerne.
 - **dev/test ligger fast** i `kandidater.split`. Spørgsmål, der ligner hinanden eller deler kernesager, er på samme side. Testsættet røres først, når en løsning er valgt.
+
+**Azure**
+- **Ingen automatisk tilbagefald til `.env`**, når Key Vault er valgt. Ellers ville en fejl i adgangen aldrig blive opdaget.
+- **Browser-login i stedet for login med kode:** Azures "security defaults" blokerer device code. De er ikke slået fra; `azure-login.cmd` bruger det almindelige browser-login.
+- **Azure CLI ligger i containeren**, fordi `DefaultAzureCredential` skal finde et login der. I Azure ville samme kode bruge en managed identity.
 
 ## Pas på
 

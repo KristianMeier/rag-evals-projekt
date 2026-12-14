@@ -5,6 +5,8 @@ description = "ISO 42001 og help desk: indlæsning, MCP-server og web-chat (bge-
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "azure-identity",
+    "azure-keyvault-secrets",
     "fastapi",
     "httpx",
     "mcp>=2,<3",

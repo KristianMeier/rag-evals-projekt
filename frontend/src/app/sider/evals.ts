@@ -27,9 +27,8 @@ import { score, scoreFarve, tid } from '../format';
         <li><strong>hit_at_5</strong>: er mindst én kernesag i top 5? 1 eller 0.</li>
         <li><strong>recall_at_20</strong>: andelen af kernesagerne, der blev hentet i første trin. En reranker kan ikke redde det, der mangler her.</li>
         <li><strong>mrr</strong>: 1 / rangen af den første rigtige sag (1 = øverst, 0,5 = nr. 2 …). Måles med kode.</li>
-        <li><strong>faithfulness</strong>: holder svaret sig til de fundne tekster? Bedømmes af en LLM-dommer (gemma 4).</li>
-        <li><strong>answer_relevance</strong>: svarer det på spørgsmålet? LLM-dommer.</li>
-        <li><strong>context_relevance</strong>: var de fundne tekster relevante? LLM-dommer.</li>
+        <li><strong>faithfulness</strong>: andelen af svarets påstande, som de fundne tekster støtter. Bedømmes af en LLM-dommer (gemma 4), som ikke er kalibreret endnu.</li>
+        <li><strong>kilder_korrekte</strong>: andelen af svarets kildehenvisninger, der peger på en sag, som facit regner for relevant. Måles med kode.</li>
       </ul>
       <p>
         Tallene i parentes er et <strong>95 %-konfidensinterval</strong>. Det viser, hvor meget gennemsnittet kunne svinge,
@@ -70,7 +69,7 @@ import { score, scoreFarve, tid } from '../format';
             <tr>
               <td [attr.colspan]="5 + scorere().length" class="tom">
                 @if (koersler.isLoading()) { Henter kørsler … } @else if (!koersler.error()) {
-                  Ingen eval-kørsler endnu. Kør <span class="mono">docker compose run --rm app python -m evals.koer_soegning helpdesk-udkast2</span>
+                  Ingen eval-kørsler endnu. Kør <span class="mono">docker compose run --rm app python -m evals.koer_soegning helpdesk-v0.1</span>
                 }
               </td>
             </tr>

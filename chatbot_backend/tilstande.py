@@ -33,8 +33,11 @@ TILSTANDE = {
             "brugeren selv kan udføre. Kræver løsningen, at IT gør noget (rettigheder, licens, udstyr, servere), "
             "så sig det, og bed brugeren oprette en sag hos servicedesk. Handler spørgsmålet om regler for brug "
                         "af AI (fx ChatGPT, Copilot eller data i AI-værktøjer), så brug også soeg_iso_procedurer (søg på engelsk). "
-                        "Svar kun ud fra det, værktøjerne finder, og find "
-            f"ikke selv på løsninger. Nævn aldrig navne på personer fra sagerne. {KILDER}"
+            "VIGTIGT: Svar KUN med det, der står i de sager og dokumenter, værktøjerne finder. Tilføj ikke almindelige "
+            "IT-råd, menustier, kategorier, tidsfrister, årsager eller krav til, hvad brugeren skal oplyse, medmindre det "
+            "står der. Det gælder også, når du ved, at det er rigtigt. Et kort svar med få trin er bedre end et langt med "
+            "gæt. Dækker kilderne ikke problemet, så sig det, og henvis til servicedesk. "
+            f"Nævn aldrig navne på personer fra sagerne. {KILDER}"
         ),
         "vaerktoejer": ["soeg_helpdesk_sager", "soeg_iso_procedurer"],
     },

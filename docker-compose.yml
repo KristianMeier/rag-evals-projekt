@@ -15,6 +15,9 @@ services:
     env_file: .env
     volumes:
       - ./data:/app/data    # databasen
+      - ./settings.py:/app/settings.py:ro  # lokal eller Azure. Ret filen, og kør: docker compose restart app
+      # Dit Azure-login (se README). Mappen ligger i din Windows-brugermappe, så loginnet aldrig havner i git
+      - ${USERPROFILE:-${HOME}}/.azure-rag-projekt:/azure
       # evals-mappen deles med Windows: scripts kan rettes uden ny build, og filer, som
       # containeren skriver (fx evals/claude/*.csv), havner direkte i projektmappen
       - ./evals:/app/evals
