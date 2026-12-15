@@ -46,7 +46,7 @@ _login = None
 def _url(sti, api=API):
     navn = os.environ.get("AZURE_SEARCH_NAVN")
     if not navn:
-        raise SystemExit("AZURE_SEARCH_NAVN mangler i .env. Det er navnet på søgetjenesten, fx srch-rag-projekt-km01.")
+        raise SystemExit("AZURE_SEARCH_NAVN mangler i .env. Det er navnet på søgetjenesten, fx srch-mitprojekt-01.")
     return f"https://{navn}.search.windows.net{sti}{'&' if '?' in sti else '?'}api-version={api}"
 
 

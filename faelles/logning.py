@@ -15,11 +15,26 @@ import traceback
 from datetime import datetime
 
 from faelles.db import forbind, til_json
+from settings import BACKEND
+
+# "azure": det samme sendes også til Application Insights (faelles/telemetri.py). Den lokale log kører altid
+telemetri = None
+if BACKEND["monitorering"] == "azure":
+    from faelles import telemetri
 
 
 def logning(log_besked):
     """Tidspunkt + besked i konsollen."""
     print(f"{datetime.now():%d-%m-%Y %H:%M:%S} {log_besked}", flush=True)
+
+
+def _send(funktion, *args, **kwargs):
+    """Sender til Application Insights, hvis det er valgt. Fejl vises kun i konsollen, ligesom ved den lokale log."""
+    if telemetri:
+        try:
+            getattr(telemetri, funktion)(*args, **kwargs)
+        except Exception as fejl:
+            logning(f"Kunne ikke sende {funktion} til Application Insights: {fejl!r}")
 
 
 def _skriv(sql, parametre=()):
@@ -49,6 +64,9 @@ def start_trace(trace_id, kilde, tilstand, spoergsmaal, chat_model, temperatur, 
         (trace_id, kilde, eval_koersel_id, testcase_id, tilstand, spoergsmaal, chat_model, temperatur,
          systemprompt, prompt_hash, embed_model, soegemetode, reranker),
     )
+    _send("start_trace", trace_id, tilstand=tilstand, spoergsmaal=spoergsmaal, chat_model=chat_model,
+          temperatur=temperatur, prompt_hash=prompt_hash, soegemetode=soegemetode, reranker=reranker,
+          eval_koersel_id=eval_koersel_id, testcase_id=testcase_id)
 
 
 def log_modelkald(trace_id, nr, runde, ms, tekst, taenkning, vaerktoejskald, finish_reason,
@@ -60,6 +78,7 @@ def log_modelkald(trace_id, nr, runde, ms, tekst, taenkning, vaerktoejskald, fin
         (trace_id, nr, str(runde), ms, tekst, taenkning, til_json(vaerktoejskald), finish_reason,
          tokens_ind, tokens_ud, tokens_taenkning, pris_usd),
     )
+    _send("modelkald", trace_id, nr, ms, None, finish_reason, tokens_ind, tokens_ud, tokens_taenkning, pris_usd)
 
 
 def log_vaerktoejskald(trace_id, nr, runde, ms, vaerktoej, argumenter, resultat, tilladt, dublet):
@@ -68,6 +87,7 @@ def log_vaerktoejskald(trace_id, nr, runde, ms, vaerktoej, argumenter, resultat,
         "values (?, ?, 'vaerktoejskald', ?, ?, ?, ?, ?, ?, ?)",
         (trace_id, nr, str(runde), ms, vaerktoej, til_json(argumenter), resultat, tilladt, dublet),
     )
+    _send("vaerktoejskald", trace_id, nr, ms, vaerktoej, tilladt, dublet)
 
 
 def afslut_trace(trace_id, status, ms_ialt, svar=None, kilder=None, fejl=None, antal_modelkald=0,
@@ -78,6 +98,8 @@ def afslut_trace(trace_id, status, ms_ialt, svar=None, kilder=None, fejl=None, a
         (status, ms_ialt, svar, til_json(kilder), fejl, antal_modelkald, antal_vaerktoejskald,
          tokens_ind, tokens_ud, pris_usd, trace_id),
     )
+    _send("afslut_trace", trace_id, status, ms_ialt, tokens_ind, tokens_ud, pris_usd, antal_modelkald,
+          antal_vaerktoejskald, fejl=fejl)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -115,6 +137,7 @@ def log_soegning(trace_id, vaerktoej, soegetekst, antal, embed_model, ms_ialt, m
             con.close()
     except Exception as fejl_ved_log:
         logning(f"Kunne ikke skrive søgningen til loggen: {fejl_ved_log!r}")
+    _send("soegning", trace_id, vaerktoej, soegetekst, antal, ms_ialt, maalinger, traef, fejl, soegemetode, reranker)
 
 
 def log_indlaesning(tabel, antal, embed_model, ms_ialt, frasorteret=None, fejl=None):

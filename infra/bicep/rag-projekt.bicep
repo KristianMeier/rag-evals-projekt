@@ -132,5 +132,58 @@ resource migSoegeData 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   }
 }
 
+// =============================================================================================
+// Trin 4: Application Insights. Appen sender ét trace pr. spørgsmål med OpenTelemetry (faelles/telemetri.py)
+// Oprettet med Azure CLI 15-12-2026 på brugerens ønske (ikke i portalen som de andre)
+// =============================================================================================
+
+// Log Analytics workspace: databasen, som Application Insights gemmer sine data i (tabellerne AppRequests og
+// AppDependencies). Man søger i den med KQL
+resource logWorkspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
+  name: 'log-rag-projekt'
+  location: location
+  properties: {
+    sku: {
+      name: 'PerGB2018' // betal pr. GB. De første 5 GB om måneden er gratis, derefter ca. 20 kr. pr. GB
+    }
+    retentionInDays: 30 // 31 dage er gratis
+    workspaceCapping: {
+      dailyQuotaGb: json('0.1') // dagligt loft: stopper indsamlingen ved 0,1 GB, så en fejl ikke kan blive dyr
+    }
+  }
+}
+
+resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
+  name: 'appi-rag-projekt'
+  location: location
+  kind: 'web'
+  properties: {
+    Application_Type: 'web'
+    WorkspaceResourceId: logWorkspace.id // "workspace-based": data ligger i workspacet ovenfor
+    IngestionMode: 'LogAnalytics'
+    // Nøgle-login slået fra: Azure tager kun imod data fra et login med rollen nedenfor. Connection string
+    // siger så kun, HVOR data skal hen, og giver ingen adgang alene
+    DisableLocalAuth: true
+  }
+}
+
+// Rollen hedder "Metrics", men den gælder al telemetri. I drift får appens managed identity den, ikke en person
+var monitoringMetricsPublisher = '3913510d-42f4-4e42-8a64-420c390055eb'
+
+resource migTelemetri 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(appInsights.id, minObjectId, monitoringMetricsPublisher)
+  scope: appInsights
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', monitoringMetricsPublisher)
+    principalId: minObjectId
+    principalType: 'User'
+  }
+}
+
+// Microsoft.Insights skulle først slås til på subscriptionen ("resource provider"). Portalen gør det af sig selv;
+// med CLI var det: az provider register --namespace Microsoft.Insights
+
 output keyVaultNavn string = noegler.name
 output soegeNavn string = soegning.name
+// Connection string skrives i .env som APPLICATIONINSIGHTS_CONNECTION_STRING
+output appInsightsConnectionString string = appInsights.properties.ConnectionString
