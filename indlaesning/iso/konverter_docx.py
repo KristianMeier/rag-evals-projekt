@@ -56,9 +56,10 @@ def tabel_til_md(tabel: Table) -> str:
     return "\n".join(raekker)
 
 
-def docx_til_md(sti: Path) -> str:
+def docx_til_md(kilde) -> str:
+    """kilde: en sti eller en åben fil (fx hentet fra OneDrive)."""
     dele = []
-    for blok in Document(str(sti)).iter_inner_content():
+    for blok in Document(str(kilde) if isinstance(kilde, Path) else kilde).iter_inner_content():
         md = tabel_til_md(blok) if isinstance(blok, Table) else afsnit_til_md(blok)
         if md:
             dele.append(md)

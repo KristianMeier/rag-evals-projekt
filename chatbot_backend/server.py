@@ -335,8 +335,12 @@ def hent_soegninger(hvor, orden, parametre):
     """Søgninger, hver med sine træf i rækkefølge."""
     raekker = hent(SOEGNINGER.format(hvor=hvor, orden=orden), parametre)
     traef = {s["id"]: [] for s in raekker}
-    for t in hent("select * from soege_traef where soegning_id in (select value from json_each(?)) "
-                  "order by soegning_id, rang", (liste(traef),)):
+    # Dokumentets version: den, der var indlæst, da der blev søgt. Help desk-sager kommer fra CSV-filerne under ét
+    for t in hent("select t.*, (select group_concat(v.version || ' (' || substr(v.aendret, 1, 10) || ', ' || v.kilde || ')', ', ') "
+                  "from dokument_versioner v where v.indlaest <= s.tid and (v.erstattet is null or v.erstattet > s.tid) "
+                  "and ((v.tabel = 'iso_procedure' and v.fil = t.kilde) or (v.tabel = 'helpdesk_sager' and t.kilde like 'INC%'))) "
+                  "as dokument_version from soege_traef t join soegninger s on s.id = t.soegning_id "
+                  "where t.soegning_id in (select value from json_each(?)) order by t.soegning_id, t.rang", (liste(traef),)):
         traef[t["soegning_id"]].append(t)
     return [{**s, "traef": traef[s["id"]]} for s in raekker]
 

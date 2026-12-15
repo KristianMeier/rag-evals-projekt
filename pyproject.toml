@@ -10,6 +10,7 @@ dependencies = [
     "fastapi",
     "httpx",
     "mcp>=2,<3",
+    "msal",
     "numpy>=2.5.5",
     "openai",
     "python-docx>=1.2.0",

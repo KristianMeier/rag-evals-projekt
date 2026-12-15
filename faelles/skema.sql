@@ -177,6 +177,21 @@ create table if not exists indlaesninger (
     fejl         text
 );
 
+-- Hver version af et dokument, der har været indlæst. En søgning på et tidspunkt brugte den version, der var indlæst
+-- da og ikke erstattet endnu. Rækker slettes aldrig, så gamle svar kan spores
+create table if not exists dokument_versioner (
+    id           integer primary key autoincrement,
+    tabel        text not null,                 -- iso_procedure | helpdesk_sager
+    fil          text not null,
+    kilde        text not null,                 -- lokal | azure (OneDrive via Microsoft Graph)
+    version      text,                          -- OneDrives versionsnummer, eller filens fingeraftryk (sha256) for lokal
+    indhold_id   text not null,                 -- ændres kun, når indholdet ændres (cTag i OneDrive)
+    aendret      text,                          -- filens egen ændringsdato (lastModifiedDateTime)
+    indlaest     text not null,
+    erstattet    text                           -- null = den, der bruges nu
+);
+create index if not exists dokument_versioner_idx on dokument_versioner (tabel, fil, indlaest);
+
 ---------------------------------------------------------------------------------------------------
 -- GENNEMGANG: kandidater til golden dataset (trin 3)
 -- 1. evals/kandidater.py vælger frasorterede help desk-sager og kører dem gennem systemet

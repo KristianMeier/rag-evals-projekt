@@ -117,6 +117,16 @@ docker compose run --rm -v ./indlaesning/iso/iso_files:/app/indlaesning/iso/iso_
 
 Af 2.000 sager beholdes 680. `indlaesning/help_desk/udtraek/` viser, hvad der kom med, og hvorfor resten blev sorteret fra. Reglerne står øverst i `indlaesning/help_desk/indlaes.py`.
 
+### Dokumenter fra OneDrive (Microsoft Graph)
+
+Med `"dokumenter": "azure"` i `settings.py` hentes filerne fra mappen `rag-projekt` i OneDrive, med undermappen `help_desk/sager` (CSV). ISO-dokumenterne er valgfri og lægges i `iso/iso_files` (Word). Det kræver en app-registrering for personlige Microsoft-konti med "Allow public client flows" og den delegerede rettighed `Files.Read`. Dens id skrives i `.env` som `GRAPH_CLIENT_ID`. Der er ingen client secret. Log ind én gang:
+
+```powershell
+docker compose run --rm app python -m indlaesning.graph
+```
+
+Derefter bruges de samme to indlæsningskommandoer som ellers. Kun nye, ændrede og slettede ISO-filer behandles. `--alle` tvinger det hele, fx når embedding-modellen er skiftet. Hver fils version gemmes i tabellen `dokument_versioner` og vises ved træffene i loggen, så et svar kan spores til den version, det byggede på.
+
 ## Log
 
 Alt ligger i databasen og vises på siden under **Log** og **Søgninger**. Id'et under hvert svar i chatten fører til hele forløbet: modelkald, tænkning, søgninger, træf, tokens og pris.

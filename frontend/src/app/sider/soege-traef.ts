@@ -29,7 +29,10 @@ import { Traef } from '../api';
             }
             <tr [class.ikke-givet]="t.rang > antal()">
               <td class="tal">{{ t.rang }}</td>
-              <td class="mono" style="word-break: break-all; min-width: 140px">{{ t.kilde }}</td>
+              <td class="mono" style="word-break: break-all; min-width: 140px">
+                {{ t.kilde }}
+                @if (t.dokument_version) { <div class="daempet" style="font-size: 0.75rem">version {{ t.dokument_version }}</div> }
+              </td>
               <td class="lille">{{ t.overskrift }}</td>
               <td>
                 <div class="afstand">

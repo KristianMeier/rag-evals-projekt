@@ -79,6 +79,7 @@ export interface Traef {
   rrf_score?: number | null;
   foer_rang?: number | null;
   rerank_score?: number | null;
+  dokument_version?: string | null; // den version, der var indlæst, da der blev søgt
 }
 
 export interface Soegning {

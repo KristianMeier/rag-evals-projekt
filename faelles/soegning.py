@@ -19,7 +19,7 @@ import httpx
 import numpy as np
 import snowballstemmer
 
-from faelles.db import forbind
+from faelles.db import forbind, til_json
 from faelles.konfiguration import hemmeligheder
 from faelles.llm import OPENROUTER_URL, embed
 
@@ -66,14 +66,18 @@ def til_blob(vektor):
     return np.asarray(vektor, dtype=np.float32).tobytes()
 
 
-def gem_raekker(con, tabel, kolonner, raekker):
-    """Erstatter hele tabellen og dens ordindeks. raekker: (værdier i samme rækkefølge som kolonner, vektor).
+def gem_raekker(con, tabel, kolonner, raekker, kun=None):
+    """Erstatter hele tabellen og dens ordindeks, eller kun rækkerne, hvor første kolonne er i listen kun.
+
+    raekker: (værdier i samme rækkefølge som kolonner, vektor).
 
     Kaldes inde i en transaktion, så de gamle data bevares, hvis noget fejler. Den sidste kolonne er indholdet og den
     næstsidste overskriften/emnet; de to kan findes med ordsøgning.
     """
-    con.execute(f"delete from {tabel}")
-    con.execute(f"delete from {tabel}_ord")
+    hvor = "" if kun is None else f" where {kolonner[0]} in (select value from json_each(?))"
+    valgte = () if kun is None else (til_json(list(kun)),)
+    con.execute(f"delete from {tabel}_ord" + (f" where rowid in (select id from {tabel}{hvor})" if hvor else ""), valgte)
+    con.execute(f"delete from {tabel}{hvor}", valgte)
     for vaerdier, vektor in raekker:
         ny = con.execute(
             f"insert into {tabel} ({', '.join(kolonner)}, embedding) values ({', '.join('?' * len(kolonner))}, ?)",

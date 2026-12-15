@@ -1,5 +1,9 @@
 """Indlæser help desk-sager fra CSV-filer i databasen med bge-m3.
 
+settings.py bestemmer, om CSV-filerne kommer fra mappen sager ("lokal") eller fra OneDrive ("azure"). Fra OneDrive
+springes indlæsningen over, hvis ingen fil er ændret (--alle tvinger den). Er bare én ændret, indlæses alle igen, for
+dubletter og ens løsninger findes på tværs af filerne.
+
 Ubrugelige sager sorteres fra (se reglerne nedenfor). Før der embeddes, skrives to filer til udtraek\\:
     til_embedding.csv   præcis de tekster, der embeddes (embed_tekst) og gemmes (content)
     frasorteret.csv     de sager, der er sorteret fra, og hvorfor
@@ -9,6 +13,7 @@ Kun udtrækket (ingen embedding eller database):  docker compose run --rm app py
 """
 
 import csv
+import io
 import re
 import sys
 import time
@@ -18,6 +23,7 @@ from pathlib import Path
 from faelles import llm, soegning
 from faelles.db import forbind
 from faelles.logning import log_indlaesning, logning
+from indlaesning import kilder
 
 MAPPE = Path(__file__).resolve().parent
 SAGER = MAPPE / "sager"  # CSV-filerne (semikolon-separeret, kolonner som nedenfor)
@@ -167,16 +173,24 @@ def skriv_csv(sti, raekker, kolonner):
         skriver.writerows(raekker)
 
 
-def main(kun_udtraek=False):
+def main(kun_udtraek=False, alle=False):
     start_tid = time.time()
-    filer = sorted(SAGER.glob("*.csv"))
+    filer = kilder.hent("help_desk")
     if not filer:
-        logning(f"ADVARSEL: Ingen CSV-filer fundet i {SAGER}. Tabellen røres ikke.")
+        logning(f"ADVARSEL: Ingen CSV-filer fundet (kilde: {kilder.KILDE}). Tabellen røres ikke.")
+        return
+    con = forbind()
+    try:
+        aendrede, vaek = kilder.aendringer(con, TABEL, filer)
+    finally:
+        con.close()
+    if kilder.KILDE == "azure" and not (aendrede or vaek or alle or kun_udtraek):
+        logning(f"Ingen af de {len(filer)} filer er ændret siden sidst. Intet at gøre.")
         return
     sager = []
     for fil in filer:
-        with fil.open(encoding="utf-8-sig", newline="") as f:
-            sager += list(csv.DictReader(f, delimiter=";"))
+        sager += list(csv.DictReader(io.StringIO(fil.tekst(), newline=""), delimiter=";"))
+    versioner = [] if kun_udtraek else [fil.version() for fil in filer]
     logning(f"Help desk-indlæsning startet. {len(sager)} sager fra {len(filer)} fil(er), tabel: {TABEL}")
 
     beholdte, frasorterede = sorter(sager)
@@ -203,6 +217,7 @@ def main(kun_udtraek=False):
         with con:  # én transaktion: går noget galt, bevares de gamle data
             soegning.gem_raekker(con, TABEL, ("sagsid", "kategori", "emne", "content"),
                                  zip([(s["SagsID"], s["Kategori"], s["Emne"], s["content"]) for s in beholdte], vektorer, strict=True))
+            kilder.gem_versioner(con, TABEL, filer, versioner, vaek)
     finally:
         con.close()
     logning(f"Help desk-indlæsning færdig: {len(beholdte)} sager indsat på {time.time() - start_tid:.0f} sekunder.")
@@ -217,7 +232,7 @@ def main(kun_udtraek=False):
 
 if __name__ == "__main__":
     try:
-        main(kun_udtraek="--proeve" in sys.argv)
+        main(kun_udtraek="--proeve" in sys.argv, alle="--alle" in sys.argv)
     except Exception as fejl:
         logning(f"FEJL: {fejl!r}\n{traceback.format_exc()}")
         log_indlaesning(TABEL, None, llm.EMBED_MODEL, None, fejl=f"{fejl!r}\n{traceback.format_exc()}")

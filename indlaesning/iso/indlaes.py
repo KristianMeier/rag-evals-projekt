@@ -1,19 +1,22 @@
-"""Indlæser markdown-filer fra indlaesning/iso/iso_files i databasen med bge-m3 (via OpenRouter).
+"""Indlæser ISO-dokumenterne i databasen med bge-m3 (via OpenRouter).
 
 Start fra projektmappen:  docker compose run --rm app python -m indlaesning.iso.indlaes
+
+settings.py bestemmer, hvor de kommer fra: markdown-filerne i iso_files ("lokal") eller Word-filerne i OneDrive ("azure").
+Fra OneDrive indlæses kun nye og ændrede filer. --alle tager dem alle, fx når embedding-modellen er skiftet.
 """
 
 import re
 import sys
 import time
 import traceback
-from pathlib import Path
+from pathlib import PurePosixPath
 
 from faelles import llm, soegning
 from faelles.db import forbind
 from faelles.logning import log_indlaesning, logning
+from indlaesning import kilder
 
-MAPPE = Path(__file__).resolve().parent / "iso_files"  # markdown-filerne ligger ved siden af dette script
 MAX_TEGN = 1500  # bge-m3 kan læse 8192 tokens, så chunks må gerne være større
 OVERLAP = 200
 BATCH = 16
@@ -61,29 +64,43 @@ def split_lang_tekst(tekst: str):
     return chunks
 
 
-def main():
+def main(alle=False):
     start_tid = time.time()
-    logning(f"Indlæsning startet. Mappe: {MAPPE}, model: {llm.EMBED_MODEL}, tabel: {TABEL}")
+    logning(f"Indlæsning startet. Kilde: {kilder.KILDE}, model: {llm.EMBED_MODEL}, tabel: {TABEL}")
+    dokumenter = kilder.hent("iso")
+    if not dokumenter:
+        logning("ADVARSEL: Ingen ISO-dokumenter fundet. Tabellen røres ikke.")
+        return
+    con = forbind()
+    try:
+        aendrede, vaek = kilder.aendringer(con, TABEL, dokumenter)
+    finally:
+        con.close()
+    if alle or kilder.KILDE == "lokal":
+        aendrede = dokumenter
+    if not aendrede and not vaek:
+        logning(f"Ingen af de {len(dokumenter)} filer er ændret siden sidst. Intet at gøre.")
+        return
+    logning(f"{len(aendrede)} af {len(dokumenter)} filer er nye eller ændrede, {len(vaek)} er fjernet")
     llm.tjek_model()
     logning(f"Dimension {len(llm.embed(['test'])[0])}")
 
     rækker = []  # (filnavn, overskrift, chunk_nr, content, tekst_til_embedding)
-    filer = sorted(MAPPE.rglob("*.md"))
-    if not filer:
-        logning(f"ADVARSEL: Ingen markdown-filer fundet i {MAPPE}. Tabellen røres ikke.")
-        return
-    for fil in filer:
-        tekst = fil.read_text(encoding="utf-8").replace("\x00", "")
+    versioner = []
+    for dokument in aendrede:
+        tekst = dokument.tekst().replace("\r\n", "\n").replace("\x00", "")
+        versioner.append(dokument.version())
+        stamme = PurePosixPath(dokument.fil).stem
         nr = 0
         for overskrift, sektion in split_paa_overskrifter(tekst):
             for chunk in split_lang_tekst(sektion):
                 # Filnavn og overskrift med i det, der embeddes, giver bedre søgetræf
-                kontekst = f"{fil.stem} | {overskrift}\n\n{chunk}" if overskrift else f"{fil.stem}\n\n{chunk}"
-                rækker.append((str(fil.relative_to(MAPPE)), overskrift, nr, chunk, kontekst))
+                kontekst = f"{stamme} | {overskrift}\n\n{chunk}" if overskrift else f"{stamme}\n\n{chunk}"
+                rækker.append((dokument.fil, overskrift, nr, chunk, kontekst))
                 nr += 1
-        logning(f"  {fil.relative_to(MAPPE)}: {nr} chunks")
+        logning(f"  {dokument.fil} (version {versioner[-1]}): {nr} chunks")
 
-    logning(f"{len(filer)} filer, {len(rækker)} chunks i alt.")
+    logning(f"{len(aendrede)} filer, {len(rækker)} chunks i alt.")
 
     # Alle vektorer hentes først, så databasen kun er låst et øjeblik, og der kan søges imens
     vektorer = []
@@ -95,16 +112,19 @@ def main():
     try:
         with con:  # én transaktion: går noget galt, bevares de gamle data
             soegning.gem_raekker(con, TABEL, ("filnavn", "chunk_nr", "overskrift", "content"),
-                                 zip([(filnavn, nr, overskrift, chunk) for filnavn, overskrift, nr, chunk, _ in rækker], vektorer, strict=True))
+                                 zip([(filnavn, nr, overskrift, chunk) for filnavn, overskrift, nr, chunk, _ in rækker], vektorer, strict=True),
+                                 kun=None if len(aendrede) == len(dokumenter) else [d.fil for d in aendrede] + vaek)
+            kilder.gem_versioner(con, TABEL, aendrede, versioner, vaek)
+            i_alt = con.execute(f"select count(*) from {TABEL}").fetchone()[0]
     finally:
         con.close()
     logning(f"Indlæsning færdig: {len(rækker)} chunks indsat på {time.time() - start_tid:.0f} sekunder.")
-    log_indlaesning(TABEL, len(rækker), llm.EMBED_MODEL, round((time.time() - start_tid) * 1000))
+    log_indlaesning(TABEL, i_alt, llm.EMBED_MODEL, round((time.time() - start_tid) * 1000))
 
 
 if __name__ == "__main__":
     try:
-        main()
+        main(alle="--alle" in sys.argv)
     except Exception as fejl:
         logning(f"FEJL: {fejl!r}\n{traceback.format_exc()}")
         log_indlaesning(TABEL, None, llm.EMBED_MODEL, None, fejl=f"{fejl!r}\n{traceback.format_exc()}")
