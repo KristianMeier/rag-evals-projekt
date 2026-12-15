@@ -20,7 +20,7 @@ Målet er at lære, hvordan professionelle laver evals af et RAG-system, trin fo
 | 7. Eksperimenter | ❌ |
 
 **Næste skridt:**
-1. Azure-versionen, ét trin ad gangen: Key Vault ✅ (14-12-2026), Microsoft Graph ✅ (15-12-2026, help desk fra OneDrive, samme Recall@5), Azure AI Search ✅ (15-12-2026, Free, samme vektorer, vektorsøgning helt ens) og Application Insights ✅ (15-12-2026, OpenTelemetry, ét trace pr. spørgsmål på tværs af backend og MCP). Skiftes i `settings.py`.
+1. Azure-versionen, ét trin ad gangen: Key Vault ✅ (14-12-2026), Microsoft Graph ✅ (15-12-2026, help desk fra OneDrive, samme Recall@5), Azure AI Search ✅ (15-12-2026, Free, samme vektorer, vektorsøgning helt ens) og Application Insights ✅ (15-12-2026, OpenTelemetry, ét trace pr. spørgsmål på tværs af backend og MCP). Trin 5 ✅: hele systemet med lokal og Azure-søgning, to kørsler hver (26–29), faithfulness 0,75 i begge, forskel mindre end støjen. Skiftes i `settings.py`.
 2. Skriv flere spørgsmål, hvor systemet skal sige fra eller spørge ind. Der er kun 4, og 2 af dem er næsten ens.
 3. Kalibrér dommeren: bedøm 30-40 svar selv, og sammenlign. Indtil da siger tallene kun noget om forskellen mellem to opsætninger.
 
