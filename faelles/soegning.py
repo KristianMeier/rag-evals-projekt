@@ -22,6 +22,7 @@ import snowballstemmer
 from faelles.db import forbind, til_json
 from faelles.konfiguration import hemmeligheder
 from faelles.llm import OPENROUTER_URL, embed
+from settings import BACKEND
 
 METODER = ("vektor", "hybrid")
 STANDARD_METODE = "vektor"
@@ -150,6 +151,19 @@ def soeg(tabel, spoergsmaal, antal, metode=STANDARD_METODE, reranker=None, hent=
     maalinger["ms_embed"] = round((time.perf_counter() - start) * 1000)
 
     start = time.perf_counter()
+    if BACKEND["soegning"] == "azure":
+        # Kun søgemotoren skifter. Azure giver ikke pladserne i de to lister i hybrid, kun RRF-summen
+        from faelles import azure_search
+
+        kandidater = [
+            {"raekke": (*raekke, afstand), "afstand": afstand, "vektor_rang": None, "ord_rang": None,
+             "rrf_score": round(rrf, 5) if rrf is not None else None, "foer_rang": nr, "rerank_score": None}
+            for nr, (raekke, afstand, rrf) in enumerate(
+                azure_search.soeg(tabel, spoergsmaal, embedding, metode, hent), start=1)
+        ]
+        maalinger["ms_db"] = round((time.perf_counter() - start) * 1000)
+        return _rerank(kandidater, maalinger, spoergsmaal, opsaetning, reranker)
+
     con = forbind()
     try:
         afstande = vektorsoegning(con, tabel, embedding)
@@ -192,6 +206,11 @@ def soeg(tabel, spoergsmaal, antal, metode=STANDARD_METODE, reranker=None, hent=
         for nr, i in enumerate(ids, start=1)
     ]
 
+    return _rerank(kandidater, maalinger, spoergsmaal, opsaetning, reranker)
+
+
+def _rerank(kandidater, maalinger, spoergsmaal, opsaetning, reranker):
+    """Samme reranker-trin, uanset om kandidaterne kommer fra SQLite eller Azure."""
     if reranker and kandidater:
         start = time.perf_counter()
         scores, pris = rerank(spoergsmaal, [opsaetning["rerank_tekst"](k["raekke"]) for k in kandidater],

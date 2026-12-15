@@ -3,12 +3,12 @@
 BACKEND = {
     "secrets":      "azure",   # "azure" = Azure Key Vault,          "lokal" = .env
     "dokumenter":   "azure",   # "azure" = Microsoft Graph,          "lokal" = filer i indlaesning/
-    "soegning":     "lokal",   # "azure" = Azure AI Search,          "lokal" = SQLite + bge-m3 + BM25 + RRF + reranker
+    "soegning":     "azure",   # "azure" = Azure AI Search,          "lokal" = SQLite + bge-m3 + BM25 + RRF + reranker
     "monitorering": "lokal",   # "azure" = Application Insights,     "lokal" = egen log i databasen
 }
 
 # Dele, hvor Azure-udgaven er bygget. Resten kommer trin for trin
-AZURE_KLAR = {"secrets", "dokumenter"}
+AZURE_KLAR = {"secrets", "dokumenter", "soegning"}
 
 for _del, _valg in BACKEND.items():
     if _valg not in ("lokal", "azure"):

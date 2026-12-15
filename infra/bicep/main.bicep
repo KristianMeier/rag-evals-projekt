@@ -31,6 +31,9 @@ param minObjectId string
 @description('Hvem budget-alarmen sendes til')
 param alarmMail string
 
+@description('Navnet på søgetjenesten (Azure AI Search). Skal være unikt i hele Azure')
+param soegeNavn string
+
 // ---------------------------------------------------------------------------------------------
 // Resource group: "mappen", som alt i projektet ligger i. Slettes den, forsvinder alt indhold med den
 // ---------------------------------------------------------------------------------------------
@@ -48,7 +51,9 @@ module indhold 'rag-projekt.bicep' = {
     keyVaultNavn: keyVaultNavn
     minObjectId: minObjectId
     alarmMail: alarmMail
+    soegeNavn: soegeNavn
   }
 }
 
 output keyVaultNavn string = indhold.outputs.keyVaultNavn // skrives i .env som AZURE_KEY_VAULT_NAVN
+output soegeNavn string = indhold.outputs.soegeNavn // skrives i .env som AZURE_SEARCH_NAVN

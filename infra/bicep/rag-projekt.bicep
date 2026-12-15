@@ -6,6 +6,9 @@ param keyVaultNavn string
 param minObjectId string
 param alarmMail string
 
+@description('Navnet på søgetjenesten (Azure AI Search). Skal være unikt i hele Azure')
+param soegeNavn string
+
 // =============================================================================================
 // Trin 1: Key Vault med de to nøgler (OPENROUTER-API-KEY og MCP-TOKEN)
 // =============================================================================================
@@ -82,4 +85,52 @@ resource budget 'Microsoft.Consumption/budgets@2023-11-01' = {
 // Se graph-app.bicep. Mappen i OneDrive er ikke Azure og kan ikke beskrives i Bicep
 // =============================================================================================
 
+// =============================================================================================
+// Trin 3: Azure AI Search (i portalen hedder den nu "Foundry IQ (Azure AI Search)")
+// Kun søgemotoren skifter: rækkerne og bge-m3-vektorerne kopieres fra SQLite. Indekserne (helpdesk-sager og
+// iso-procedure) er ikke en Azure-resource, men data i tjenesten. De oprettes af indlaesning/azure_search.py
+// =============================================================================================
+resource soegning 'Microsoft.Search/searchServices@2025-05-01' = {
+  name: soegeNavn
+  location: location
+  sku: {
+    name: 'free' // 0 kr.: 50 MB og 3 indekser, ingen SLA. Kun én Free pr. subscription. I drift mindst 'basic'
+  }
+  properties: {
+    replicaCount: 1 // kopier af indekset til flere samtidige søgninger. Free har altid 1
+    partitionCount: 1 // dele af lageret. Free har altid 1
+    hostingMode: 'Default'
+    // portalen: Security + networking → Keys → "Role-based access control".
+    // API-nøgler slået fra: kun login med en rolle virker, så ingen nøgle kan blive lækket
+    disableLocalAuth: true
+    publicNetworkAccess: 'enabled' // Free kan ikke have firewall eller private endpoint. I drift: 'disabled'
+  }
+}
+
+// Ejer af subscriptionen giver ikke adgang til indholdet. To roller, kun på denne søgetjeneste:
+var searchServiceContributor = '7ca78c08-252a-4471-8644-bb5ff32d4ba0' // oprette og ændre indekser
+var searchIndexDataContributor = '8ebe5a00-799e-43f5-93ac-243d3dce84a7' // lægge dokumenter ind og søge
+// var searchIndexDataReader  = '1407120a-92aa-4202-b7e9-c0e197c71c8f' // kun søge. Nok til en app i drift
+
+resource migSoegeTjeneste 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(soegning.id, minObjectId, searchServiceContributor)
+  scope: soegning
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', searchServiceContributor)
+    principalId: minObjectId
+    principalType: 'User'
+  }
+}
+
+resource migSoegeData 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(soegning.id, minObjectId, searchIndexDataContributor)
+  scope: soegning
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', searchIndexDataContributor)
+    principalId: minObjectId
+    principalType: 'User'
+  }
+}
+
 output keyVaultNavn string = noegler.name
+output soegeNavn string = soegning.name

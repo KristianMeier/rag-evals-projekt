@@ -63,6 +63,7 @@ docker compose up -d --build
 | Indlæs ISO-dokumenterne igen | `docker compose run --rm app python -m indlaesning.iso.indlaes` |
 | Se, hvilke help desk-sager der kommer med | `docker compose run --rm app python -m indlaesning.help_desk.indlaes --proeve` |
 | Indlæs help desk-sagerne igen | `docker compose run --rm app python -m indlaesning.help_desk.indlaes` |
+| Kopiér sager og ISO til Azure AI Search (når `"soegning": "azure"`) | `docker compose run --rm app python -m indlaesning.azure_search` |
 | Importér Claudes forslag til facit | `docker compose run --rm app python -m evals.importer_claude` |
 | Lav et udkast til datasæt | `docker compose run --rm app python -m evals.datasaet --udkast` |
 | Lav en godkendt version | `docker compose run --rm app python -m evals.datasaet --version v0.1` |
@@ -126,6 +127,10 @@ docker compose run --rm app python -m indlaesning.graph
 ```
 
 Derefter bruges de samme to indlæsningskommandoer som ellers. Kun nye, ændrede og slettede ISO-filer behandles. `--alle` tvinger det hele, fx når embedding-modellen er skiftet. Hver fils version gemmes i tabellen `dokument_versioner` og vises ved træffene i loggen, så et svar kan spores til den version, det byggede på.
+
+### Søgning i Azure AI Search
+
+Med `"soegning": "azure"` i `settings.py` henter søgningen kandidaterne fra Azure AI Search i stedet for SQLite. Navnet på søgetjenesten står i `.env` som `AZURE_SEARCH_NAVN`. API-nøgler er slået fra, så dit `az login` skal have rollerne Search Service Contributor og Search Index Data Contributor på tjenesten. `indlaesning/azure_search.py` kopierer rækkerne og vektorerne fra SQLite, så kør den efter hver indlæsning. Reranker, top-k og embedding-model er de samme som lokalt.
 
 ## Log
 
