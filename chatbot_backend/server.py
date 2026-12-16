@@ -25,8 +25,10 @@ værktøjskald (tabellerne traces og trace_trin). MCP-serveren logger selv sine 
 Start: docker compose up --build  (start_alle.py starter denne server på port 7865 og MCP-serveren)
 """
 
+import asyncio
 import hashlib
 import json
+import random
 import re
 import time
 import traceback
@@ -44,12 +46,14 @@ from pydantic import BaseModel, Field
 
 from chatbot_backend.tilstande import STANDARD, TILSTANDE
 from evals.statistik import bootstrap_ki, parret
+from faelles import koe
 from faelles import logning as logdb
 from faelles import soegning
 from faelles.db import forbind
 from faelles.konfiguration import hemmeligheder, kraev
 from faelles.llm import EMBED_MODEL
 from faelles.logning import logning
+from settings import ONLINE_EVAL_ANDEL
 
 PORT = 7865
 MCP_URL = "http://localhost:7862/mcp"  # MCP-serveren kører i samme container
@@ -241,6 +245,26 @@ async def besvar(spoergsmaal, tilstand, spor, soegemetode, reranker):
                 return besked.content, kilder
 
 
+_baggrund = set()  # referencer til opgaverne, så de ikke bliver ryddet op, før de er færdige
+
+
+def _send_i_baggrunden(emne, data, besked_id):
+    """Sender et event til beskedkøen uden at vente. Fejler det, logges det, og svaret er stadig gyldigt.
+
+    Svaret er allerede gemt, når eventet sendes. Fejler afsendelsen, bliver svaret bare ikke bedømt (ingen række i
+    online_evals). En outbox-tabel ville løse det: gem eventet i samme transaktion som svaret, og send det bagefter.
+    """
+    async def kør():
+        try:
+            await asyncio.to_thread(koe.send, emne, data, besked_id)
+        except Exception as fejl:
+            logning(f"Kunne ikke sende {emne} [{besked_id}] til køen: {fejl!r}")
+
+    opgave = asyncio.create_task(kør())
+    _baggrund.add(opgave)
+    opgave.add_done_callback(_baggrund.discard)
+
+
 @app.post("/api/spoerg")
 async def spoerg(data: Spoergsmaal):
     """Modtager et spørgsmål og sender svaret tilbage som JSON med trace-id'et."""
@@ -285,6 +309,10 @@ async def spoerg(data: Spoergsmaal):
 
     kildeliste = brugte_kilder(svar, kilder)
     afslut("ok", svar=svar, kilder=kildeliste)
+    # Online eval: kun chattens svar med kilder (eval-kørsler har deres egen dommer). Sendes i baggrunden, så
+    # brugeren ikke venter på køen
+    if data.kilde == "chat" and tilstand["vaerktoejer"] and random.random() < ONLINE_EVAL_ANDEL:
+        _send_i_baggrunden("svar.givet", {"trace_id": spor.id}, spor.id)
     logning(f"Spørgsmål [{spor.id}] ({navn}): {spoergsmaal!r} | {spor.vaerktoejskald} værktøjskald "
             f"| {time.time() - start_tid:.1f} sek.")
     return {"svar": svar, "kilder": kildeliste, "id": spor.id}

@@ -4,6 +4,8 @@
 #
 #   web  (7864)  Angular-siden (nginx). Sender /api/... videre til app
 #   app  (7865)  chatbot-backend + MCP-server (7862)
+#   rabbitmq     beskedkøen. Management-siden: http://localhost:15672 (bruger rag, kode RABBITMQ_KODE i .env)
+#   worker       online evals: bedømmer chattens svar i baggrunden (online_eval/worker.py)
 #
 # Databasen er filen data/rag.db (SQLite) i projektmappen. Derfor kan alt i Docker slettes, uden at data går tabt
 
@@ -27,6 +29,41 @@ services:
       - "7862:7862"  # MCP-server
       - "7865:7865"  # chatbot-backend (API)
 
+  # Beskedkøen. Backenden sender "svar.givet", workeren lytter. De kender ikke hinanden, kun køen
+  rabbitmq:
+    image: rabbitmq:4-management
+    restart: unless-stopped
+    hostname: rabbitmq  # RabbitMQ gemmer data under værtsnavnet, så det skal være det samme efter en genstart
+    environment:
+      RABBITMQ_DEFAULT_USER: rag
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_KODE:?RABBITMQ_KODE mangler i .env}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq  # køer og beskeder overlever en genstart
+    ports:
+      - "127.0.0.1:15672:15672"  # management-siden, kun fra din egen pc. Selve køen (5672) er kun inde i Docker
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  # Online evals. Samme image som app, men sin egen container: den kan stoppes, genstartes og skaleres for sig.
+  # Stopper du den, venter beskederne i køen, til den starter igen
+  worker:
+    build: .
+    command: ["python", "-m", "online_eval.worker"]
+    restart: unless-stopped
+    stop_signal: SIGINT
+    env_file: .env
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
+      - ./settings.py:/app/settings.py:ro
+      - ${USERPROFILE:-${HOME}}/.azure-rag-projekt:/azure
+      - ./evals:/app/evals
+
   web:
     build: ./frontend
     restart: unless-stopped  # starter igen sammen med Docker, medmindre du selv har stoppet den
@@ -34,3 +71,6 @@ services:
       - app
     ports:
       - "7864:80"    # Angular-siden
+
+volumes:
+  rabbitmq-data:

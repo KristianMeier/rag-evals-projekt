@@ -219,6 +219,22 @@ create table if not exists kandidater (
     split               text      -- dev | test. Ligger fast, når den først er valgt
 );
 
+-- Online evals: rigtige svar fra chatten, bedømt i baggrunden af online_eval/worker.py. Backenden sender eventet
+-- "svar.givet" til beskedkøen (faelles/koe.py), og workeren skriver resultatet her. Én række pr. svar (idempotens)
+create table if not exists online_evals (
+    trace_id      text primary key references traces(id),
+    status        text not null,            -- koerer | faerdig | fejlet
+    faithfulness  real,                     -- null: intet at bedømme, eller dommeren fejlede
+    begrundelse   text,                     -- dommerens påstande med ✓ og ✗
+    dommer        text,
+    pris_usd      real,
+    forsoeg       int not null default 1,   -- leveringer fra køen, inkl. fejlede
+    dubletter     int not null default 0,   -- samme besked modtaget igen, efter den var færdig. Bedømmes ikke igen
+    fejl          text,                     -- seneste fejl
+    modtaget      text not null default (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    faerdig       text
+);
+
 -- Pooling: de bedste træf fra flere søgemetoder samlet, så facit bliver (næsten) komplet.
 -- Hver sag får en grad:  2 = kernesag (løser samme problem)  1 = nær variant eller delvis løsning  0 = ikke relevant
 -- Kernesagerne bliver relevant_doc_ids i datasættet; 1 og 2 står i relevance_grades.

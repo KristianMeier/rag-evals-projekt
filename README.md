@@ -78,8 +78,10 @@ Koden kopieres ind i imaget, så brug `--build` efter ændringer. Undtagelsen er
 
 ```
 Browser ──► web (7864, nginx med Angular-siden) ──/api──► app (7865, backend) ──► OpenRouter (qwen 4)
+                                                             │  │
+                                                             │  └──► MCP-server (7862) ──► data/rag.db
                                                              │
-                                                             └──► MCP-server (7862) ──► data/rag.db
+                                                             └─"svar.givet"─► rabbitmq ──► worker (online evals)
 ```
 
 | Mappe | Rolle |
@@ -90,6 +92,7 @@ Browser ──► web (7864, nginx med Angular-siden) ──/api──► app (7
 | `faelles/` | `soegning.py` (vektor, hybrid, reranker), `db.py` og `skema.sql` (databasen), `logning.py`, `llm.py` (embeddings) |
 | `indlaesning/` | Fra dokumenter og CSV til databasen. Kildefilerne ligger i `iso/iso_files/` og `help_desk/sager/` |
 | `evals/` | Kandidater, facit, datasæt og eval-kørsler |
+| `online_eval/` | Workeren, der bedømmer chattens svar i baggrunden. Får beskeder fra køen i `faelles/koe.py` |
 | `data/` | Databasen |
 
 ## Søgning
@@ -137,6 +140,20 @@ Med `"soegning": "azure"` i `settings.py` henter søgningen kandidaterne fra Azu
 Alt ligger i databasen og vises på siden under **Log** og **Søgninger**. Id'et under hvert svar i chatten fører til hele forløbet: modelkald, tænkning, søgninger, træf, tokens og pris.
 
 Vil du se direkte i tabellerne, så åbn `data/rag.db` med en SQLite-udvidelse i VS Code eller DB Browser for SQLite. Åbn den skrivebeskyttet, mens containerne kører.
+
+## Online evals og beskedkøen
+
+Hvert svar fra chatten bedømmes i baggrunden, mens brugeren allerede har fået svaret. Backenden sender eventet `svar.givet` med trace-id'et til RabbitMQ, og workeren i containeren `worker` lader dommeren bedømme faithfulness. Resultatet står i tabellen `online_evals`. Andelen, der bedømmes, står i `ONLINE_EVAL_ANDEL` i [settings.py](settings.py).
+
+- **Opsætning:** `RABBITMQ_KODE` i `.env`. Management-siden er på http://localhost:15672 (bruger `rag`).
+- **Idempotens:** samme besked kan komme flere gange. Et svar, der allerede er bedømt, springes over og tælles i `dubletter`.
+- **Retries:** fejler dommeren, prøves beskeden igen efter 2, 4, 8 og 16 sekunder.
+- **Dead-letter:** efter 5 forsøg flyttes beskeden til køen `online-eval.dead`, og svaret får status `fejlet`.
+- **Redrive**, når fejlen er rettet: `docker compose exec app python -c "from faelles import koe; print(koe.genkoer_dead('online-eval'))"`
+- **Er RabbitMQ nede,** får brugeren stadig sit svar. Det bliver bare ikke bedømt (en outbox-tabel ville løse det).
+- **Stoppes workeren,** venter beskederne i køen, til den starter igen.
+
+Test af fejl: `docker compose exec -e ONLINE_EVAL_TVING_FEJL=1 app python -m online_eval.worker` lader alle forsøg fejle.
 
 ## Fejlfinding
 

@@ -15,6 +15,7 @@ dependencies = [
     "opentelemetry-sdk",
     "numpy>=2.5.5",
     "openai",
+    "pika",
     "python-docx>=1.2.0",
     "snowballstemmer>=3",
     "uvicorn",

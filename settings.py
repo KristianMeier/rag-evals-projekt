@@ -5,7 +5,11 @@ BACKEND = {
     "dokumenter":   "azure",   # "azure" = Microsoft Graph,          "lokal" = filer i indlaesning/
     "soegning":     "azure",   # "azure" = Azure AI Search,          "lokal" = SQLite + bge-m3 + BM25 + RRF + reranker
     "monitorering": "azure",   # "azure" = Application Insights,     "lokal" = egen log i databasen
+    "koe":          "lokal",   # "azure" = Azure Service Bus,         "lokal" = RabbitMQ i Docker
 }
+
+# Online evals: så stor en andel af chattens svar bedømmes i baggrunden (1.0 = alle). I drift typisk 0.1-0.2
+ONLINE_EVAL_ANDEL = 1.0
 
 # Dele, hvor Azure-udgaven er bygget. Resten kommer trin for trin
 AZURE_KLAR = {"secrets", "dokumenter", "soegning", "monitorering"}

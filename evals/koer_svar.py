@@ -92,9 +92,12 @@ def hent_trace(con, trace_id):
     return {"svar": svar or "", "kilder": "\n\n".join(tekster), "ms": ms, "pris": (pris or 0) + rerank}
 
 
-def doem(klient, spoergsmaal, trace):
-    """faithfulness. Returnerer (score eller None, begrundelse, pris). None: intet at bedømme, eller dommeren fejlede."""
-    for forsoeg in range(1, FORSOEG + 1):
+def doem(klient, spoergsmaal, trace, forsoeg_ialt=FORSOEG, kast_fejl=False):
+    """faithfulness. Returnerer (score eller None, begrundelse, pris). None: intet at bedømme, eller dommeren fejlede.
+
+    kast_fejl: fejler dommeren, kastes fejlen i stedet. Online evals bruger det, så køen kan prøve igen.
+    """
+    for forsoeg in range(1, forsoeg_ialt + 1):
         try:
             r = klient.chat.completions.create(
                 model=DOMMER, temperature=0, response_format=SKEMA, max_tokens=6000,
@@ -109,7 +112,9 @@ def doem(klient, spoergsmaal, trace):
             tekst = "\n".join(f"{'✓' if p['stoettet'] else '✗'} {p['paastand']} ({p['begrundelse']})" for p in paastande)
             return sum(p["stoettet"] for p in paastande) / len(paastande), tekst, pris
         except Exception as fejl:
-            if forsoeg == FORSOEG:
+            if forsoeg == forsoeg_ialt:
+                if kast_fejl:
+                    raise
                 return None, f"Dommeren fejlede: {fejl!r}", 0
             time.sleep(2 * forsoeg)
 
