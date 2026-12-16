@@ -8,6 +8,7 @@
     GET  /api/soegninger          de seneste søgninger i MCP-serveren med træf
     GET  /api/indlaesninger       indlæsningerne af data
     GET  /api/eval/koersler       eval-kørsler med gennemsnit   GET /api/eval/koersler/<id>   én kørsel med alle scores
+    GET  /api/koe                 beskedkøen: ventende beskeder og online evals   POST /api/koe/genkoer   redrive
 
 Tilstanden (dropdown'en på siden) bestemmer systemprompt og hvilke MCP-værktøjer modellen må bruge.
 Se tilstande.py. "normal" har ingen værktøjer og går direkte til modellen.
@@ -248,17 +249,32 @@ async def besvar(spoergsmaal, tilstand, spor, soegemetode, reranker):
 _baggrund = set()  # referencer til opgaverne, så de ikke bliver ryddet op, før de er færdige
 
 
-def _send_i_baggrunden(emne, data, besked_id):
-    """Sender et event til beskedkøen uden at vente. Fejler det, logges det, og svaret er stadig gyldigt.
+def _online_eval_status(trace_id, status, fejl=None):
+    con = forbind()
+    try:
+        with con:
+            con.execute("insert into online_evals (trace_id, status, fejl) values (?, ?, ?) on conflict (trace_id) "
+                        "do update set status = excluded.status, fejl = excluded.fejl", (trace_id, status, fejl))
+    finally:
+        con.close()
 
-    Svaret er allerede gemt, når eventet sendes. Fejler afsendelsen, bliver svaret bare ikke bedømt (ingen række i
-    online_evals). En outbox-tabel ville løse det: gem eventet i samme transaktion som svaret, og send det bagefter.
+
+def _bestil_online_eval(trace_id):
+    """Sender eventet "svar.givet" til beskedkøen uden at brugeren venter. Fejler det, er svaret stadig gyldigt.
+
+    Svaret får status "i_koe" i online_evals, før eventet sendes, så siden kan vise "i kø" med det samme. Fejler
+    afsendelsen, får det status "ikke_sendt" og bliver ikke bedømt. Går backenden ned imellem de to skridt, står det
+    som "i_koe" for altid. Det løser en outbox: gem eventet i samme transaktion som svaret, og lad en anden proces
+    sende det og markere det som sendt (det er "dual write"-problemet: database og kø kan ikke opdateres atomart).
     """
+    _online_eval_status(trace_id, "i_koe")
+
     async def kør():
         try:
-            await asyncio.to_thread(koe.send, emne, data, besked_id)
+            await asyncio.to_thread(koe.send, "svar.givet", {"trace_id": trace_id}, trace_id)
         except Exception as fejl:
-            logning(f"Kunne ikke sende {emne} [{besked_id}] til køen: {fejl!r}")
+            logning(f"Kunne ikke sende svar.givet [{trace_id}] til {koe.NAVN}: {fejl!r}")
+            _online_eval_status(trace_id, "ikke_sendt", f"{koe.NAVN}: {fejl!r}")
 
     opgave = asyncio.create_task(kør())
     _baggrund.add(opgave)
@@ -312,7 +328,7 @@ async def spoerg(data: Spoergsmaal):
     # Online eval: kun chattens svar med kilder (eval-kørsler har deres egen dommer). Sendes i baggrunden, så
     # brugeren ikke venter på køen
     if data.kilde == "chat" and tilstand["vaerktoejer"] and random.random() < ONLINE_EVAL_ANDEL:
-        _send_i_baggrunden("svar.givet", {"trace_id": spor.id}, spor.id)
+        _bestil_online_eval(spor.id)
     logning(f"Spørgsmål [{spor.id}] ({navn}): {spoergsmaal!r} | {spor.vaerktoejskald} værktøjskald "
             f"| {time.time() - start_tid:.1f} sek.")
     return {"svar": svar, "kilder": kildeliste, "id": spor.id}
@@ -412,11 +428,12 @@ def oversigt():
 @app.get("/api/traces")
 def traces(limit: int = 200, kilde: str | None = None, tilstand: str | None = None):
     return hent(
+        "select t.*, o.status as online_status, o.faithfulness as online_faithfulness from ("
         "select id, tid, kilde, tilstand, spoergsmaal, status, ms_ialt, antal_modelkald, antal_vaerktoejskald, "
         "tokens_ind, tokens_ud, pris_usd, chat_model, prompt_hash, eval_koersel_id, testcase_id, "
         "soegemetode, reranker "
         "from traces where (? is null or kilde = ?) and (? is null or tilstand = ?) "
-        "order by tid desc limit ?",
+        "order by tid desc limit ?) t left join online_evals o on o.trace_id = t.id order by t.tid desc",
         (kilde, kilde, tilstand, tilstand, min(limit, 1000)),
     )
 
@@ -430,7 +447,31 @@ def trace(trace_id: str):
         **raekker[0],
         "trin": hent("select * from trace_trin where trace_id = ? order by nr", (trace_id,)),
         "soegninger": hent_soegninger("where trace_id = ?", "asc", (trace_id, 100)),
+        "online_eval": next(iter(hent("select * from online_evals where trace_id = ?", (trace_id,))), None),
     }
+
+
+@app.get("/api/koe")
+def koe_status():
+    """Beskedkøen: antal ventende beskeder (fra køen selv) og online evals (fra databasen)."""
+    try:
+        koeer, fejl = koe.antal(), None
+    except Exception as e:
+        koeer, fejl = None, f"{e!r}"
+    return {
+        "navn": koe.NAVN, "koeer": koeer, "fejl": fejl, "maks_forsoeg": koe.MAKS_FORSOEG,
+        "andel": ONLINE_EVAL_ANDEL,
+        "status": hent("select status, count(*) as antal, avg(faithfulness) as faithfulness, "
+                       "sum(pris_usd) as pris_usd, sum(dubletter) as dubletter from online_evals group by status"),
+        "seneste": hent("select o.*, t.spoergsmaal, t.tid from online_evals o join traces t on t.id = o.trace_id "
+                        "order by o.modtaget desc limit 25"),
+    }
+
+
+@app.post("/api/koe/genkoer")
+def koe_genkoer():
+    """Redrive: flytter beskederne fra dead-letter-køen tilbage i køen (når fejlen er rettet)."""
+    return {"flyttet": koe.genkoer_dead("online-eval")}
 
 
 @app.get("/api/soegninger")

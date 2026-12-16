@@ -1,4 +1,4 @@
-"""Beskedkøen mellem chatbot-backenden og workerne. settings.py vælger: "koe": "lokal" = RabbitMQ i Docker.
+"""Beskedkøen i RabbitMQ (Docker). Bruges, når settings.py har "koe": "lokal". Se faelles/koe/__init__.py.
 
 Opsætningen oprettes af sig selv, første gang nogen sender eller lytter:
 
@@ -20,10 +20,11 @@ import time
 
 import pika
 
+from .konstanter import KOEER, MAKS_FORSOEG, pause
+
+NAVN = "RabbitMQ"
 EXCHANGE = "rag"
 DEAD_EXCHANGE = "rag.dead"
-KOEER = {"online-eval": "svar.givet"}  # kø -> emne, den lytter på
-MAKS_FORSOEG = 5  # derefter flyttes beskeden til dead-letter-køen ("<kø>.dead")
 
 
 def _forbindelse():
@@ -131,9 +132,8 @@ def lyt(koe, behandl, log=print):
                 log(f"{egenskaber.message_id}: forsøg {forsoeg} fejlede ({fejl!r}). Flyttes til {koe}.dead")
                 kanal.basic_nack(levering.delivery_tag, requeue=False)
             else:
-                pause = min(2 ** forsoeg, 30)
-                log(f"{egenskaber.message_id}: forsøg {forsoeg} fejlede ({fejl!r}). Prøver igen om {pause} sek.")
-                time.sleep(pause)
+                log(f"{egenskaber.message_id}: forsøg {forsoeg} fejlede ({fejl!r}). Prøver igen om {pause(forsoeg)} sek.")
+                time.sleep(pause(forsoeg))
                 kanal.basic_nack(levering.delivery_tag, requeue=True)
 
     kanal.basic_consume(koe, modtag)

@@ -21,7 +21,11 @@ Målet er at lære, hvordan professionelle laver evals af et RAG-system, trin fo
 
 **Næste skridt:**
 1. Azure-versionen, ét trin ad gangen: Key Vault ✅ (14-12-2026), Microsoft Graph ✅ (15-12-2026, help desk fra OneDrive, samme Recall@5), Azure AI Search ✅ (15-12-2026, Free, samme vektorer, vektorsøgning helt ens) og Application Insights ✅ (15-12-2026, OpenTelemetry, ét trace pr. spørgsmål på tværs af backend og MCP). Trin 5 ✅: hele systemet med lokal og Azure-søgning, to kørsler hver (26–29), faithfulness 0,75 i begge, forskel mindre end støjen.
-2. Online evals med beskedkø ✅ (16-12-2026, trin 1 af 4): RabbitMQ, eventet svar.givet, worker med idempotens, retries med backoff, dead-letter-kø og redrive. Næste: status i Log, derefter Azure Service Bus. Fundet undervejs: RabbitMQ 4 tæller ikke x-delivery-count op ved nack med requeue, så forsøg tælles med x-acquired-count. Skiftes i `settings.py`.
+2. Online evals med beskedkø (16-12-2026):
+   - Trin 1 ✅ RabbitMQ, eventet svar.givet, worker med idempotens, retries med backoff, dead-letter-kø og redrive. Fundet undervejs: RabbitMQ 4 tæller ikke x-delivery-count op ved nack med requeue, så forsøg tælles med x-acquired-count.
+   - Trin 2 ✅ Status (i kø / bedømmes / færdig / fejlet / ikke sendt) i Log og på trace-siden, og siden Beskedkø med køtal, redrive-knap og forklaring af teknikken. Testet: live status, dead-letter via tvungen fejl, redrive fra knappen, "ikke sendt" med RabbitMQ stoppet.
+   - Trin 3 ✅ Azure Service Bus Basic i `faelles/koe/servicebus.py`, oprettet med CLI og beskrevet i Bicep. Testet mod Azure: svar bedømt i forsøg 1, samme event to gange gav dubletter = 2 og ingen ny pris, tvungen fejl gav forsøg 1-5 og dead-letter, redrive fra knappen gav bedømmelse i forsøg 1. Fundet: `delivery_count` er 0 ved første levering i Python-SDK'en, `disableLocalAuth` virker på Basic, og Service Bus tæller en låst besked med i "ventende", til den er kvitteret. Køen nede er kun testet med RabbitMQ (samme kode i backenden).
+   - Trin 4: studieguide (teorien står allerede på siden Beskedkø).
 2. Skriv flere spørgsmål, hvor systemet skal sige fra eller spørge ind. Der er kun 4, og 2 af dem er næsten ens.
 3. Kalibrér dommeren: bedøm 30-40 svar selv, og sammenlign. Indtil da siger tallene kun noget om forskellen mellem to opsætninger.
 

@@ -35,6 +35,37 @@ export interface TraceKort {
   testcase_id: string | null;
   soegemetode: string | null;
   reranker: string | null;
+  online_status?: OnlineStatus | null;
+  online_faithfulness?: number | null;
+}
+
+/** Online eval af et chatsvar (tabellen online_evals). i_koe → koerer → faerdig, eller fejlet / ikke_sendt */
+export type OnlineStatus = 'i_koe' | 'koerer' | 'faerdig' | 'fejlet' | 'ikke_sendt';
+
+export interface OnlineEval {
+  trace_id: string;
+  status: OnlineStatus;
+  faithfulness: number | null;
+  begrundelse: string | null;
+  dommer: string | null;
+  pris_usd: number | null;
+  forsoeg: number;
+  dubletter: number;
+  fejl: string | null;
+  modtaget: string;
+  faerdig: string | null;
+  spoergsmaal?: string;
+  tid?: string;
+}
+
+export interface KoeStatus {
+  navn: string; // "RabbitMQ" eller "Azure Service Bus"
+  koeer: Record<string, number> | null; // fx {"online-eval": 0, "online-eval.dead": 2}
+  fejl: string | null; // hvis køen ikke kunne nås
+  maks_forsoeg: number;
+  andel: number;
+  status: { status: OnlineStatus; antal: number; faithfulness: number | null; pris_usd: number | null; dubletter: number | null }[];
+  seneste: OnlineEval[];
 }
 
 export interface Soegevalg {
@@ -111,6 +142,7 @@ export interface TraceDetalje extends TraceKort {
   embed_model: string | null;
   trin: Trin[];
   soegninger: Soegning[];
+  online_eval: OnlineEval | null;
 }
 
 export interface Indlaesning {

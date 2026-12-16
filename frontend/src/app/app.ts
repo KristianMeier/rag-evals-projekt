@@ -13,6 +13,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         <a routerLink="/soegninger" routerLinkActive="aktiv">Søgninger</a>
         <a routerLink="/gennemgang" routerLinkActive="aktiv">Gennemgang</a>
         <a routerLink="/evals" routerLinkActive="aktiv">Evals</a>
+        <a routerLink="/koe" routerLinkActive="aktiv">Beskedkø</a>
         <a routerLink="/teori" routerLinkActive="aktiv">Teori</a>
       </nav>
     </header>

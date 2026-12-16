@@ -4,7 +4,7 @@
     docker compose logs -f worker             # se, hvad den laver
 
 Forløb:
-    1. Chatbot-backenden svarer brugeren og sender eventet "svar.givet" med trace-id'et til køen (faelles/koe.py).
+    1. Chatbot-backenden svarer brugeren og sender eventet "svar.givet" med trace-id'et til køen (faelles/koe/).
     2. Workeren henter beskeden, læser svaret og kilderne i databasen og lader dommeren bedømme faithfulness.
     3. Resultatet gemmes i tabellen online_evals og vises ved svaret i Log.
 

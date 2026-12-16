@@ -4,6 +4,7 @@ import { EvalDetaljeSide } from './sider/eval-detalje';
 import { EvalsSide } from './sider/evals';
 import { GennemgangSide } from './sider/gennemgang';
 import { KandidatSide } from './sider/kandidat';
+import { KoeSide } from './sider/koe';
 import { LogSide } from './sider/log';
 import { SoegningerSide } from './sider/soegninger';
 import { TeoriSide } from './sider/teori';
@@ -20,5 +21,6 @@ export const routes: Routes = [
   { path: 'gennemgang', component: GennemgangSide, title: 'Gennemgang' },
   { path: 'gennemgang/:id', component: KandidatSide, title: 'Kandidat' },
   { path: 'teori', component: TeoriSide, title: 'Teori' },
+  { path: 'koe', component: KoeSide, title: 'Beskedkø' },
   { path: '**', redirectTo: 'chat' },
 ];

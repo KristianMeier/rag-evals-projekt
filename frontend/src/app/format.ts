@@ -50,3 +50,12 @@ export class Json2Pipe implements PipeTransform {
   }
 }
 
+
+/** Online evalens status som tekst og farve (klassen på .maerke) */
+export const ONLINE_STATUS: Record<string, { tekst: string; klasse: string }> = {
+  i_koe: { tekst: 'i kø', klasse: 'koerer' },
+  koerer: { tekst: 'bedømmes', klasse: 'koerer' },
+  faerdig: { tekst: 'færdig', klasse: 'ok' },
+  fejlet: { tekst: 'fejlet', klasse: 'fejl' },
+  ikke_sendt: { tekst: 'ikke sendt', klasse: 'fejl' },
+};

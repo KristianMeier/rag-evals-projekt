@@ -223,7 +223,7 @@ create table if not exists kandidater (
 -- "svar.givet" til beskedkøen (faelles/koe.py), og workeren skriver resultatet her. Én række pr. svar (idempotens)
 create table if not exists online_evals (
     trace_id      text primary key references traces(id),
-    status        text not null,            -- koerer | faerdig | fejlet
+    status        text not null,            -- i_koe | koerer | faerdig | fejlet | ikke_sendt (køen kunne ikke nås)
     faithfulness  real,                     -- null: intet at bedømme, eller dommeren fejlede
     begrundelse   text,                     -- dommerens påstande med ✓ og ✗
     dommer        text,

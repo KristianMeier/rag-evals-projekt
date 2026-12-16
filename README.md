@@ -143,14 +143,19 @@ Vil du se direkte i tabellerne, så åbn `data/rag.db` med en SQLite-udvidelse i
 
 ## Online evals og beskedkøen
 
-Hvert svar fra chatten bedømmes i baggrunden, mens brugeren allerede har fået svaret. Backenden sender eventet `svar.givet` med trace-id'et til RabbitMQ, og workeren i containeren `worker` lader dommeren bedømme faithfulness. Resultatet står i tabellen `online_evals`. Andelen, der bedømmes, står i `ONLINE_EVAL_ANDEL` i [settings.py](settings.py).
+Hvert svar fra chatten bedømmes i baggrunden, mens brugeren allerede har fået svaret. Backenden sender eventet `svar.givet` med trace-id'et til beskedkøen, og workeren i containeren `worker` lader dommeren bedømme faithfulness. Resultatet står i tabellen `online_evals`. Andelen, der bedømmes, står i `ONLINE_EVAL_ANDEL` i [settings.py](settings.py).
 
-- **Opsætning:** `RABBITMQ_KODE` i `.env`. Management-siden er på http://localhost:15672 (bruger `rag`).
+Siden **Beskedkø** (http://localhost:7864/koe) viser køen live (ventende beskeder, dead-letter, status for hvert svar), har en knap til redrive og forklarer teknikken. I **Log** har hvert chatsvar kolonnen *Online eval*: i kø → bedømmes → score (eller fejlet / ikke sendt).
+
+Køen er enten RabbitMQ i Docker eller Azure Service Bus. Begge har samme grænseflade i [faelles/koe/](faelles/koe/), og `"koe"` i settings.py vælger.
+
+- **Opsætning, RabbitMQ:** `RABBITMQ_KODE` i `.env`. Management-siden er på http://localhost:15672 (bruger `rag`).
+- **Opsætning, Azure Service Bus:** et namespace i tier **Basic** med køen `online-eval` (max delivery count 10, lock duration 5 min). Se [infra/bicep/rag-projekt.bicep](infra/bicep/rag-projekt.bicep). Giv dit login rollen *Azure Service Bus Data Owner* på namespacet, skriv navnet i `.env` som `AZURE_SERVICEBUS_NAVN`, sæt `"koe": "azure"`, og kør `docker compose restart app worker`. Pris: 0,05 USD pr. million operationer, ingen fast pris.
 - **Idempotens:** samme besked kan komme flere gange. Et svar, der allerede er bedømt, springes over og tælles i `dubletter`.
 - **Retries:** fejler dommeren, prøves beskeden igen efter 2, 4, 8 og 16 sekunder.
 - **Dead-letter:** efter 5 forsøg flyttes beskeden til køen `online-eval.dead`, og svaret får status `fejlet`.
 - **Redrive**, når fejlen er rettet: `docker compose exec app python -c "from faelles import koe; print(koe.genkoer_dead('online-eval'))"`
-- **Er RabbitMQ nede,** får brugeren stadig sit svar. Det bliver bare ikke bedømt (en outbox-tabel ville løse det).
+- **Er køen nede,** får brugeren stadig sit svar. Det får status `ikke_sendt` og bliver ikke bedømt (en outbox-tabel ville løse det).
 - **Stoppes workeren,** venter beskederne i køen, til den starter igen.
 
 Test af fejl: `docker compose exec -e ONLINE_EVAL_TVING_FEJL=1 app python -m online_eval.worker` lader alle forsøg fejle.

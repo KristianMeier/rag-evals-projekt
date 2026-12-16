@@ -1,13 +1,13 @@
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Indlaesning, Oversigt, TraceKort } from '../api';
-import { dollar, sek, tal, tid } from '../format';
+import { dollar, ONLINE_STATUS, score, scoreFarve, sek, tal, tid } from '../format';
 
 @Component({
   selector: 'app-log',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   template: `
     <div class="raekke" style="justify-content: space-between">
       <h1>Log</h1>
@@ -42,6 +42,11 @@ import { dollar, sek, tal, tid } from '../format';
     }
 
     <h2>Spørgsmål</h2>
+    <p class="daempet lille">
+      Kolonnen <strong>Online eval</strong> er chattens svar, bedømt i baggrunden: backenden sender et event til beskedkøen,
+      og en worker lader dommeren bedømme faithfulness. Derfor står der "i kø" eller "bedømmes" et øjeblik, før scoren kommer.
+      Køen og teknikken bag er forklaret på siden <a routerLink="/koe">Beskedkø</a>.
+    </p>
     <div class="filtre">
       <label>Kilde
         <select [ngModel]="kilde()" (ngModelChange)="kilde.set($event)">
@@ -69,6 +74,7 @@ import { dollar, sek, tal, tid } from '../format';
             <th>Tid</th><th>Kilde</th><th>Tilstand</th><th>Spørgsmål</th><th>Status</th>
             <th class="tal">Svartid</th><th class="tal">Modelkald</th><th class="tal">Værktøjskald</th>
             <th class="tal">Tokens ind/ud</th><th class="tal">Pris</th>
+            <th title="Faithfulness, bedømt i baggrunden via beskedkøen">Online eval</th>
           </tr>
         </thead>
         <tbody>
@@ -84,9 +90,16 @@ import { dollar, sek, tal, tid } from '../format';
               <td class="tal">{{ t.antal_vaerktoejskald }}</td>
               <td class="tal">{{ tal(t.tokens_ind) }} / {{ tal(t.tokens_ud) }}</td>
               <td class="tal">{{ dollar(t.pris_usd) }}</td>
+              <td style="white-space: nowrap">
+                @if (t.online_status === 'faerdig') {
+                  <span class="online-score" [style.background]="scoreFarve(t.online_faithfulness)">{{ t.online_faithfulness == null ? '–' : score(t.online_faithfulness) }}</span>
+                } @else if (t.online_status) {
+                  <span [class]="'maerke ' + ONLINE_STATUS[t.online_status].klasse">{{ ONLINE_STATUS[t.online_status].tekst }}</span>
+                }
+              </td>
             </tr>
           } @empty {
-            <tr><td colspan="10" class="tom">Ingen spørgsmål endnu. Stil et i chatten.</td></tr>
+            <tr><td colspan="11" class="tom">Ingen spørgsmål endnu. Stil et i chatten.</td></tr>
           }
         </tbody>
       </table>
@@ -117,6 +130,9 @@ import { dollar, sek, tal, tid } from '../format';
       </table>
     </div>
   `,
+  styles: `
+    .online-score { display: inline-block; min-width: 2.6rem; text-align: center; padding: 0.1rem 0.4rem; border-radius: 4px; font-variant-numeric: tabular-nums; }
+  `,
 })
 export class LogSide {
   private router = inject(Router);
@@ -124,6 +140,9 @@ export class LogSide {
   protected readonly sek = sek;
   protected readonly dollar = dollar;
   protected readonly tal = tal;
+  protected readonly score = score;
+  protected readonly scoreFarve = scoreFarve;
+  protected readonly ONLINE_STATUS = ONLINE_STATUS;
 
   kilde = signal('');
   tilstand = signal('');

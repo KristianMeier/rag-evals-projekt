@@ -9,6 +9,9 @@ param alarmMail string
 @description('Navnet på søgetjenesten (Azure AI Search). Skal være unikt i hele Azure')
 param soegeNavn string
 
+@description('Navnet på Service Bus-namespacet. Skal være unikt i hele Azure og 6-50 tegn')
+param serviceBusNavn string
+
 // =============================================================================================
 // Trin 1: Key Vault med de to nøgler (OPENROUTER-API-KEY og MCP-TOKEN)
 // =============================================================================================
@@ -183,7 +186,61 @@ resource migTelemetri 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 // Microsoft.Insights skulle først slås til på subscriptionen ("resource provider"). Portalen gør det af sig selv;
 // med CLI var det: az provider register --namespace Microsoft.Insights
 
+// =============================================================================================
+// Online evals: beskedkøen i Azure Service Bus (samme rolle som RabbitMQ lokalt, se faelles/koe/servicebus.py)
+//
+// Oprettet med Azure CLI (efter aftale, 16-12-2026), ikke i portalen. Kommandoerne var:
+//   az provider register -n Microsoft.ServiceBus --wait
+//   az servicebus namespace create -g rag-projekt -n <navn> -l swedencentral --sku Basic --disable-local-auth true --minimum-tls-version 1.2
+//   az servicebus queue create -g rag-projekt --namespace-name <navn> -n online-eval --max-delivery-count 10 --lock-duration PT5M
+//       --default-message-time-to-live P14D --enable-dead-lettering-on-message-expiration true --max-size 1024
+//   az role assignment create --assignee-object-id <dig> --assignee-principal-type User --role "Azure Service Bus Data Owner" --scope <namespacets id>
+// =============================================================================================
+resource serviceBus 'Microsoft.ServiceBus/namespaces@2024-01-01' = {
+  name: serviceBusNavn
+  location: location
+  sku: {
+    name: 'Basic' // kun køer, ingen topics. 0,05 USD pr. million operationer og ingen fast pris (Standard: ca. 10 USD/md.)
+    tier: 'Basic'
+  }
+  properties: {
+    disableLocalAuth: true // ingen SAS-nøgler (connection strings): kun Microsoft Entra ID og roller. Virker også i Basic
+    minimumTlsVersion: '1.2'
+    publicNetworkAccess: 'Enabled' // demo. I drift: private endpoint (kræver Premium)
+  }
+}
+
+resource onlineEvalKoe 'Microsoft.ServiceBus/namespaces/queues@2024-01-01' = {
+  parent: serviceBus
+  name: 'online-eval'
+  properties: {
+    // Sikkerhedsnet: efter 10 leveringer flytter Service Bus selv beskeden til dead-letter-køen
+    // ("online-eval/$DeadLetterQueue", som altid findes). Workeren gør det selv efter 5 forsøg
+    maxDeliveryCount: 10
+    lockDuration: 'PT5M' // så længe en modtaget besked er låst for andre. Højst 5 min. Workeren fornyer låsen selv
+    defaultMessageTimeToLive: 'P14D' // en ubehandlet besked udløber efter 14 dage (højeste værdi i Basic)
+    deadLetteringOnMessageExpiration: true // udløbne beskeder havner i dead-letter-køen i stedet for at forsvinde
+    maxSizeInMegabytes: 1024
+    // requiresDuplicateDetection og requiresSession findes ikke i Basic. Dubletter klarer workeren (idempotens)
+  }
+}
+
+// Data Owner: sende, modtage og læse antal beskeder (administrations-API'et). I drift ville backenden kun få
+// "Azure Service Bus Data Sender" og workeren "Data Receiver", hver med sin managed identity
+var serviceBusDataOwner = '090c5cfd-751d-490a-894a-3ce6f1109419'
+
+resource migServiceBus 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(serviceBus.id, minObjectId, serviceBusDataOwner)
+  scope: serviceBus
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', serviceBusDataOwner)
+    principalId: minObjectId
+    principalType: 'User'
+  }
+}
+
 output keyVaultNavn string = noegler.name
 output soegeNavn string = soegning.name
 // Connection string skrives i .env som APPLICATIONINSIGHTS_CONNECTION_STRING
 output appInsightsConnectionString string = appInsights.properties.ConnectionString
+output serviceBusNavn string = serviceBus.name // skrives i .env som AZURE_SERVICEBUS_NAVN

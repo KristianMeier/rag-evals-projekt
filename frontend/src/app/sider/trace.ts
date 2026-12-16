@@ -2,7 +2,7 @@ import { httpResource } from '@angular/common/http';
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Soegning, TraceDetalje, Trin } from '../api';
-import { dollar, Json2Pipe, MarkdownPipe, sek, tal, tid } from '../format';
+import { dollar, Json2Pipe, MarkdownPipe, ONLINE_STATUS, score, sek, tal, tid } from '../format';
 import { SoegeTraef } from './soege-traef';
 
 @Component({
@@ -49,6 +49,28 @@ import { SoegeTraef } from './soege-traef';
           <pre>{{ t.systemprompt }}</pre>
         </details>
       </div>
+
+      @if (t.online_eval; as o) {
+        <div class="kort">
+          <div class="raekke" style="justify-content: space-between">
+            <h3>Online eval (bedømt i baggrunden)</h3>
+            <span [class]="'maerke ' + ONLINE_STATUS[o.status].klasse">{{ ONLINE_STATUS[o.status].tekst }}</span>
+          </div>
+          <p class="lille" style="margin: 0">
+            Faithfulness <strong>{{ o.faithfulness == null ? '–' : score(o.faithfulness) }}</strong>
+            · forsøg {{ o.forsoeg }}
+            @if (o.dubletter) { · {{ o.dubletter }} dubletter sprunget over }
+            @if (o.dommer) { · dommer <span class="mono">{{ o.dommer }}</span> }
+            @if (o.pris_usd != null) { · {{ dollar(o.pris_usd) }} }
+            · modtaget {{ tid(o.modtaget) }} @if (o.faerdig) { · færdig {{ tid(o.faerdig) }} }
+          </p>
+          @if (o.fejl) { <pre style="color: var(--fejl)">{{ o.fejl }}</pre> }
+          @if (o.begrundelse) {
+            <details><summary class="lille">Dommerens påstande</summary><pre>{{ o.begrundelse }}</pre></details>
+          }
+          <p class="daempet lille">Se køen og teknikken på siden <a routerLink="/koe">Beskedkø</a>.</p>
+        </div>
+      }
 
       @if (t.fejl) {
         <div class="kort">
@@ -146,6 +168,8 @@ export class TraceSide {
   protected readonly sek = sek;
   protected readonly dollar = dollar;
   protected readonly tal = tal;
+  protected readonly score = score;
+  protected readonly ONLINE_STATUS = ONLINE_STATUS;
 
   /** Værktøjskald, der faktisk blev kørt (tilladt og ikke dublet), parret i rækkefølge med søgningerne. */
   private parring = computed(() => {
