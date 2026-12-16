@@ -20,4 +20,9 @@ dependencies = [
     "python-docx>=1.2.0",
     "snowballstemmer>=3",
     "uvicorn",
+    "pydantic-ai-slim[anthropic,mcp]>=2.81",
+    "claude-agent-sdk>=0.2.196",
+    "agent-framework-core>=1.28",
+    "agent-framework-anthropic>=1.0.0b261215",
+    "tenacity>=9.2.1",
 ]

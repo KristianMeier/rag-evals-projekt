@@ -35,7 +35,7 @@ interface Raekke {
         @for (s of scorere(); track s) {
           <div class="tal-boks" [style.background]="farve(gennemsnit()[s])">
             <div class="tal">{{ score(gennemsnit()[s]) }}</div>
-            <div class="etiket">{{ s }}@if (udkast(s)) { <br /><span class="maerke koerer">facit: udkast</span> }</div>
+            <div class="etiket">{{ s }}@if (udkast(s)) { <br /><span class="maerke koerer">{{ udkast(s) }}</span> }</div>
           </div>
         }
       </div>

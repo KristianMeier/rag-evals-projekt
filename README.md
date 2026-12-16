@@ -17,7 +17,9 @@ Data følger med i `data/rag.db`, så der skal ikke indlæses noget.
 
 ## Lokal eller Azure
 
-[settings.py](settings.py) bestemmer for hver del, om den kører lokalt eller i Azure. Ret værdien, og kør `docker compose restart app`. Indtil videre er kun secrets bygget i Azure, og den står på "azure". Har du ikke adgang til vaulten, så sæt den til "lokal" og brug `.env`.
+[settings.py](settings.py) bestemmer for hver del, om den kører lokalt eller i Azure. Ret værdien, og kør `docker compose restart app`. Alle fem dele (secrets, dokumenter, søgning, monitorering og kø) er bygget i Azure og står på "azure". Har du ikke adgang til Azure, så sæt dem til "lokal" og brug `.env`.
+
+Den sjette nøgle, `"orkestrering"`, vælger, hvem der kører agent-løkken i chatten. Se [Samme agent i fire frameworks](#samme-agent-i-fire-frameworks).
 
 **Nøgler fra Azure Key Vault** (`"secrets": "azure"`):
 
@@ -73,9 +75,12 @@ docker compose up -d --build
 | Kør eval af nej- og spørg-ind-spørgsmålene | `docker compose run --rm app python -m evals.koer_svar helpdesk-udkast3 --adfaerd nej` |
 | Bedøm gamle kørsler med flere scorere (ingen nye spørgsmål) | `docker compose run --rm app python -m evals.efterbedoem 26 27 28 29 --scorere answer_correctness --facit helpdesk-udkast3` |
 | Læg Claudes udkast til nøglefakta og nye nej-spørgsmål ind | `docker compose run --rm app python -m evals.importer_noeglefakta` |
+| Læg Fable 5.2's gennemgang af udkastet ind (godkendt af model) | `docker compose run --rm app python -m evals.importer_fable` |
+| Sammenlign de fire agent-varianter (koster ca. $0,10 for 20 spørgsmål) | `docker compose exec app python -m agent_varianter.sammenlign` |
+| Prøv én variant på ét spørgsmål | `docker compose exec app python -m agent_varianter.pydantic_ai_agent "Min skærm er sort"` |
 | Test modellen hos OpenRouter | `docker compose run --rm app python test-openrouter.py` |
 
-Koden kopieres ind i imaget, så brug `--build` efter ændringer. Undtagelsen er `evals/`, som containeren læser direkte fra mappen.
+Koden kopieres ind i imaget, så brug `--build` efter ændringer. Undtagelsen er `evals/` og `agent_varianter/`, som containeren læser direkte fra mappen.
 
 ## Opbygning
 
@@ -95,6 +100,7 @@ Browser ──► web (7864, nginx med Angular-siden) ──/api──► app (7
 | `faelles/` | `soegning.py` (vektor, hybrid, reranker), `db.py` og `skema.sql` (databasen), `logning.py`, `llm.py` (embeddings) |
 | `indlaesning/` | Fra dokumenter og CSV til databasen. Kildefilerne ligger i `iso/iso_files/` og `help_desk/sager/` |
 | `evals/` | Kandidater, facit, datasæt og eval-kørsler |
+| `agent_varianter/` | Help desk-agenten bygget fire gange: egen løkke, Pydantic AI, Claude Agent SDK og Microsoft Agent Framework. `faelles.py` har det, der er ens, og `sammenlign.py` måler dem |
 | `online_eval/` | Workeren, der bedømmer chattens svar i baggrunden. Får beskeder fra køen i `faelles/koe.py` |
 | `data/` | Databasen |
 
@@ -137,6 +143,22 @@ Derefter bruges de samme to indlæsningskommandoer som ellers. Kun nye, ændrede
 ### Søgning i Azure AI Search
 
 Med `"soegning": "azure"` i `settings.py` henter søgningen kandidaterne fra Azure AI Search i stedet for SQLite. Navnet på søgetjenesten står i `.env` som `AZURE_SEARCH_NAVN`. API-nøgler er slået fra, så dit `az login` skal have rollerne Search Service Contributor og Search Index Data Contributor på tjenesten. `indlaesning/azure_search.py` kopierer rækkerne og vektorerne fra SQLite, så kør den efter hver indlæsning. Reranker, top-k og embedding-model er de samme som lokalt.
+
+## Samme agent i fire frameworks
+
+Help desk-agenten findes i fire udgaver i [agent_varianter/](agent_varianter/). Model (Claude Haiku 5.5 via Anthropic), systemprompt, de to MCP-værktøjer, søgning (hybrid + reranker), grænser (5 værktøjskald, 2000 tokens) og outputtypen `AgentSvar` står ét sted, i `faelles.py`. Kun frameworket er forskelligt. Gennemgang med kode, forskelle og resultater: [docs/agent_frameworks.html](docs/agent_frameworks.html).
+
+| Værdi i settings.py | Fil | Løkken styres af |
+|---|---|---|
+| `"egen"` | `egen.py` (løkken er `besvar()` i `chatbot_backend/server.py`) | Min egen kode |
+| `"pydantic_ai"` | `pydantic_ai_agent.py` | Pydantic AI, svaret valideres som en Pydantic-type |
+| `"claude_agent_sdk"` | `claude_agent_sdk_agent.py` | Claude Code som bibliotek. Indbyggede værktøjer slået fra, en hook afviser og logger resten |
+| `"ms_agent_framework"` | `ms_agent_framework_agent.py` | Microsoft Agent Framework med middleware omkring hvert kald |
+
+- **Opsætning:** `ANTHROPIC_API_KEY` i `.env`. Den hentes altid fra `.env`, også når secrets kommer fra Key Vault.
+- **I chatten:** sæt `"orkestrering"` i settings.py, og kør `docker compose restart app`. Det gælder kun tilstanden Help desk. Med en variant bruges dens model og faste søgning, uanset søgevalgene på siden. Tracet, kildelisten og online evals virker som ellers.
+- **Eval-kørsler** gennem `evals.koer_svar` bruger altid `"egen"` (qwen), så kørslens konfiguration passer. De fire varianter måles med `agent_varianter.sammenlign`: én eval-kørsel pr. variant med de samme dommere som ellers.
+- **Afhængigheder:** `claude-agent-sdk` har Claude Code indbygget (ca. 147 MB, ingen Node). Microsofts Anthropic-pakke er i beta.
 
 ## Log
 

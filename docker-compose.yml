@@ -23,6 +23,7 @@ services:
       # evals-mappen deles med Windows: scripts kan rettes uden ny build, og filer, som
       # containeren skriver (fx evals/claude/*.csv), havner direkte i projektmappen
       - ./evals:/app/evals
+      - ./agent_varianter:/app/agent_varianter  # samme idé: de fire agent-varianter kan rettes uden ny build
       # Her skriver indlæsningen, hvilke sager den tog med og sorterede fra (til_embedding.csv og frasorteret.csv)
       - ./indlaesning/help_desk/udtraek:/app/indlaesning/help_desk/udtraek
     ports:

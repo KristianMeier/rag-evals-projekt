@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samme agent i fire udgaver: egen løkke, Pydantic AI, Claude Agent SDK og Microsoft Agent Framework</title>
+<style>
+  :root {
+    --ink: #1d2221; --muted: #5d6463; --line: #dfe3e2; --bg: #f7f8f8;
+    --egen: #5d6463; --egen-bg: #eef0ef;
+    --pyd: #8a2be2; --pyd-bg: #f3ebfc;
+    --sdk: #b4531a; --sdk-bg: #fbeee5;
+    --ms: #0a5bd3; --ms-bg: #e8f0fc;
+    --ok: #1f7a5c; --ok-bg: #e7f4ee;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  .lead { color: var(--muted); font-size: 17px; margin: 0 0 28px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+  nav a { text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  nav a:hover { border-color: var(--ink); }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 22px; scroll-margin-top: 12px; }
+  h2 { font-size: 22px; margin: 0 0 4px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid > * { min-width: 0; }  /* lange kodelinjer ruller i boksen i stedet for at gøre siden bredere */
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { border-radius: 10px; padding: 16px; border: 1px solid rgba(0,0,0,.05); }
+  .card h3 { text-transform: uppercase; letter-spacing: .03em; font-size: 14px; }
+  .egen { background: var(--egen-bg); } .egen h3 { color: var(--egen); }
+  .pyd { background: var(--pyd-bg); } .pyd h3 { color: var(--pyd); }
+  .sdk { background: var(--sdk-bg); } .sdk h3 { color: var(--sdk); }
+  .ms { background: var(--ms-bg); } .ms h3 { color: var(--ms); }
+  .card p { margin: 0 0 10px; font-size: 14px; }
+  pre { background: #fff; border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 12.5px; line-height: 1.45; margin: 8px 0 0; border: 1px solid rgba(0,0,0,.06); }
+  .kom { color: #6a737d; }
+  code { background: #eef0ef; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  pre code { background: none; padding: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; color: var(--muted); font-weight: 600; }
+  td.tal, th.tal { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; }
+  .say { margin-top: 12px; border-left: 4px solid var(--ink); padding: 8px 14px; background: rgba(255,255,255,.7); border-radius: 0 8px 8px 0; font-size: 14px; }
+  .say b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+  .mermaid { background: #fff; text-align: center; margin: 12px 0; }
+  .note { background: var(--ok-bg); border-radius: 10px; padding: 12px 16px; font-size: 14px; margin-top: 14px; }
+  ul { margin: 0; padding-left: 20px; } li { margin-bottom: 6px; }
+  dl { display: grid; grid-template-columns: minmax(140px, 200px) 1fr; gap: 8px 16px; margin: 0; font-size: 14px; }
+  dt { font-weight: 600; } dd { margin: 0; color: var(--ink); }
+  .hoej { font-weight: 600; color: var(--sdk); }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Samme agent i fire udgaver</h1>
+  <p class="lead">Help desk-agenten i dette projekt bygget fire gange: med min egen løkke, Pydantic AI, Claude Agent SDK og
+  Microsoft Agent Framework. Alt andet er holdt ens, så forskellene skyldes frameworket. Koden ligger i
+  <code>agent_varianter/</code>, og alle fire er målt med de samme dommere.</p>
+
+  <nav>
+    <a href="#hvad">Hvad er et agent-framework?</a>
+    <a href="#ens">Det, der er ens</a>
+    <a href="#kode">Koden side om side</a>
+    <a href="#forskelle">Forskelle</a>
+    <a href="#ikke-ens">Det, der ikke kunne gøres ens</a>
+    <a href="#resultater">Resultater</a>
+    <a href="#samtale">Sig til samtalen</a>
+    <a href="#ordliste">Ordliste</a>
+  </nav>
+
+  <section id="hvad">
+    <h2>Hvad er et agent-framework?</h2>
+    <p class="sub">En agent er en sprogmodel, der selv vælger, hvilke værktøjer den bruger, og hvor mange gange, før den svarer.</p>
+    <p>Kernen er altid den samme løkke. Modellen får spørgsmålet og en liste med værktøjer. Den svarer enten med tekst
+    (færdig) eller beder om et værktøjskald. Koden udfører kaldet, giver resultatet tilbage, og modellen bliver spurgt igen.
+    Et agent-framework er et bibliotek, der kører den løkke for dig og giver dig steder at sætte regler ind.</p>
+    <pre class="mermaid">
+flowchart LR
+  S([Spørgsmål]) --> M[Model]
+  M -->|tekst| A([Svar med kilder])
+  M -->|værktøjskald| K{Regel:<br/>tilladt?}
+  K -->|nej| X[Afvis og log]
+  X --> M
+  K -->|ja| V[MCP-server<br/>soeg_helpdesk_sager<br/>soeg_iso_procedurer]
+  V --> N[Nummerér kilder<br/>fortløbende]
+  N --> M
+    </pre>
+    <p>Rammen "Regel: tilladt?" og "Nummerér kilder" er det sted, hvor frameworkene adskiller sig mest. I min egen løkke er det
+    almindelige <code>if</code>-sætninger. I frameworkene hedder det en hook (Agent SDK), middleware (Microsoft) eller
+    <code>process_tool_call</code> og et filter (Pydantic AI).</p>
+    <pre class="mermaid">
+sequenceDiagram
+  participant B as Bruger
+  participant F as Framework
+  participant H as Hook / middleware
+  participant MCP as MCP-server
+  B->>F: spørgsmål
+  F->>F: model vælger værktøj
+  F->>H: før kaldet
+  H-->>F: tilladt (eller afvist)
+  F->>MCP: søgning
+  MCP-->>F: resultat
+  F->>H: efter kaldet
+  H-->>F: resultat med nye kildenumre
+  F->>F: model skriver svar
+  F-->>B: svar
+    </pre>
+  </section>
+
+  <section id="ens">
+    <h2>Det, der er ens i alle fire</h2>
+    <p class="sub">Står ét sted: <code>agent_varianter/faelles.py</code>.</p>
+    <div class="scroll"><table>
+      <tr><th>Hvad</th><th>Værdi</th></tr>
+      <tr><td>Model</td><td>Claude Haiku 5.5 via Anthropic API'en</td></tr>
+      <tr><td>Systemprompt</td><td>Help desk-prompten fra <code>chatbot_backend/tilstande.py</code>, den samme som chatten</td></tr>
+      <tr><td>Værktøjer</td><td>Kun <code>soeg_helpdesk_sager</code> og <code>soeg_iso_procedurer</code> fra MCP-serveren</td></tr>
+      <tr><td>Søgning</td><td>Hybrid (vektor + ord) med reranker, som i eval-kørslerne</td></tr>
+      <tr><td>Grænser</td><td>Højst 5 værktøjskald og 2000 tokens pr. svar, hvor frameworket tillader det</td></tr>
+      <tr><td>Output</td><td>Pydantic-typen <code>AgentSvar</code>: svar, kilder, værktøjskald, tokens ind og ud, sekunder</td></tr>
+      <tr><td>Kildenumre</td><td>Fortløbende på tværs af søgninger ([1]–[5], så [6]–[10]), som i min egen løkke</td></tr>
+      <tr><td>Dommer</td><td>Den eksisterende: gemma 4 via OpenRouter, samme rubrikker, ikke ændret</td></tr>
+    </table></div>
+  </section>
+
+  <section id="kode">
+    <h2>Koden side om side</h2>
+    <p class="sub">Det vigtigste fra hver fil. Alle har funktionen <code>async def svar(spoergsmaal) -&gt; AgentSvar</code>.</p>
+    <div class="grid">
+      <div class="card egen">
+        <h3>Egen løkke</h3>
+        <p>Løkken er skrevet i hånden i <code>chatbot_backend/server.py</code>. Varianten er en tynd wrapper, der peger
+        OpenAI-klienten på Anthropics OpenAI-kompatible adresse.</p>
+<pre><code><span class="kom"># Samme løkke som chatten, bare en anden model</span>
+klient = AsyncOpenAI(base_url="https://api.anthropic.com/v1/",
+                     api_key=anthropic_noegle())
+tekst, _ = await besvar(spoergsmaal, tilstand, spor,
+    SOEGEMETODE, RERANKER, maks_runder=5,
+    klient=klient, model=MODEL)
+
+<span class="kom"># Inde i besvar(): selve løkken</span>
+for runde in range(1, maks_runder + 1):
+    besked = await spoerg_model(...)        <span class="kom"># spørg modellen</span>
+    if not besked.tool_calls:
+        return besked.content               <span class="kom"># færdigt svar</span>
+    for k in besked.tool_calls:
+        if k.function.name not in tilladte: <span class="kom"># regel</span>
+            tekst = "ikke tilgængeligt"
+        else:
+            tekst = await mcp.call_tool(...)
+            tekst = nummerer_kilder(tekst)</code></pre>
+      </div>
+      <div class="card pyd">
+        <h3>Pydantic AI</h3>
+        <p>Man beskriver agenten, og frameworket kører løkken. Svaret valideres som en Pydantic-type, og ugyldigt svar
+        sendes tilbage til modellen.</p>
+<pre><code>class ModelSvar(BaseModel):
+    svar: str = Field(min_length=20)        <span class="kom"># typen valideres</span>
+
+agent = Agent(AnthropicModel(MODEL, ...),
+    output_type=ModelSvar,
+    instructions=SYSTEMPROMPT,
+    retries={"output": 2})                  <span class="kom"># nye forsøg ved fejl</span>
+
+@agent.output_validator                     <span class="kom"># egen regel oven på typen</span>
+def tjek(ctx, output):
+    if har_soegt and "[" not in output.svar:
+        raise ModelRetry("Henvis til kilderne")
+    return output
+
+mcp = MCPToolset(MCP_URL, headers=...,
+    process_tool_call=efter_kald)           <span class="kom"># omkring hvert kald</span>
+vaerktoejer = mcp.filtered(
+    lambda ctx, v: v.name in VAERKTOEJER)   <span class="kom"># kun to værktøjer</span>
+resultat = await agent.run(spoergsmaal,
+    toolsets=[vaerktoejer],
+    usage_limits=UsageLimits(tool_calls_limit=5))</code></pre>
+      </div>
+      <div class="card sdk">
+        <h3>Claude Agent SDK</h3>
+        <p>Claude Code som bibliotek. Det har selv værktøjer til filer, shell og web, så det meste handler om at lukke ned.</p>
+<pre><code>options = ClaudeAgentOptions(
+    model=MODEL, system_prompt=SYSTEMPROMPT,
+    tools=[],                  <span class="kom"># ingen indbyggede værktøjer</span>
+    setting_sources=[],        <span class="kom"># læs ikke CLAUDE.md</span>
+    strict_mcp_config=True,    <span class="kom"># kun denne MCP-server</span>
+    mcp_servers={"rag": {"type": "http",
+                 "url": MCP_URL, "headers": ...}},
+    allowed_tools=TILLADTE,    <span class="kom"># godkender, forbyder ikke</span>
+    permission_mode="dontAsk", <span class="kom"># resten afvises</span>
+    hooks={"PreToolUse":  [HookMatcher(hooks=[kun_mine])],
+           "PostToolUse": [HookMatcher(hooks=[efter_kald])]},
+    max_turns=6)
+
+async def kun_mine(data, tool_use_id, context):
+    if data["tool_name"] in TILLADTE:
+        return {}
+    logning(f"blokerede {data['tool_name']}")
+    return {"hookSpecificOutput": {
+        "permissionDecision": "deny", ...}}
+
+async for besked in query(prompt=spoergsmaal, options=options):
+    ...</code></pre>
+      </div>
+      <div class="card ms">
+        <h3>Microsoft Agent Framework</h3>
+        <p>Efterfølgeren til Semantic Kernel og AutoGen. Klient + agent + middleware omkring hvert værktøjskald.</p>
+<pre><code>klient = AnthropicClient(api_key=..., model=MODEL,
+    function_invocation_configuration={
+        "max_function_calls": 5})           <span class="kom"># grænse, så tekstsvar</span>
+agent = Agent(client=klient, instructions=SYSTEMPROMPT,
+              default_options={"max_tokens": 2000})
+
+async def omkring_kald(context, call_next):  <span class="kom"># middleware</span>
+    if context.function.name not in VAERKTOEJER:
+        context.result = "ikke tilladt"
+        return                              <span class="kom"># værktøjet køres aldrig</span>
+    await call_next()                       <span class="kom"># her køres det</span>
+    context.result = nummerer(context.result)
+
+async with MCPStreamableHTTPTool(name="rag", url=MCP_URL,
+        static_headers=..., allowed_tools=VAERKTOEJER,
+        tool_result_content="content_only") as mcp:
+    resultat = await agent.run(spoergsmaal,
+        tools=mcp, middleware=[omkring_kald])</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="forskelle">
+    <h2>Forskellene</h2>
+    <div class="scroll"><table>
+      <tr><th></th><th>Egen løkke</th><th>Pydantic AI</th><th>Claude Agent SDK</th><th>MS Agent Framework</th></tr>
+      <tr><td><b>Hvem styrer løkken?</b></td><td>Min kode, linje for linje</td><td>Frameworket (en graf af trin)</td><td>Claude Code-programmet, som SDK'en starter</td><td>Chat-klientens "function invocation"</td></tr>
+      <tr><td><b>Værktøjer og MCP</b></td><td>MCP-klienten fra <code>mcp</code>-pakken, oversat til OpenAI-format i hånden</td><td><code>MCPToolset</code> + <code>.filtered()</code></td><td><code>mcp_servers</code> type "http"; værktøjerne hedder <code>mcp__rag__…</code></td><td><code>MCPStreamableHTTPTool</code> + <code>allowed_tools</code></td></tr>
+      <tr><td><b>Validering af output</b></td><td>Ingen ud over koden</td><td>Pydantic-type + output validator, automatisk nyt forsøg</td><td>Tekst (kan sættes til JSON-skema)</td><td>Tekst (kan sættes til <code>response_format</code>)</td></tr>
+      <tr><td><b>Sikkerhed</b></td><td><code>if</code> i løkken</td><td>Filter på værktøjerne</td><td>Flest lag: ingen indbyggede værktøjer, <code>dontAsk</code>, PreToolUse-hook</td><td>Function middleware</td></tr>
+      <tr><td><b>Grænse for værktøjskald</b></td><td>Runder; ved grænsen bedes om et svar uden værktøjer</td><td>Kald; ved grænsen en fejl</td><td>Ture (modelsvar); ingen grænse for selve kaldene</td><td>Kald; ved grænsen tvinges et tekstsvar</td></tr>
+      <tr><td><b>Afhængigheder</b></td><td><code>openai</code>, <code>mcp</code></td><td><code>pydantic-ai-slim[anthropic,mcp]</code></td><td><code>claude-agent-sdk</code>, cirka 147 MB med Claude Code indbygget. Ingen Node</td><td><code>agent-framework-core</code> + <code>-anthropic</code> (beta) + <code>tenacity</code></td></tr>
+      <tr><td><b>Hvornår vælger man det?</b></td><td>Når man vil se og styre hvert trin, eller løkken er simpel</td><td>Typede svar, Python-udviklere, modeluafhængigt</td><td>Når agenten skal arbejde med filer, kode og shell, og man vil have Claude Codes værktøjer og sikkerhedslag</td><td>Microsoft/Azure-miljøer, .NET og Python, workflows med flere agenter</td></tr>
+    </table></div>
+  </section>
+
+  <section id="ikke-ens">
+    <h2>Det, der ikke kunne gøres ens</h2>
+    <p class="sub">Fundet undervejs. De fleste af dem stod ikke i dokumentationen.</p>
+    <ul>
+      <li><b>Temperatur:</b> Haiku 5.5 understøtter den ikke. Pydantic AI og Microsoft ignorerer den, og Agent SDK har slet ikke feltet. Ingen variant sætter den.</li>
+      <li><b>Maks. tokens:</b> Agent SDK har ikke feltet (kun <code>max_budget_usd</code>, et loft i dollars).</li>
+      <li><b>Grænsen for værktøjskald</b> tælles forskelligt: runder (egen), kald (Pydantic AI og Microsoft) og modelsvar (Agent SDK). Og ved grænsen sker der tre forskellige ting (se tabellen).</li>
+      <li><b>Pydantic AI får svaret som et værktøjskald</b> (det skjulte værktøj <code>final_result</code>). Modellen ser altså ét værktøj mere.</li>
+      <li><b>Agent SDK sender mere med:</b> cirka 50 % flere tokens ind på samme spørgsmål. Prompt caching deler inputtet op i tre tal, som lægges sammen.</li>
+      <li><b>MCP-resultatets form:</b> Agent SDK og Microsoft fik som standard resultatet som JSON (<code>{"result": "..."}</code>). Hos Microsoft blev danske bogstaver til <code>ø</code>, indtil <code>tool_result_content="content_only"</code> blev sat.</li>
+      <li><b>Kildenumre:</b> Uden ekstra kode starter hver søgning forfra ved [1] i alle tre frameworks. Det er løst med det samme stykke kode (<code>Kildenumre</code>) i en hook, middleware eller <code>process_tool_call</code>.</li>
+      <li><b>Manglende pakke:</b> Microsofts MCP-del kræver <code>tenacity</code> uden at installere den.</li>
+      <li><b>Systemprompten i Agent SDK</b> skal ifølge dokumentationen erstatte Claude Codes egen helt. Det er ikke set direkte.</li>
+    </ul>
+  </section>
+
+  <section id="resultater">
+    <h2>Resultater</h2>
+    <p class="sub">20 dev-spørgsmål fra <code>helpdesk-v0.2</code>, én kørsel pr. variant (eval-kørsel 35–38, 16-12-2026). Gennemsnit, 95 %-interval i parentes.</p>
+    <div class="scroll"><table>
+      <tr><th>Måling</th><th class="tal">Egen</th><th class="tal">Pydantic AI</th><th class="tal">Agent SDK</th><th class="tal">MS Agent Framework</th></tr>
+      <tr><td>Faithfulness</td><td class="tal">0,87 (0,80–0,93)</td><td class="tal">0,87 (0,80–0,94)</td><td class="tal">0,83 (0,74–0,91)</td><td class="tal">0,80 (0,70–0,89)</td></tr>
+      <tr><td>Context Relevance</td><td class="tal">0,59</td><td class="tal">0,58</td><td class="tal">0,58</td><td class="tal">0,54</td></tr>
+      <tr><td>Precision@5</td><td class="tal">0,63</td><td class="tal">0,62</td><td class="tal">0,62</td><td class="tal">0,64</td></tr>
+      <tr><td>Answer Relevance</td><td class="tal">1,00</td><td class="tal">1,00</td><td class="tal">1,00</td><td class="tal">1,00</td></tr>
+      <tr><td>Answer Correctness</td><td class="tal">0,95</td><td class="tal">1,00</td><td class="tal">1,00</td><td class="tal">0,93</td></tr>
+      <tr><td>Kilder korrekte</td><td class="tal">0,91</td><td class="tal">0,88</td><td class="tal">0,88</td><td class="tal">0,85</td></tr>
+      <tr><td>Værktøjskald pr. svar</td><td class="tal">1,0</td><td class="tal">1,1</td><td class="tal">1,1</td><td class="tal">1,0</td></tr>
+      <tr><td>Tokens ind</td><td class="tal">3652</td><td class="tal">4194</td><td class="tal hoej">5433</td><td class="tal">3690</td></tr>
+      <tr><td>Tokens ud</td><td class="tal">586</td><td class="tal">614</td><td class="tal">549</td><td class="tal">564</td></tr>
+      <tr><td>Pris pr. svar</td><td class="tal">$0,00066</td><td class="tal">$0,00073</td><td class="tal hoej">$0,00082</td><td class="tal">$0,00065</td></tr>
+      <tr><td>Svartid, median</td><td class="tal">5,6 s</td><td class="tal">5,8 s</td><td class="tal">5,4 s</td><td class="tal">5,5 s</td></tr>
+    </table></div>
+    <div class="note"><b>Forbehold:</b> Én kørsel med 20 spørgsmål. Parvis mod "egen" (samme spørgsmål) indeholder alle
+    95 %-intervaller for forskellen 0. Den største er MS Agent Framework på faithfulness: −0,07 (−0,20 til +0,06, p = 0,35).
+    Der er altså ingen påviselig forskel i svarkvalitet. Den klare forskel er tokens og pris. Answer Relevance og
+    Answer Correctness ligger i loftet, så de kan ikke skille varianterne ad. Pris er regnet ens for alle:
+    tokens × Haikus listepris ($0,10 ind og $0,50 ud pr. million), uden rabat for caching.</div>
+  </section>
+
+  <section id="samtale">
+    <h2>Sig til samtalen</h2>
+    <div class="grid">
+      <div class="card egen"><h3>Egen løkke</h3>
+        <div class="say"><b>Sig til samtalen</b>"Jeg byggede først løkken selv for at forstå, hvad et framework gør: spørg
+        modellen, udfør værktøjskaldene, giv resultatet tilbage, gentag. Den er cirka 80 linjer, og jeg kan se og logge hvert trin.
+        Den klarede sig lige så godt som frameworkene og var billigst."</div></div>
+      <div class="card pyd"><h3>Pydantic AI</h3>
+        <div class="say"><b>Sig til samtalen</b>"Pydantic AI validerer modellens svar mod en type. Fejler det, får modellen
+        fejlen og prøver igen, ligesom input-validering i en API, bare på output. Prisen er, at svaret kommer som et ekstra
+        værktøjskald, så den brugte cirka 15 % flere tokens."</div></div>
+      <div class="card sdk"><h3>Claude Agent SDK</h3>
+        <div class="say"><b>Sig til samtalen</b>"Agent SDK er Claude Code som bibliotek, med kraftige værktøjer indbygget.
+        Det vigtigste var at lukke ned: <code>allowed_tools</code> godkender bare, så jeg slog de indbyggede værktøjer fra og lagde en
+        hook på, der afviser og logger alt andet. Forsvar i dybden. Den brugte halvanden gang så mange tokens."</div></div>
+      <div class="card ms"><h3>Microsoft Agent Framework</h3>
+        <div class="say"><b>Sig til samtalen</b>"Microsoft Agent Framework afløser Semantic Kernel og AutoGen. Reglerne
+        ligger i middleware omkring hvert værktøjskald, samme idé som filters i Semantic Kernel og hooks i Agent SDK. Den
+        kunne bruge Claude og min MCP-server direkte, men jeg fandt to ting, dokumentationen ikke nævnte."</div></div>
+    </div>
+    <div class="say"><b>Samlet</b>"Jeg holdt model, prompt, værktøjer og dommer fast og målte de fire på samme spørgsmål.
+    Kvaliteten var den samme inden for støjen. Valget af framework handler derfor om kontrol, sikkerhed, afhængigheder og
+    forbrug, ikke om svarkvalitet."</div>
+  </section>
+
+  <section id="ordliste">
+    <h2>Ordliste</h2>
+    <dl>
+      <dt>Agent</dt><dd>En sprogmodel, der selv vælger værktøjer og antal skridt, før den svarer.</dd>
+      <dt>Agent-løkke</dt><dd>Spørg modellen, udfør de værktøjskald, den beder om, giv resultatet tilbage, gentag til den svarer med tekst.</dd>
+      <dt>Tool calling</dt><dd>Modellen svarer ikke med tekst, men med navnet på et værktøj og argumenterne (JSON). Koden udfører kaldet.</dd>
+      <dt>MCP</dt><dd>Model Context Protocol: en fælles standard for, hvordan en agent finder og kalder værktøjer på en server. Her ligger søgningerne i en MCP-server.</dd>
+      <dt>Hook</dt><dd>Egen kode, som Agent SDK kører før eller efter et værktøjskald. Kan tillade, afvise eller ændre.</dd>
+      <dt>Middleware</dt><dd>Det samme i Microsoft Agent Framework: en funktion omkring hvert kald, der selv bestemmer, om kaldet køres (<code>call_next</code>).</dd>
+      <dt>Structured output</dt><dd>Modellen skal svare med data i en fast form (fx en Pydantic-type) i stedet for fri tekst.</dd>
+      <dt>Orkestrering</dt><dd>Det at styre forløbet: hvilke skridt, i hvilken rækkefølge, med hvilke grænser. Her: hvem der kører agent-løkken.</dd>
+      <dt>Prompt caching</dt><dd>En del af prompten, der er sendt før, genbruges billigere hos udbyderen.</dd>
+      <dt>Forsvar i dybden</dt><dd>Flere uafhængige sikringer, så én fejl ikke åbner for alt.</dd>
+    </dl>
+  </section>
+
+  <footer>rag-evals-projekt · agent_varianter/ · bygget 16-12-2026</footer>
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+</script>
+</body>
+</html>

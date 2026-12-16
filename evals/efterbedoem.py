@@ -42,8 +42,8 @@ def laes_datasaet(navn):
 
 
 def facit_godkendt(case):
-    """Er nøglefakta og adfærd godkendt af et menneske? (udkast fra Claude er ikke)"""
-    return bool(case.get("expected", {}).get("key_facts_approved")) and case.get("approved") in ("enkeltvis", "samlet")
+    """Er nøglefakta og adfærd godkendt? Af et menneske eller af en anden model end den, der skrev udkastet"""
+    return bool(case.get("expected", {}).get("key_facts_approved")) and case.get("approved") in ("enkeltvis", "samlet", "model")
 
 
 def bedoem(klient, con_fabrik, scorer, case, facit_case, trace_id):
@@ -104,7 +104,9 @@ def bedoem_koersel(con, klient, koersel_id, scorere=ALLE, facit_navn=None, forfr
                            if scorer in RUBRIKKER else None}
             if scorer in MOD_FACIT:
                 brugt = [facit[tc] for _, tc, _ in opgaver if tc in facit] or list(facit.values())
-                oplysninger |= {"facit": facit_navn, "godkendt": all(facit_godkendt(c) for c in brugt)}
+                oplysninger |= {"facit": facit_navn, "godkendt": all(facit_godkendt(c) for c in brugt),
+                                # Hvem godkendte? Fx ["fable-5.2", "menneske"]. Siderne viser det ved tallet
+                                "godkendt_af": sorted({c["expected"].get("key_facts_reviewer", "menneske") for c in brugt})}
             con.execute("update eval_koersler set konfiguration = json_set(coalesce(konfiguration, '{}'), ?, json(?)) "
                         "where id = ?", (f"$.efterbedoemt.{scorer}", json.dumps(oplysninger), koersel_id))
     fejl = [t for _, t, _ in domme if str(t).startswith("Dommeren fejlede")]

@@ -216,7 +216,8 @@ create table if not exists kandidater (
     claude_note         text,     -- fx et hul i videnbasen
     claude_importeret   text,
     behavior            text,     -- dit valg, når ingen sag løser det: refuse | clarify
-    split               text      -- dev | test. Ligger fast, når den først er valgt
+    split               text,     -- dev | test. Ligger fast, når den først er valgt
+    facit_af            text      -- tom = dig. "fable-5.2" = nøglefakta og adfærd gennemgået af en model (importer_fable.py)
 );
 
 -- Nøglefakta: det, et rigtigt svar skal indeholde (facit til answer_correctness). Claude skriver et udkast ud fra

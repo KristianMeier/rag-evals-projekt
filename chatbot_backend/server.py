@@ -54,7 +54,7 @@ from faelles.db import forbind
 from faelles.konfiguration import hemmeligheder, kraev
 from faelles.llm import EMBED_MODEL
 from faelles.logning import logning
-from settings import ONLINE_EVAL_ANDEL
+from settings import BACKEND, ONLINE_EVAL_ANDEL
 
 PORT = 7865
 MCP_URL = "http://localhost:7862/mcp"  # MCP-serveren kører i samme container
@@ -91,8 +91,10 @@ class Spoergsmaal(BaseModel):
 class Spor:
     """Ét trace: id'et, rækkefølgen af trinene og summerne for hele spørgsmålet."""
 
-    def __init__(self, trace_id):
+    def __init__(self, trace_id, log=True):
         self.id = trace_id
+        self.log = log    # False: skriv ikke trinene i databasen (agent_varianter/egen.py gør det selv)
+        self.kald = []    # værktøjskaldene med resultat, til agent_varianter/egen.py
         self.nr = 0
         self.modelkald = 0
         self.vaerktoejskald = 0
@@ -137,15 +139,22 @@ def brugte_kilder(svar, kilder):
     return [f"[{nr}] {kilder[nr]}" for nr in (brugte or kilder)]
 
 
-async def spoerg_model(spor, runde, beskeder, vaerktoejer=None):
-    """Ét kald til sprogmodellen. Hele svaret, tokens og pris skrives som et trin i tracet."""
+async def spoerg_model(spor, runde, beskeder, vaerktoejer=None, klient=None, model=CHAT_MODEL,
+                       temperatur=TEMPERATUR, maks_tokens=None):
+    """Ét kald til sprogmodellen. Hele svaret, tokens og pris skrives som et trin i tracet.
+
+    klient, model, temperatur og maks_tokens kan skiftes, så agent_varianter/egen.py kan køre samme løkke med en
+    anden model. Standard er chattens: qwen via OpenRouter."""
     start = time.perf_counter()
     ekstra = {"tools": vaerktoejer} if vaerktoejer else {}
-    svar = await chat_client.chat.completions.create(
-        model=CHAT_MODEL, messages=beskeder, temperature=TEMPERATUR,
-        extra_body={"usage": {"include": True}},  # OpenRouter sender så prisen med
-        **ekstra,
-    )
+    if temperatur is not None:
+        ekstra["temperature"] = temperatur
+    if maks_tokens:
+        ekstra["max_tokens"] = maks_tokens
+    if klient is None:
+        klient = chat_client
+        ekstra["extra_body"] = {"usage": {"include": True}}  # OpenRouter sender så prisen med
+    svar = await klient.chat.completions.create(model=model, messages=beskeder, **ekstra)
     besked = svar.choices[0].message
     brug = svar.usage
     pris = (brug.model_extra or {}).get("cost") if brug else None
@@ -156,23 +165,24 @@ async def spoerg_model(spor, runde, beskeder, vaerktoejer=None):
     spor.tokens_ind += (brug.prompt_tokens or 0) if brug else 0
     spor.tokens_ud += (brug.completion_tokens or 0) if brug else 0
     spor.pris_usd += pris or 0.0
-    logdb.log_modelkald(
-        spor.id, spor.naeste_nr(), runde, ms=round((time.perf_counter() - start) * 1000),
-        tekst=besked.content, taenkning=taenkning,
-        vaerktoejskald=[
-            {"navn": k.function.name, "argumenter": k.function.arguments} for k in (besked.tool_calls or [])
-        ] or None,
-        finish_reason=svar.choices[0].finish_reason,
-        tokens_ind=brug.prompt_tokens if brug else None,
-        tokens_ud=brug.completion_tokens if brug else None,
-        tokens_taenkning=getattr(detaljer, "reasoning_tokens", None),
-        pris_usd=pris,
-    )
+    if spor.log:
+        logdb.log_modelkald(
+            spor.id, spor.naeste_nr(), runde, ms=round((time.perf_counter() - start) * 1000),
+            tekst=besked.content, taenkning=taenkning,
+            vaerktoejskald=[
+                {"navn": k.function.name, "argumenter": k.function.arguments} for k in (besked.tool_calls or [])
+            ] or None,
+            finish_reason=svar.choices[0].finish_reason,
+            tokens_ind=brug.prompt_tokens if brug else None,
+            tokens_ud=brug.completion_tokens if brug else None,
+            tokens_taenkning=getattr(detaljer, "reasoning_tokens", None),
+            pris_usd=pris,
+        )
     return besked
 
 
-async def besvar(spoergsmaal, tilstand, spor, soegemetode, reranker):
-    """Selve værktøjsløkken. Returnerer (svar, kilder {nr: navn})."""
+async def besvar(spoergsmaal, tilstand, spor, soegemetode, reranker, maks_runder=MAKS_RUNDER, **model_valg):
+    """Selve værktøjsløkken. Returnerer (svar, kilder {nr: navn}). model_valg går videre til spoerg_model."""
     beskeder = [
         {"role": "system", "content": tilstand["prompt"]},
         {"role": "user", "content": spoergsmaal},
@@ -181,7 +191,7 @@ async def besvar(spoergsmaal, tilstand, spor, soegemetode, reranker):
 
     # Ingen værktøjer (Normal model): spørg modellen direkte, uden MCP
     if not tilladte:
-        besked = await spoerg_model(spor, 1, beskeder)
+        besked = await spoerg_model(spor, 1, beskeder, **model_valg)
         return besked.content, {}
 
     # X-Trace-Id gør, at MCP-serveren logger søgningerne med samme id som dette trace
@@ -200,9 +210,9 @@ async def besvar(spoergsmaal, tilstand, spor, soegemetode, reranker):
                 kilder = {}
                 tidligere = set()  # (værktøj, argumenter) for kald, der allerede er udført
 
-                for runde in range(1, MAKS_RUNDER + 1):
+                for runde in range(1, maks_runder + 1):
                     # 2. Spørg modellen. Den svarer enten med tekst eller med værktøjskald
-                    besked = await spoerg_model(spor, runde, beskeder, vaerktoejer)
+                    besked = await spoerg_model(spor, runde, beskeder, vaerktoejer, **model_valg)
                     if not besked.tool_calls:
                         return besked.content, kilder  # 4. færdigt svar
 
@@ -234,15 +244,17 @@ async def besvar(spoergsmaal, tilstand, spor, soegemetode, reranker):
                             tekst = "\n".join(c.text for c in resultat.content if hasattr(c, "text"))
                             tekst = nummerer_kilder(tekst, kilder)
                         spor.vaerktoejskald += 1
-                        logdb.log_vaerktoejskald(
-                            spor.id, spor.naeste_nr(), runde, ms=round((time.perf_counter() - start) * 1000),
-                            vaerktoej=k.function.name, argumenter=argumenter, resultat=tekst,
-                            tilladt=k.function.name in tilladte, dublet=dublet,
-                        )
+                        spor.kald.append({"navn": k.function.name, "argumenter": argumenter, "resultat": tekst})
+                        if spor.log:
+                            logdb.log_vaerktoejskald(
+                                spor.id, spor.naeste_nr(), runde, ms=round((time.perf_counter() - start) * 1000),
+                                vaerktoej=k.function.name, argumenter=argumenter, resultat=tekst,
+                                tilladt=k.function.name in tilladte, dublet=dublet,
+                            )
                         beskeder.append({"role": "tool", "tool_call_id": k.id, "content": tekst})
 
                 # Modellen blev ved med at kalde værktøjer. Bed om et svar uden flere værktøjer
-                besked = await spoerg_model(spor, "afsluttende", beskeder)
+                besked = await spoerg_model(spor, "afsluttende", beskeder, **model_valg)
                 return besked.content, kilder
 
 
@@ -296,11 +308,18 @@ async def spoerg(data: Spoergsmaal):
     # Uden værktøjer søges der ikke, så søgevalgene gemmes ikke (de ville være misvisende)
     soegemetode = data.soegemetode if tilstand["vaerktoejer"] else None
     reranker = (data.reranker or None) if tilstand["vaerktoejer"] else None
+    # settings.py: orkestrering. Kun chattens Help desk kan køre i et framework (agent_varianter/), med deres model og
+    # søgning. Eval-kørsler bruger altid min egen løkke, så søgevalg og model i kørslens konfiguration passer
+    variant = BACKEND["orkestrering"] if navn == "help_desk" and data.kilde == "chat" else "egen"
+    model, temperatur = CHAT_MODEL, TEMPERATUR
+    if variant != "egen":
+        from agent_varianter import faelles as agent  # her, for agent_varianter importerer selv fra denne fil
+        model, temperatur, soegemetode, reranker = agent.MODEL, None, agent.SOEGEMETODE, agent.RERANKER
     spor = Spor(uuid.uuid4().hex[:10])
     start_tid = time.time()
 
     logdb.start_trace(
-        spor.id, data.kilde, navn, spoergsmaal, CHAT_MODEL, TEMPERATUR, tilstand["prompt"],
+        spor.id, data.kilde, navn, spoergsmaal, model, temperatur, tilstand["prompt"],
         prompt_hash=hashlib.sha256(tilstand["prompt"].encode()).hexdigest()[:12],
         embed_model=EMBED_MODEL if tilstand["vaerktoejer"] else None,
         eval_koersel_id=data.eval_koersel_id, testcase_id=data.testcase_id,
@@ -315,7 +334,10 @@ async def spoerg(data: Spoergsmaal):
         )
 
     try:
-        svar, kilder = await besvar(spoergsmaal, tilstand, spor, soegemetode, reranker)
+        if variant == "egen":
+            svar, kilder = await besvar(spoergsmaal, tilstand, spor, soegemetode, reranker)
+        else:
+            svar, kilder = await agent.svar_i_chat(variant, spoergsmaal, spor)
     except Exception as fejl:
         logning(f"FEJL [{spor.id}] ({navn}) ved spørgsmål {spoergsmaal!r}: {fejl!r}\n{traceback.format_exc()}")
         afslut("fejl", fejl=f"{fejl!r}\n{traceback.format_exc()}")

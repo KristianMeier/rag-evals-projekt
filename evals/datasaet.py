@@ -4,7 +4,8 @@
     docker compose run --rm app python -m evals.datasaet --version v0.1   # kræver, at du har gennemgået alt
     docker compose run --rm app python -m evals.datasaet --version v0.1 --godkend-samlet   # godkend Claudes forslag under ét
 
-Feltet "approved" viser, hvordan en case er godkendt: "enkeltvis" (hver sag set af dig) eller "samlet" (Claudes forslag
+Feltet "approved" viser, hvordan en case er godkendt: "model" (et nyt spørgsmål, hvor en model har godkendt adfærden),
+"enkeltvis" (hver sag set af dig) eller "samlet" (Claudes forslag
 accepteret uden enkeltgennemgang). "reviewed" er kun sandt for de første, så man altid kan se, hvad facit bygger på.
 
 Udkast hedder helpdesk-udkast2, -udkast3 ... og er kun til foreløbige målinger. En fil overskrives aldrig:
@@ -46,9 +47,9 @@ def hent_kandidater():
     con = forbind()
     try:
         kandidater = [dict(zip(("id", "kilde", "kategori", "spoergsmaal", "trace_id", "claude_note", "note",
-                                "behavior", "claude_behavior", "split"), r))
+                                "behavior", "claude_behavior", "split", "facit_af"), r))
                       for r in con.execute("select id, kilde_sagsid, kategori, spoergsmaal, trace_id, claude_note, "
-                                           "note, behavior, claude_behavior, split from kandidater order by id")]
+                                           "note, behavior, claude_behavior, split, facit_af from kandidater order by id")]
         pool = defaultdict(list)
         for kid, sagsid, dig, claude in con.execute("select kandidat_id, sagsid, grad, claude_grad from kandidat_pool "
                                                     "order by kandidat_id, claude_rang nulls last, sagsid"):
@@ -179,12 +180,17 @@ def main():
             "expected": {"behavior": adfaerd, "relevant_doc_ids": relevante, "relevance_grades": grader,
                          "key_facts": k["noeglefakta"] if adfaerd == "answer" else [],
                          # Adfærd uden kernesager skal også være valgt af dig (behavior), ellers er det Claudes forslag
-                         "key_facts_approved": k["fakta_godkendt"] if adfaerd == "answer" else bool(k["behavior"])},
+                         "key_facts_approved": k["fakta_godkendt"] if adfaerd == "answer"
+                         else bool(k["behavior"]) or bool(args.version and args.godkend_samlet),
+                         # Hvem der har godkendt nøglefakta og adfærd: "menneske" eller en model (fx "fable-5.2")
+                         "key_facts_reviewer": k["facit_af"] or "menneske"},
             "scorers": ({"answer": SCORERE + (["answer_correctness"] if k["noeglefakta"] else []),
                          "refuse": ["refusal_accuracy"], "clarify": ["refusal_accuracy"]}[adfaerd]),
             "source": "production",
             "reviewed": k["id"] not in mangler,
-            "approved": "enkeltvis" if k["id"] not in mangler else "samlet" if args.godkend_samlet else None,
+            # "model": et nyt spørgsmål uden sager, hvor en model har godkendt adfærden
+            "approved": ("model" if not k["pool"] and k["facit_af"] else "enkeltvis") if k["id"] not in mangler
+                        else "samlet" if args.godkend_samlet else None,
             "severity": "medium",
             "split": split[k["id"]],
             "status": "active",

@@ -51,10 +51,14 @@ export class Json2Pipe implements PipeTransform {
 }
 
 
-/** Er scoren regnet mod et facit, der ikke er godkendt af et menneske endnu? (sat af evals/efterbedoem.py) */
-export function facitUdkast(konfiguration: Record<string, unknown> | null | undefined, scorer: string): boolean {
-  const e = (konfiguration?.['efterbedoemt'] as Record<string, { godkendt?: boolean }> | undefined)?.[scorer];
-  return e?.godkendt === false;
+/** Mærke ved en score regnet mod facit (sat af evals/efterbedoem.py): "facit: udkast", hvis facit ikke er godkendt,
+ *  "facit: Fable 5.2", hvis en model har godkendt det, og intet, hvis kun et menneske har. */
+export function facitUdkast(konfiguration: Record<string, unknown> | null | undefined, scorer: string): string | null {
+  const e = (konfiguration?.['efterbedoemt'] as Record<string, { godkendt?: boolean; godkendt_af?: string[] }> | undefined)?.[scorer];
+  if (!e) return null;
+  if (e.godkendt === false) return 'facit: udkast';
+  const modeller = (e.godkendt_af ?? []).filter((a) => a !== 'menneske');
+  return modeller.length ? 'facit: ' + modeller.map((m) => m.replace('fable-', 'Fable ')).join(', ') : null;
 }
 
 /** Online evalens status som tekst og farve (klassen på .maerke) */

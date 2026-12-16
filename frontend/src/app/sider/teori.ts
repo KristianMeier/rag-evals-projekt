@@ -171,7 +171,7 @@ const METRIKKER: Metrik[] = [
               <td>{{ m.sammenligner }}</td>
               <td>@if (m.facit) { <span class="maerke">ja</span> } @else { <span class="daempet">nej</span> }</td>
               <td class="lille">{{ m.god }}</td>
-              <td class="tal" [style.background]="farve(nu(m)?.score)">{{ nu(m) ? score(nu(m)!.score) : 'ikke målt' }}@if (nu(m)?.udkast) { <div class="lille">facit: udkast</div> }</td>
+              <td class="tal" [style.background]="farve(nu(m)?.score)">{{ nu(m) ? score(nu(m)!.score) : 'ikke målt' }}@if (nu(m)?.udkast) { <div class="lille">{{ nu(m)!.udkast }}</div> }</td>
             </tr>
           }
         </tbody>
@@ -191,7 +191,7 @@ const METRIKKER: Metrik[] = [
             @if (nu(m); as n) {
               <div class="tal" [style.color]="'var(--tekst)'">{{ score(n.score) }}</div>
               <div class="lille daempet">
-                @if (n.udkast) { <span class="maerke koerer" title="Facit er skrevet af Claude og endnu ikke godkendt af et menneske">facit: udkast</span><br /> }
+                @if (n.udkast) { <span class="maerke koerer" title="Facit er skrevet af Claude og ikke godkendt af et menneske">{{ n.udkast }}</span><br /> }
                 {{ n.scorer }}, <a [routerLink]="['/evals', n.koersel.id]">kørsel #{{ n.koersel.id }}</a>
                 @if (n.nedre != null) { <br />95 %: {{ score(n.nedre) }}–{{ score(n.oevre) }} }
               </div>
