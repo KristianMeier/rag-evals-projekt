@@ -2,7 +2,7 @@
 
 Til den, der udvikler videre (menneske eller AI-assistent): hvor projektet står, hvorfor det ser ud, som det gør, og hvad der mangler. Hvordan det køres, står i [README.md](README.md).
 
-Sidst opdateret: 16-12-2026.
+Sidst opdateret: 17-12-2026.
 
 Projektet begyndte på arbejdet og blev i december 2026 flyttet til Docker og OpenRouter. Beskrivelsen af den gamle opsætning ligger i git-historikken (før commit "Skift fra Postgres til SQLite").
 
@@ -25,15 +25,15 @@ Målet er at lære, hvordan professionelle laver evals af et RAG-system, trin fo
    - Trin 1 ✅ RabbitMQ, eventet svar.givet, worker med idempotens, retries med backoff, dead-letter-kø og redrive. Fundet undervejs: RabbitMQ 4 tæller ikke x-delivery-count op ved nack med requeue, så forsøg tælles med x-acquired-count.
    - Trin 2 ✅ Status (i kø / bedømmes / færdig / fejlet / ikke sendt) i Log og på trace-siden, og siden Beskedkø med køtal, redrive-knap og forklaring af teknikken. Testet: live status, dead-letter via tvungen fejl, redrive fra knappen, "ikke sendt" med RabbitMQ stoppet.
    - Trin 3 ✅ Azure Service Bus Basic i `faelles/koe/servicebus.py`, oprettet med CLI og beskrevet i Bicep. Testet mod Azure: svar bedømt i forsøg 1, samme event to gange gav dubletter = 2 og ingen ny pris, tvungen fejl gav forsøg 1-5 og dead-letter, redrive fra knappen gav bedømmelse i forsøg 1. Fundet: `delivery_count` er 0 ved første levering i Python-SDK'en, `disableLocalAuth` virker på Basic, og Service Bus tæller en låst besked med i "ventende", til den er kvitteret. Køen nede er kun testet med RabbitMQ (samme kode i backenden).
-   - Trin 4: studieguide (teorien står allerede på siden Beskedkø).
-3. Eval-planen efter samtalen (16-12-2026). A–C er bygget, men C bygger på et facit, der ikke er godkendt endnu:
+   - Trin 4 ✅ Teorien står på siden Beskedkø og i den lokale studieguide (afsnittet om beskedkøen; filen er ikke i git).
+3. Eval-planen efter samtalen (16-12-2026). A–C er bygget. Facit til C er gennemgået af Fable 5.2, men 14 cases mangler stadig et menneskes blik (se nedenfor):
    - A ✅ Context Relevance (dommer), Precision@5 (kode mod facit) og Answer Relevance (dommer, 1-5) på kørsel 26–29 uden nye spørgsmål (`evals/efterbedoem.py`). Context Relevance 0,50–0,56, Precision@5 0,55–0,60, korrelation 0,61 mellem dem. Answer Relevance 1,00 i alle 108 svar: dommeren kan godt give 1 (testet med svar om noget andet), så den ligger reelt i loftet.
    - B (udkast) Claude har skrevet 171 nøglefakta til de 56 svar-spørgsmål (`evals/claude/noeglefakta-udkast.jsonl`) og 17 nye spørgsmål: 10 skal sige fra, 7 skal spørge ind (`evals/claude/nye-nej-spoergsmaal.jsonl`). Nej-spørgsmålene er tjekket mod søgningen, og 3 med en delvis løsning i videnbasen er smidt ud. Alt ligger som forslag på Gennemgang (tabellen `noeglefakta`, kandidaterne kand-061 til kand-077) og venter på godkendelse. `helpdesk-udkast3` er datasættet med udkastet: 77 cases, dev 27 svar + 7 sig fra + 5 spørg ind.
    - C (på udkast) Answer Correctness 0,93–0,97 på kørsel 26–29. Refusal Accuracy 1,00 på svar-spørgsmålene og 0,75 (9 af 12) på dev-sættets nej-spørgsmål (kørsel 30). Fejlene: "Hvad er hovedstaden i Australien?" blev besvaret med almen viden, og to vage spørgsmål fik gæt i stedet for et spørgsmål tilbage. Siderne viser "facit: udkast" ved tallene.
    - Facit gennemgået af Fable 5.2 (16-12-2026), en anden og stærkere model end den, der skrev udkastet. Den gik det igennem mod kildesagerne i en separat session (`evals/claude/fable-gennemgang.jsonl`) og godkendte 108 nøglefakta, rettede 38 og afviste 25. Alle 17 nye spørgsmål blev godkendt. De typiske fejl i udkastet var for sikre diagnoser, resultater talt som fakta og interne IT-detaljer stillet som krav. `evals/importer_fable.py` lagde dommen ind med `kandidater.facit_af = 'fable-5.2'`, og `helpdesk-v0.2` er bygget af det. Siderne viser "facit: Fable 5.2" ved tallet.
    - Med v0.2: Answer Correctness 0,95–0,99 på kørsel 26–29. Den ligger nær loftet, fordi de alt for specifikke fakta er væk. Kørsel 28 gav 0,99 første gang og 0,95 anden gang med samme facit, så dommeren svinger også ved temperatur 0. Refusal Accuracy er uændret: 1,00 og 0,75.
    - 14 cases bør et menneske stadig se på, fordi sagerne er uenige eller tynde: kand-001, 005, 008, 011, 016, 025, 028, 031, 034, 038, 040, 042, 046 og 050.
-   - Når facit er godkendt: `evals.datasaet --version v0.2`, kør `evals.efterbedoem 26 27 28 29 30 --scorere answer_correctness refusal_accuracy --facit helpdesk-v0.2 --forfra`, og kør nej-spørgsmålene igen.
+   - Gjort med Fable-facit (16-12-2026): `evals.datasaet --version v0.2 --godkend-samlet` og `evals.efterbedoem 26 27 28 29 30 --scorere answer_correctness refusal_accuracy --facit helpdesk-v0.2 --forfra`. Nej-spørgsmålene er ikke stillet igen: kørsel 30 brugte allerede de samme 17 nye spørgsmål. Retter et menneske i de 14 cases, laves en ny version, og de samme to kommandoer køres igen.
    - D: kalibrering af dommeren (du bedømmer ca. 100 påstande blindt, Cohen's kappa). E: testsættet én gang til sidst.
 4. Samme agent i fire frameworks ✅ (16-12-2026): egen løkke, Pydantic AI, Claude Agent SDK og Microsoft Agent Framework i `agent_varianter/`, med samme model (Claude Haiku 5.5), prompt, værktøjer, grænser og dommer. Målt på 20 dev-spørgsmål fra `helpdesk-v0.2` (kørsel 35–38, prøvekørsler 31–34). Valget i chatten: `"orkestrering"` i settings.py. Læringsside: `docs/agent_frameworks.html`.
 
