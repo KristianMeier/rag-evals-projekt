@@ -229,6 +229,14 @@ export class Api {
     return this.http.post(`/api/gennemgang/${id}/pool`, { sagsid });
   }
 
+  gemNoeglefakta(id: string, nr: number, status: NoegleFaktum['status'], tekst: string | null) {
+    return this.http.put(`/api/gennemgang/${id}/noeglefakta/${nr}`, { status, tekst });
+  }
+
+  tilfoejNoeglefakta(id: string, tekst: string) {
+    return this.http.post(`/api/gennemgang/${id}/noeglefakta`, { tekst });
+  }
+
   spoerg(spoergsmaal: string, tilstand: string, soegemetode: string, reranker: string | null) {
     return this.http.post<SvarFraChat>('/api/spoerg', { spoergsmaal, tilstand, soegemetode, reranker });
   }
@@ -259,6 +267,8 @@ export interface KandidatKort {
   maerket: number;
   claude_kerne: number;
   claude_variant: number;
+  fakta: number; // nøglefakta i alt
+  fakta_vurderet: number; // godkendt eller afvist af dig
   par: { c: Grad; d: Grad; n: number }[]; // Claude gav grad c, og du gav grad d, n gange
 }
 
@@ -297,4 +307,15 @@ export interface Kandidat {
   trace: { id: string; status: string; svar: string | null; kilder: string[] | null; ms_ialt: number | null; fejl: string | null } | null;
   modellens_soegninger: { soegetekst: string; vaerktoej: string }[];
   pool: PoolSag[];
+  noeglefakta: NoegleFaktum[];
+}
+
+export interface NoegleFaktum {
+  id: number;
+  nr: number;
+  tekst: string;
+  claude_tekst: string | null; // null = tilføjet af dig
+  kilder: string[] | null;
+  status: 'forslag' | 'godkendt' | 'afvist';
+  vurderet: string | null;
 }

@@ -219,6 +219,20 @@ create table if not exists kandidater (
     split               text      -- dev | test. Ligger fast, når den først er valgt
 );
 
+-- Nøglefakta: det, et rigtigt svar skal indeholde (facit til answer_correctness). Claude skriver et udkast ud fra
+-- kernesagerne, og du godkender, retter eller afviser hvert faktum på Gennemgang-siden
+create table if not exists noeglefakta (
+    id            integer primary key autoincrement,
+    kandidat_id   text not null references kandidater(id) on delete cascade,
+    nr            int not null,             -- rækkefølge
+    tekst         text not null,            -- den gældende tekst (din, hvis du har rettet)
+    claude_tekst  text,                     -- Claudes forslag, så det kan ses, hvad du har ændret
+    kilder        text,                     -- JSON: kernesagerne, faktummet bygger på
+    status        text not null default 'forslag',  -- forslag | godkendt | afvist
+    vurderet      text,                     -- sat, når du har taget stilling
+    unique (kandidat_id, nr)
+);
+
 -- Online evals: rigtige svar fra chatten, bedømt i baggrunden af online_eval/worker.py. Backenden sender eventet
 -- "svar.givet" til beskedkøen (faelles/koe.py), og workeren skriver resultatet her. Én række pr. svar (idempotens)
 create table if not exists online_evals (

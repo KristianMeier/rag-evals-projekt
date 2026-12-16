@@ -70,6 +70,9 @@ docker compose up -d --build
 | Godkend Claudes forslag samlet i en version | `docker compose run --rm app python -m evals.datasaet --version v0.2 --godkend-samlet` |
 | Kør eval af søgningen | `docker compose run --rm app python -m evals.koer_soegning helpdesk-v0.1` |
 | Kør eval af svarene (serverne skal køre) | `docker compose run --rm app python -m evals.koer_svar helpdesk-v0.1` |
+| Kør eval af nej- og spørg-ind-spørgsmålene | `docker compose run --rm app python -m evals.koer_svar helpdesk-udkast3 --adfaerd nej` |
+| Bedøm gamle kørsler med flere scorere (ingen nye spørgsmål) | `docker compose run --rm app python -m evals.efterbedoem 26 27 28 29 --scorere answer_correctness --facit helpdesk-udkast3` |
+| Læg Claudes udkast til nøglefakta og nye nej-spørgsmål ind | `docker compose run --rm app python -m evals.importer_noeglefakta` |
 | Test modellen hos OpenRouter | `docker compose run --rm app python test-openrouter.py` |
 
 Koden kopieres ind i imaget, så brug `--build` efter ændringer. Undtagelsen er `evals/`, som containeren læser direkte fra mappen.

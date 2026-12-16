@@ -14,6 +14,10 @@ Facit: relevant_doc_ids er kun kernesagerne (grad 2), og det er dem, scorerne re
 delvise løsninger (grad 1) står i relevance_grades. Uden kernesager er den rigtige adfærd enten
 refuse (klart spørgsmål, men et hul i videnbasen) eller clarify (for vagt, så systemet skal spørge ind).
 
+Nøglefakta (fra v0.2): expected.key_facts er det, et rigtigt svar skal indeholde (facit til answer_correctness).
+Claude skriver et udkast, og du godkender hvert faktum på Gennemgang-siden. Et udkast tager alle, der ikke er afvist;
+en version kun dem, du har godkendt. expected.key_facts_approved siger, om alle er godkendt af dig.
+
 Opdeling: hver kategori deles ligeligt mellem dev (bruges til at justere) og test (gemmes til sidst). Næsten
 ens spørgsmål og spørgsmål med fælles kernesager holdes på samme side, så testsættet ikke lækker ind i
 justeringen. Siden gemmes i databasen (kandidater.split), så et spørgsmål aldrig skifter side senere.
@@ -49,10 +53,14 @@ def hent_kandidater():
         for kid, sagsid, dig, claude in con.execute("select kandidat_id, sagsid, grad, claude_grad from kandidat_pool "
                                                     "order by kandidat_id, claude_rang nulls last, sagsid"):
             pool[kid].append((sagsid, dig, claude))
+        fakta = defaultdict(list)
+        for kid, tekst, status in con.execute("select kandidat_id, tekst, status from noeglefakta order by kandidat_id, nr"):
+            fakta[kid].append((tekst, status))
     finally:
         con.close()
     for k in kandidater:
         k["pool"] = pool[k["id"]]
+        k["fakta"] = fakta[k["id"]]
         # Dit mærke vinder altid over Claudes
         k["grader"] = {s: dig if dig is not None else claude for s, dig, claude in k["pool"]}
         k["kerne"] = [s for s, g in k["grader"].items() if g == 2]
@@ -129,7 +137,8 @@ def main():
     uden_claude = [k["id"] for k in kandidater if any(dig is None and c is None for _, dig, c in k["pool"])]
     if uden_claude:
         raise SystemExit(f"Hverken du eller Claude har vurderet alle sager for: {', '.join(uden_claude)}")
-    mangler = [k["id"] for k in kandidater if any(dig is None for _, dig, _ in k["pool"])]
+    # Mangler din stillingtagen: en sag i poolen, du ikke har mærket, eller et nyt spørgsmål uden pool, hvor du ikke har valgt adfærd
+    mangler = [k["id"] for k in kandidater if any(dig is None for _, dig, _ in k["pool"]) or (not k["pool"] and not k["behavior"])]
     if args.version and mangler and not args.godkend_samlet:
         raise SystemExit(f"Du mangler at gennemgå sager i {len(mangler)} kandidater: {', '.join(mangler)}")
 
@@ -148,6 +157,14 @@ def main():
     if sti.exists():
         raise SystemExit(f"{sti.name} findes allerede. Vælg et nyt versionsnummer i stedet for at overskrive.")
 
+    # Nøglefakta: en version tager kun godkendte, og alle skal være vurderet. Et udkast tager alt, der ikke er afvist
+    for k in kandidater:
+        k["noeglefakta"] = [t for t, st in k["fakta"] if st == "godkendt" or (args.udkast and st == "forslag")]
+        k["fakta_godkendt"] = bool(k["fakta"]) and all(st != "forslag" for _, st in k["fakta"])
+    uvurderet = [k["id"] for k in kandidater if k["adfaerd"] == "answer" and k["fakta"] and not k["fakta_godkendt"]]
+    if args.version and uvurderet:
+        raise SystemExit(f"Nøglefakta mangler at blive godkendt eller afvist for {len(uvurderet)} kandidater: {', '.join(uvurderet)}")
+
     split = del_op(kandidater)
     linjer = []
     for k in kandidater:
@@ -159,8 +176,12 @@ def main():
             "category": "happy_path" if relevante else "edge_case",
             "subcategory": {"answer": k["kategori"], "refuse": "unanswerable", "clarify": "ambiguous"}[adfaerd],
             "input": {"question": k["spoergsmaal"]},
-            "expected": {"behavior": adfaerd, "relevant_doc_ids": relevante, "relevance_grades": grader},
-            "scorers": {"answer": SCORERE, "refuse": ["refusal"], "clarify": ["clarification"]}[adfaerd],
+            "expected": {"behavior": adfaerd, "relevant_doc_ids": relevante, "relevance_grades": grader,
+                         "key_facts": k["noeglefakta"] if adfaerd == "answer" else [],
+                         # Adfærd uden kernesager skal også være valgt af dig (behavior), ellers er det Claudes forslag
+                         "key_facts_approved": k["fakta_godkendt"] if adfaerd == "answer" else bool(k["behavior"])},
+            "scorers": ({"answer": SCORERE + (["answer_correctness"] if k["noeglefakta"] else []),
+                         "refuse": ["refusal_accuracy"], "clarify": ["refusal_accuracy"]}[adfaerd]),
             "source": "production",
             "reviewed": k["id"] not in mangler,
             "approved": "enkeltvis" if k["id"] not in mangler else "samlet" if args.godkend_samlet else None,

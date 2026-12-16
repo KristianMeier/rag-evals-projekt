@@ -571,6 +571,11 @@ class NySag(BaseModel):
     sagsid: str
 
 
+class Noeglefakta(BaseModel):
+    status: Literal["forslag", "godkendt", "afvist"] = "godkendt"
+    tekst: str | None = None  # din rettede tekst. Tom = behold teksten
+
+
 @app.get("/api/gennemgang")
 def gennemgang():
     kandidater = hent(
@@ -578,7 +583,9 @@ def gennemgang():
         "k.behavior, k.claude_behavior, k.claude_note, t.status as trace_status, "
         "count(p.sagsid) as pool, count(p.grad) as maerket, "
         "count(*) filter (where p.claude_grad = 2) as claude_kerne, "
-        "count(*) filter (where p.claude_grad = 1) as claude_variant "
+        "count(*) filter (where p.claude_grad = 1) as claude_variant, "
+        "(select count(*) from noeglefakta n where n.kandidat_id = k.id) as fakta, "
+        "(select count(*) from noeglefakta n where n.kandidat_id = k.id and n.status <> 'forslag') as fakta_vurderet "
         "from kandidater k left join traces t on t.id = k.trace_id "
         "left join kandidat_pool p on p.kandidat_id = k.id group by k.id order by k.id"
     )
@@ -604,6 +611,7 @@ def gennemgang_kandidat(kandidat_id: str):
         "forrige": ids[i - 1] if i > 0 else None,
         "naeste": ids[i + 1] if i + 1 < len(ids) else None,
         "trace": trace[0] if trace else None,
+        "noeglefakta": hent("select * from noeglefakta where kandidat_id = ? order by nr", (kandidat_id,)),
         "modellens_soegninger": hent(
             "select soegetekst, vaerktoej from soegninger where trace_id = ? order by id", (k["trace_id"],)
         ),
@@ -646,6 +654,29 @@ def gem_grad(kandidat_id: str, sagsid: str, data: Grad):
 def gem_adfaerd(kandidat_id: str, data: Adfaerd):
     skriv("update kandidater set behavior = ? where id = ?", (data.behavior, kandidat_id))
     return {"ok": True}
+
+
+@app.put("/api/gennemgang/{kandidat_id}/noeglefakta/{nr}")
+def gem_noeglefakta(kandidat_id: str, nr: int, data: Noeglefakta):
+    """Godkend, afvis eller ret ét nøglefakta. Claudes oprindelige tekst bliver stående i claude_tekst."""
+    tekst = (data.tekst or "").strip() or None
+    antal = skriv("update noeglefakta set status = ?, tekst = coalesce(?, tekst), "
+                  "vurderet = case when ? = 'forslag' then null else nu() end where kandidat_id = ? and nr = ?",
+                  (data.status, tekst, data.status, kandidat_id, nr))
+    if not antal:
+        raise HTTPException(404, f"Intet nøglefakta {nr} for {kandidat_id}")
+    return {"ok": True}
+
+
+@app.post("/api/gennemgang/{kandidat_id}/noeglefakta")
+def tilfoej_noeglefakta(kandidat_id: str, data: Noeglefakta):
+    """Et nøglefakta, som Claude har overset. Dit eget er godkendt med det samme."""
+    if not (data.tekst or "").strip():
+        raise HTTPException(400, "Skriv en tekst")
+    nr = hent("select coalesce(max(nr), 0) + 1 as nr from noeglefakta where kandidat_id = ?", (kandidat_id,))[0]["nr"]
+    skriv("insert into noeglefakta (kandidat_id, nr, tekst, status, vurderet) values (?, ?, ?, 'godkendt', nu())",
+          (kandidat_id, nr, data.tekst.strip()))
+    return {"ok": True, "nr": nr}
 
 
 @app.post("/api/gennemgang/{kandidat_id}/bekraeft")

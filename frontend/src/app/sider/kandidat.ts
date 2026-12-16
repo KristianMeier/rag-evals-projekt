@@ -3,7 +3,7 @@ import { Component, computed, inject, input, linkedSignal, signal } from '@angul
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { Adfaerd, Api, Grad, Kandidat, PoolSag, VurderingTekst } from '../api';
+import { Adfaerd, Api, Grad, Kandidat, NoegleFaktum, PoolSag, VurderingTekst } from '../api';
 import { MarkdownPipe, sek } from '../format';
 
 @Component({
@@ -22,6 +22,10 @@ import { MarkdownPipe, sek } from '../format';
     .lille-knap { padding: 0.25rem 0.6rem; font-size: 0.85rem; }
     .lille-knap.til-ok { background: var(--ok); border-color: var(--ok); }
     .lille-knap.til-fejl { background: var(--fejl); border-color: var(--fejl); }
+    .faktum { display: grid; grid-template-columns: 2rem 1fr auto; gap: 0.6rem; align-items: start; padding: 0.6rem 0; border-top: 1px solid var(--linje); }
+    .faktum.godkendt { background: #f3faf6; }
+    .faktum.afvist .faktum-tekst { text-decoration: line-through; color: var(--daempet); }
+    .faktum input { width: 100%; }
     .claude-boks { background: #eef2fb; border-left: 4px solid var(--accent, #3b5bdb); padding: 0.6rem 0.9rem; border-radius: 4px; }
   `,
   template: `
@@ -187,6 +191,50 @@ import { MarkdownPipe, sek } from '../format';
           @if (tilfoejFejl()) { <span class="lille" style="color: var(--fejl)">{{ tilfoejFejl() }}</span> }
         </form>
       </div>
+
+      @if (k.noeglefakta.length || !udenKerne()) {
+        <div class="kort">
+          <h3>3. Nøglefakta: det, et rigtigt svar skal indeholde</h3>
+          <p class="lille daempet">
+            Facit til <strong>Answer Correctness</strong> = rigtige nøglefakta ÷ (nøglefakta + forkerte). Claude har skrevet et
+            udkast ud fra kernesagerne. Godkend, ret eller afvis hvert faktum. Kun godkendte tæller, når datasættet laves.
+            Du har taget stilling til <strong>{{ faktaVurderet() }} af {{ k.noeglefakta.length }}</strong>.
+          </p>
+          @for (f of k.noeglefakta; track f.nr) {
+            <div class="faktum" [class.godkendt]="f.status === 'godkendt'" [class.afvist]="f.status === 'afvist'">
+              <span class="daempet">{{ f.nr }}.</span>
+              <div>
+                @if (redigerer() === f.nr) {
+                  <input [(ngModel)]="redigeret" (keydown.enter)="gemFaktum(f, 'godkendt', redigeret)" />
+                } @else {
+                  <div class="faktum-tekst">{{ f.tekst }}</div>
+                }
+                <div class="lille daempet">
+                  @if (f.claude_tekst === null) { tilføjet af dig }
+                  @else if (f.claude_tekst !== f.tekst) { rettet · Claude skrev: "{{ f.claude_tekst }}" }
+                  @if (f.kilder?.length) { · fra {{ f.kilder!.join(', ') }} }
+                </div>
+              </div>
+              <div class="raekke" style="gap: 0.3rem; flex-wrap: nowrap">
+                @if (redigerer() === f.nr) {
+                  <button class="lille-knap til-ok" (click)="gemFaktum(f, 'godkendt', redigeret)">Gem</button>
+                  <button class="lille-knap sekundaer" (click)="redigerer.set(null)">Fortryd</button>
+                } @else {
+                  <button class="lille-knap" [class.sekundaer]="f.status !== 'godkendt'" [class.til-ok]="f.status === 'godkendt'" (click)="gemFaktum(f, f.status === 'godkendt' ? 'forslag' : 'godkendt')">Godkend</button>
+                  <button class="lille-knap sekundaer" (click)="redigerer.set(f.nr); redigeret = f.tekst">Ret</button>
+                  <button class="lille-knap" [class.sekundaer]="f.status !== 'afvist'" [class.til-fejl]="f.status === 'afvist'" (click)="gemFaktum(f, f.status === 'afvist' ? 'forslag' : 'afvist')">Afvis</button>
+                }
+              </div>
+            </div>
+          } @empty {
+            <p class="lille daempet">Ingen nøglefakta endnu.</p>
+          }
+          <form class="raekke" style="margin-top: 0.6rem" (ngSubmit)="nytFaktum()">
+            <input name="nytfaktum" [(ngModel)]="nyFaktumTekst" placeholder="Mangler et faktum? Skriv det her" style="flex: 1" />
+            <button class="sekundaer" [disabled]="!nyFaktumTekst.trim()">Tilføj</button>
+          </form>
+        </div>
+      }
     } @else if (kandidat.error()) {
       <div class="fejlboks">Kunne ikke hente kandidat {{ id() }}.</div>
     }
@@ -253,6 +301,25 @@ export class KandidatSide {
     const ny = this.kandidat.value()?.behavior === valg ? null : valg;
     await firstValueFrom(this.api.gemAdfaerd(this.id(), ny));
     this.kandidat.update((k) => (k ? { ...k, behavior: ny } : k));
+  }
+
+  // Nøglefakta
+  redigerer = signal<number | null>(null);
+  redigeret = '';
+  nyFaktumTekst = '';
+  faktaVurderet = computed(() => (this.kandidat.value()?.noeglefakta ?? []).filter((f) => f.status !== 'forslag').length);
+
+  async gemFaktum(f: NoegleFaktum, status: NoegleFaktum['status'], tekst: string | null = null) {
+    await firstValueFrom(this.api.gemNoeglefakta(this.id(), f.nr, status, tekst));
+    this.redigerer.set(null);
+    this.kandidat.update((k) => (k ? { ...k, noeglefakta: k.noeglefakta.map((x) =>
+      x.nr === f.nr ? { ...x, status, tekst: tekst?.trim() || x.tekst } : x) } : k));
+  }
+
+  async nytFaktum() {
+    await firstValueFrom(this.api.tilfoejNoeglefakta(this.id(), this.nyFaktumTekst));
+    this.nyFaktumTekst = '';
+    this.kandidat.reload();
   }
 
   async tilfoej() {

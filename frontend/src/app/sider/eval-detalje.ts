@@ -2,7 +2,7 @@ import { httpResource } from '@angular/common/http';
 import { Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EvalKoerselDetalje, EvalResultat } from '../api';
-import { Json2Pipe, score, scoreFarve, tid } from '../format';
+import { facitUdkast, Json2Pipe, score, scoreFarve, tid } from '../format';
 
 interface Raekke {
   testcase_id: string;
@@ -35,7 +35,7 @@ interface Raekke {
         @for (s of scorere(); track s) {
           <div class="tal-boks" [style.background]="farve(gennemsnit()[s])">
             <div class="tal">{{ score(gennemsnit()[s]) }}</div>
-            <div class="etiket">{{ s }}</div>
+            <div class="etiket">{{ s }}@if (udkast(s)) { <br /><span class="maerke koerer">facit: udkast</span> }</div>
           </div>
         }
       </div>
@@ -111,4 +111,5 @@ export class EvalDetaljeSide {
   protected readonly tid = tid;
   protected readonly score = score;
   protected readonly farve = scoreFarve;
+  udkast = (s: string) => facitUdkast(this.koersel.value()?.konfiguration, s);
 }

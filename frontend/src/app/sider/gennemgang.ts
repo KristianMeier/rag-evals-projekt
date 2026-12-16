@@ -106,7 +106,7 @@ import { Grad, KandidatKort } from '../api';
         <thead>
           <tr>
             <th>Id</th><th>Kategori</th><th>Spørgsmål</th><th title="Kernesager + nære varianter">Claude</th>
-            <th class="tal">Bekræftet</th><th class="tal">Rettet</th><th>Svaret</th>
+            <th class="tal">Bekræftet</th><th class="tal">Rettet</th><th class="tal" title="Nøglefakta, du har godkendt eller afvist">Nøglefakta</th><th>Svaret</th>
           </tr>
         </thead>
         <tbody>
@@ -126,6 +126,9 @@ import { Grad, KandidatKort } from '../api';
                   <span style="color: var(--fejl); font-weight: 600">{{ rettet(k) }}</span>
                 }
               </td>
+              <td class="tal">
+                @if (k.fakta) { <span [style.color]="k.fakta_vurderet === k.fakta ? 'var(--ok)' : ''">{{ k.fakta_vurderet }} / {{ k.fakta }}</span> }
+              </td>
               <td>
                 @if (k.vurdering === 'bestaaet') { <span class="maerke ok">bestået</span> }
                 @else if (k.vurdering === 'ikke_bestaaet') { <span class="maerke fejl">ikke bestået</span> }
@@ -135,7 +138,7 @@ import { Grad, KandidatKort } from '../api';
             </tr>
           } @empty {
             <tr>
-              <td colspan="7" class="tom">
+              <td colspan="8" class="tom">
                 Ingen kandidater endnu. Kør <span class="mono">docker compose run --rm app python -m evals.kandidater</span>
               </td>
             </tr>

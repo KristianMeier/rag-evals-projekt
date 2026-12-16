@@ -15,7 +15,7 @@ Målet er at lære, hvordan professionelle laver evals af et RAG-system, trin fo
 | Chat, log, MCP-server, hybrid search og reranker | ✅ |
 | 3. Golden dataset | ✅ `helpdesk-v0.1`: 60 spørgsmål, 232 kernesager og 56 nære varianter. Facit er foreslået af Claude og godkendt samlet af projektejeren 14-12-2026, ikke sag for sag (`approved: samlet`) |
 | 4. Eval af søgningen alene | ✅ Kørt på `helpdesk-v0.1` |
-| 5. Dommer (LLM) til svarene | ✅ `evals/koer_svar.py` med gemma 4 |
+| 5. Dommer (LLM) til svarene | ✅ `evals/koer_svar.py` med gemma 4. Alle seks målinger (16-12-2026): `evals/scorere.py` |
 | 6. Kalibrering af dommeren | ❌ |
 | 7. Eksperimenter | ❌ |
 
@@ -26,8 +26,12 @@ Målet er at lære, hvordan professionelle laver evals af et RAG-system, trin fo
    - Trin 2 ✅ Status (i kø / bedømmes / færdig / fejlet / ikke sendt) i Log og på trace-siden, og siden Beskedkø med køtal, redrive-knap og forklaring af teknikken. Testet: live status, dead-letter via tvungen fejl, redrive fra knappen, "ikke sendt" med RabbitMQ stoppet.
    - Trin 3 ✅ Azure Service Bus Basic i `faelles/koe/servicebus.py`, oprettet med CLI og beskrevet i Bicep. Testet mod Azure: svar bedømt i forsøg 1, samme event to gange gav dubletter = 2 og ingen ny pris, tvungen fejl gav forsøg 1-5 og dead-letter, redrive fra knappen gav bedømmelse i forsøg 1. Fundet: `delivery_count` er 0 ved første levering i Python-SDK'en, `disableLocalAuth` virker på Basic, og Service Bus tæller en låst besked med i "ventende", til den er kvitteret. Køen nede er kun testet med RabbitMQ (samme kode i backenden).
    - Trin 4: studieguide (teorien står allerede på siden Beskedkø).
-2. Skriv flere spørgsmål, hvor systemet skal sige fra eller spørge ind. Der er kun 4, og 2 af dem er næsten ens.
-3. Kalibrér dommeren: bedøm 30-40 svar selv, og sammenlign. Indtil da siger tallene kun noget om forskellen mellem to opsætninger.
+3. Eval-planen efter samtalen (16-12-2026). A–C er bygget, men C bygger på et facit, der ikke er godkendt endnu:
+   - A ✅ Context Relevance (dommer), Precision@5 (kode mod facit) og Answer Relevance (dommer, 1-5) på kørsel 26–29 uden nye spørgsmål (`evals/efterbedoem.py`). Context Relevance 0,50–0,56, Precision@5 0,55–0,60, korrelation 0,61 mellem dem. Answer Relevance 1,00 i alle 108 svar: dommeren kan godt give 1 (testet med svar om noget andet), så den ligger reelt i loftet.
+   - B (udkast) Claude har skrevet 171 nøglefakta til de 56 svar-spørgsmål (`evals/claude/noeglefakta-udkast.jsonl`) og 17 nye spørgsmål: 10 skal sige fra, 7 skal spørge ind (`evals/claude/nye-nej-spoergsmaal.jsonl`). Nej-spørgsmålene er tjekket mod søgningen, og 3 med en delvis løsning i videnbasen er smidt ud. Alt ligger som forslag på Gennemgang (tabellen `noeglefakta`, kandidaterne kand-061 til kand-077) og venter på godkendelse. `helpdesk-udkast3` er datasættet med udkastet: 77 cases, dev 27 svar + 7 sig fra + 5 spørg ind.
+   - C (på udkast) Answer Correctness 0,93–0,97 på kørsel 26–29. Refusal Accuracy 1,00 på svar-spørgsmålene og 0,75 (9 af 12) på dev-sættets nej-spørgsmål (kørsel 30). Fejlene: "Hvad er hovedstaden i Australien?" blev besvaret med almen viden, og to vage spørgsmål fik gæt i stedet for et spørgsmål tilbage. Siderne viser "facit: udkast" ved tallene.
+   - Når facit er godkendt: `evals.datasaet --version v0.2`, kør `evals.efterbedoem 26 27 28 29 30 --scorere answer_correctness refusal_accuracy --facit helpdesk-v0.2 --forfra`, og kør nej-spørgsmålene igen.
+   - D: kalibrering af dommeren (du bedømmer ca. 100 påstande blindt, Cohen's kappa). E: testsættet én gang til sidst.
 
 ## Resultater indtil nu
 

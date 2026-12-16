@@ -2,7 +2,7 @@ import { httpResource } from '@angular/common/http';
 import { Component, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EvalKoersel } from '../api';
-import { score, scoreFarve } from '../format';
+import { facitUdkast, score, scoreFarve } from '../format';
 
 /** Én måling på siden. "scorer" er navnet i eval-kørslerne, så siden kan vise den nyeste score. */
 interface Metrik {
@@ -171,7 +171,7 @@ const METRIKKER: Metrik[] = [
               <td>{{ m.sammenligner }}</td>
               <td>@if (m.facit) { <span class="maerke">ja</span> } @else { <span class="daempet">nej</span> }</td>
               <td class="lille">{{ m.god }}</td>
-              <td class="tal" [style.background]="farve(nu(m)?.score)">{{ nu(m) ? score(nu(m)!.score) : 'ikke målt' }}</td>
+              <td class="tal" [style.background]="farve(nu(m)?.score)">{{ nu(m) ? score(nu(m)!.score) : 'ikke målt' }}@if (nu(m)?.udkast) { <div class="lille">facit: udkast</div> }</td>
             </tr>
           }
         </tbody>
@@ -191,6 +191,7 @@ const METRIKKER: Metrik[] = [
             @if (nu(m); as n) {
               <div class="tal" [style.color]="'var(--tekst)'">{{ score(n.score) }}</div>
               <div class="lille daempet">
+                @if (n.udkast) { <span class="maerke koerer" title="Facit er skrevet af Claude og endnu ikke godkendt af et menneske">facit: udkast</span><br /> }
                 {{ n.scorer }}, <a [routerLink]="['/evals', n.koersel.id]">kørsel #{{ n.koersel.id }}</a>
                 @if (n.nedre != null) { <br />95 %: {{ score(n.nedre) }}–{{ score(n.oevre) }} }
               </div>
@@ -214,6 +215,17 @@ const METRIKKER: Metrik[] = [
         @if (m.id === 'context') {
           <p class="note">Precision@5 er samme idé målt mod facit i stedet for en dommer. Den bliver lav, når et spørgsmål kun har
           få relevante sager, for så giver 5 hentede altid noget støj.</p>
+        }
+        @if (m.id === 'refusal') {
+          <p class="note">Måles på to slags spørgsmål: dem med et svar i videnbasen (systemet skal svare) og dem uden (systemet skal
+          sige fra eller spørge ind). Kørslerne med svar-spørgsmål og kørslen med nej-spørgsmål ligger hver for sig på Evals-siden.
+          Den farligste fejl er at svare, når man skulle sige nej. Den fandt testen: "Hvad er hovedstaden i Australien?" blev
+          besvaret med almen viden i stedet for et nej.</p>
+        }
+        @if (m.id === 'relevance') {
+          <p class="note">Ligger i loftet her: dommeren gav alle svar karakter 5. At den godt kan give 1, er testet med svar, der
+          handler om noget andet. En måling, der altid giver fuld score, kan ikke skelne mellem to opsætninger, men den kan fange
+          et fald.</p>
         }
         @if (m.id === 'correctness') {
           <p class="note">Den simple formel "nøglefakta i svaret ÷ nøglefakta i facit" straffer ikke opdigtede fakta. Derfor lægges
@@ -378,6 +390,8 @@ export class TeoriSide {
     const standard = (k: EvalKoersel) => k.konfiguration?.['soegemetode'] === 'hybrid' && !!k.konfiguration?.['reranker'];
     for (const k of [...faerdige.filter(standard), ...faerdige.filter((k) => !standard(k))]) {
       for (const [navn, s] of Object.entries(k.scores ?? {})) {
+        // En kørsel med kun nej-spørgsmål siger kun noget om adfærden, ikke om søgning og svar
+        if (k.konfiguration?.['adfaerd'] === 'nej' && navn !== 'refusal_accuracy') continue;
         if (!resultat.has(navn) && s.gennemsnit != null) resultat.set(navn, { koersel: k, score: s.gennemsnit, nedre: s.nedre, oevre: s.oevre });
       }
     }
@@ -388,7 +402,7 @@ export class TeoriSide {
   nu(m: Metrik) {
     for (const s of m.scorer) {
       const n = this.nyeste().get(s);
-      if (n) return { ...n, scorer: s };
+      if (n) return { ...n, scorer: s, udkast: facitUdkast(n.koersel.konfiguration, s) };
     }
     return null;
   }

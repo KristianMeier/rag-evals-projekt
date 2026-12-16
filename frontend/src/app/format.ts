@@ -51,6 +51,12 @@ export class Json2Pipe implements PipeTransform {
 }
 
 
+/** Er scoren regnet mod et facit, der ikke er godkendt af et menneske endnu? (sat af evals/efterbedoem.py) */
+export function facitUdkast(konfiguration: Record<string, unknown> | null | undefined, scorer: string): boolean {
+  const e = (konfiguration?.['efterbedoemt'] as Record<string, { godkendt?: boolean }> | undefined)?.[scorer];
+  return e?.godkendt === false;
+}
+
 /** Online evalens status som tekst og farve (klassen på .maerke) */
 export const ONLINE_STATUS: Record<string, { tekst: string; klasse: string }> = {
   i_koe: { tekst: 'i kø', klasse: 'koerer' },

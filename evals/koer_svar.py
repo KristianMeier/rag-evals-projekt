@@ -2,6 +2,7 @@
 
     docker compose run --rm app python -m evals.koer_svar helpdesk-v0.1                              # dev, hybrid+reranker
     docker compose run --rm app python -m evals.koer_svar helpdesk-v0.1 --soegning vektor --maerkat "lokal"
+    docker compose run --rm app python -m evals.koer_svar helpdesk-udkast3 --adfaerd alle --facit helpdesk-udkast3
 
 Kræver, at serverne kører (docker compose up -d). Scorere (0 til 1, regnet pr. spørgsmål):
     faithfulness      andel af svarets påstande, som støttes af de tekster, modellen fik. En LLM-dommer deler svaret op i
@@ -10,7 +11,11 @@ Kræver, at serverne kører (docker compose up -d). Scorere (0 til 1, regnet pr.
                       Regnes med kode. Ingen henvisninger giver 0. Henvisninger til ISO-dokumenter tælles ikke med, for
                       facit dækker kun help desk-sagerne
 
-Svartid og pris kommer fra loggen (traces og soegninger). Kun spørgsmål med kernesager i facit måles.
+Bagefter kører evals/efterbedoem.py resten: context_relevance, precision_at_5, answer_relevance, answer_correctness og
+refusal_accuracy (se evals/scorere.py).
+
+Svartid og pris kommer fra loggen (traces og soegninger). --adfaerd vælger spørgsmålene: "svar" (standard) er kun dem med
+kernesager i facit; "nej" er dem, hvor systemet skal sige fra eller spørge ind; "alle" er begge.
 
 Dommeren er IKKE kalibreret mod et menneske. Brug tallene til at sammenligne to opsætninger, ikke som en sandhed i sig selv.
 """
@@ -142,11 +147,16 @@ def main():
     parser.add_argument("--soegning", choices=list(KOMBINATIONER), default="hybrid+reranker")
     parser.add_argument("--maerkat", help="Føjes til kørslens navn, fx 'lokal'")
     parser.add_argument("--antal", type=int, help="Kun de første N spørgsmål (til en hurtig afprøvning)")
+    parser.add_argument("--adfaerd", choices=["svar", "nej", "alle"], default="svar",
+                        help="svar: kun spørgsmål med kernesager. nej: kun dem, hvor systemet skal sige fra eller spørge ind")
+    parser.add_argument("--facit", help="Datasæt med nøglefakta og adfærd til efterbedømmelsen. Standard: samme datasæt")
     args = parser.parse_args()
 
     indhold = (MAPPE / f"{args.datasaet}.jsonl").read_bytes()
     cases = [c for c in map(json.loads, indhold.decode("utf-8").splitlines())
-             if c["status"] == "active" and c["expected"]["relevant_doc_ids"] and args.split in ("alle", c["split"])][:args.antal]
+             if c["status"] == "active" and args.split in ("alle", c["split"])
+             and {"svar": c["expected"]["behavior"] == "answer", "nej": c["expected"]["behavior"] != "answer",
+                  "alle": True}[args.adfaerd]][:args.antal]
     if not cases:
         raise SystemExit("Ingen cases med facit i det valgte udsnit.")
     metode, reranker = KOMBINATIONER[args.soegning]
@@ -158,8 +168,8 @@ def main():
         with con:
             koersel_id = con.execute(
                 "insert into eval_koersler (navn, beskrivelse, dataset_version, konfiguration) values (?, ?, ?, ?)",
-                (navn, f"Hele systemet, {args.split}-sættet ({len(cases)} cases med facit)", args.datasaet, til_json({
-                    "type": "svar", "split": args.split, "soegemetode": metode, "reranker": reranker, "backend": BACKEND,
+                (navn, f"Hele systemet, {args.split}-sættet ({len(cases)} cases, adfærd: {args.adfaerd})", args.datasaet, til_json({
+                    "type": "svar", "split": args.split, "adfaerd": args.adfaerd, "soegemetode": metode, "reranker": reranker, "backend": BACKEND,
                     "dommer": DOMMER, "rubrik_sha256": hashlib.sha256(RUBRIK.encode()).hexdigest()[:12],
                     "datasaet_sha256": hashlib.sha256(indhold).hexdigest()[:12]}))).lastrowid
         try:
@@ -174,7 +184,10 @@ def main():
                 for case, (trace_id, fejl), trace, (tro, tro_tekst, _) in zip(cases, svar, traces, domme):
                     # Et svar, der fejlede, får score null og ikke 0: det siger noget om netværket, ikke om svaret
                     kilder = tjek_kilder(trace, case["expected"]["relevance_grades"]) if trace else (None, f"Intet svar: {fejl}")
-                    for scorer, (score, tekst) in {"faithfulness": (tro, tro_tekst), "kilder_korrekte": kilder}.items():
+                    maalinger = {"faithfulness": (tro, tro_tekst), "kilder_korrekte": kilder}
+                    if case["expected"]["behavior"] != "answer":
+                        del maalinger["kilder_korrekte"]  # facit har ingen relevante sager at pege på
+                    for scorer, (score, tekst) in maalinger.items():
                         con.execute("insert into eval_resultater (koersel_id, testcase_id, trace_id, scorer, score, begrundelse) "
                                     "values (?, ?, ?, ?, ?, ?)", (koersel_id, case["id"], trace_id, scorer, score, tekst))
                         if score is not None:
@@ -192,6 +205,9 @@ def main():
             with con:
                 con.execute("update eval_koersler set status = 'fejl', faerdig = nu() where id = ?", (koersel_id,))
             raise
+        from evals.efterbedoem import bedoem_koersel  # her, for efterbedoem importerer selv fra denne fil
+        logning("Efterbedømmer med de øvrige scorere ...")
+        bedoem_koersel(con, klient, koersel_id, facit_navn=args.facit)
     finally:
         con.close()
 
